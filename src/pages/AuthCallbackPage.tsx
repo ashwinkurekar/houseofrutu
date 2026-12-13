@@ -212,40 +212,40 @@ export function AuthCallbackPage() {
   }, [navigate, searchParams]);
 
   return (
-    <div className="bg-white py-16 sm:py-24 px-4">
+    <div className="bg-brand-ivory py-16 sm:py-24 px-4">
       <PageMeta title={`Account Verification — ${siteConfig.brandName}`} />
-      <div className="max-w-md mx-auto border border-[#E6E0D8] bg-[#FAF8F5] p-8 sm:p-10 text-center space-y-5">
-        <div className="w-12 h-12 mx-auto bg-[#231917] text-white flex items-center justify-center">
-          {status === 'verifying' && <Loader2 className="w-5 h-5 animate-spin" />}
-          {status === 'success' && <CheckCircle2 className="w-6 h-6" />}
-          {status === 'error' && <AlertCircle className="w-6 h-6" />}
+      <div className="max-w-md mx-auto border border-brand-gold/45 bg-brand-stone p-8 sm:p-10 text-center space-y-5">
+        <div className="w-12 h-12 mx-auto bg-brand-burgundy text-brand-ivory border border-brand-gold/60 flex items-center justify-center">
+          {status === 'verifying' && <Loader2 className="w-5 h-5 animate-spin text-brand-gold" />}
+          {status === 'success' && <CheckCircle2 className="w-6 h-6 text-brand-gold" />}
+          {status === 'error' && <AlertCircle className="w-6 h-6 text-brand-gold" />}
         </div>
 
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+        <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
           {siteConfig.brandName} · Account Security
         </p>
 
-        <h1 className="font-editorial text-3xl font-medium text-[#141210]">
+        <h1 className="font-editorial text-3xl font-medium text-brand-charcoal">
           {title}
         </h1>
 
         {status !== 'error' ? (
-          <p className="text-sm text-[#5C4D44]">{message}</p>
+          <p className="text-sm text-brand-charcoal/80">{message}</p>
         ) : (
           <div className="space-y-5">
-            <p className="p-3.5 bg-[#FDF3EF] border border-[#E3B4A4] text-xs text-[#7D2E18]">
+            <p className="p-3.5 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
               {errorDetail}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 to="/login"
-                className="px-6 py-3 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em]"
+                className="px-6 py-3 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 to="/forgot-password"
-                className="px-6 py-3 border border-[#231917] text-[#141210] text-xs font-semibold uppercase tracking-[0.14em] bg-white"
+                className="px-6 py-3 border border-brand-burgundy text-brand-burgundy text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
               >
                 Reset Password
               </Link>

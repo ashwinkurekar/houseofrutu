@@ -3,21 +3,29 @@
 @theme {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-espresso: #231917;
-  --color-ink: #141210;
-  --color-alabaster: #FAF8F5;
-  --color-stone: #F3EFEA;
-  --color-taupe: #6E6259;
-  --color-hairline: #E6E0D8;
-  --color-terracotta: #8C5A3C;
+  --color-brand-burgundy: #54151E;
+  --color-brand-burgundy-hover: #3F0F16;
+  --color-brand-gold: #B08A4A;
+  --color-brand-ivory: #F4EBDD;
+  --color-brand-charcoal: #292321;
+  --color-brand-stone: #E9DFD1;
+}
+
+:root {
+  --brand-burgundy: #54151E;
+  --brand-burgundy-hover: #3F0F16;
+  --brand-gold: #B08A4A;
+  --brand-ivory: #F4EBDD;
+  --brand-charcoal: #292321;
+  --brand-stone: #E9DFD1;
 }
 
 @layer base {
   html, body {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #141210;
+    background-color: var(--brand-ivory);
+    color: var(--brand-charcoal);
     overflow-x: clip;
   }
 

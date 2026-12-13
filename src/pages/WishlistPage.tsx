@@ -15,27 +15,27 @@ export function WishlistPage() {
   const savedProducts = products.filter((p) => wishlistIds.includes(p.id));
 
   return (
-    <div className="bg-white">
+    <div className="bg-brand-ivory">
       <PageMeta
         title={`Wishlist — ${siteConfig.brandName}`}
         description={`View your saved favourites from ${siteConfig.brandName}.`}
       />
 
-      <section className="bg-[#FAF8F5] border-b border-[#E6E0D8]">
+      <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
               {siteConfig.brandName} · Saved Collection
             </p>
-            <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-[#141210] mt-1.5">
-              Your Wishlist <span className="text-[#6E6259] text-2xl sm:text-3xl tabular-nums">({savedProducts.length})</span>
+            <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-1.5">
+              Your Wishlist <span className="text-brand-charcoal/65 text-2xl sm:text-3xl tabular-nums">({savedProducts.length})</span>
             </h1>
           </div>
           {savedProducts.length > 0 && (
             <button
               type="button"
               onClick={clearWishlist}
-              className="text-xs text-[#6E6259] hover:text-[#141210] underline underline-offset-4 self-start sm:self-auto"
+              className="text-xs text-brand-burgundy hover:text-brand-charcoal underline underline-offset-4 self-start sm:self-auto"
             >
               Clear Wishlist
             </button>
@@ -45,22 +45,22 @@ export function WishlistPage() {
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         {savedProducts.length === 0 ? (
-          <div className="max-w-lg mx-auto py-14 sm:py-16 px-6 sm:px-8 bg-[#FAF8F5] border border-[#E6E0D8] text-center">
-            <div className="w-16 h-16 bg-white border border-[#E6E0D8] mx-auto flex items-center justify-center mb-5">
-              <Heart className="w-6 h-6 text-[#6E6259]" />
+          <div className="max-w-lg mx-auto py-14 sm:py-16 px-6 sm:px-8 bg-brand-stone border border-brand-gold/40 text-center">
+            <div className="w-16 h-16 bg-brand-ivory border border-brand-gold/40 mx-auto flex items-center justify-center mb-5">
+              <Heart className="w-6 h-6 text-brand-burgundy" />
             </div>
-            <h2 className="font-editorial text-3xl font-medium text-[#141210]">
+            <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
               No pieces saved yet
             </h2>
-            <p className="text-sm text-[#5C4D44] mt-3">
+            <p className="text-sm text-brand-charcoal/75 mt-3">
               Tap the heart icon on any silhouette to keep your favourites here across visits.
             </p>
             <Link
               to="/shop"
-              className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#3A2B27] transition-colors"
+              className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
             >
               <span>Explore Shop All</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-brand-gold" />
             </Link>
           </div>
         ) : (
@@ -68,11 +68,11 @@ export function WishlistPage() {
             {savedProducts.map((product) => (
               <div
                 key={product.id}
-                className="flex flex-col border border-[#E6E0D8] bg-white min-w-0"
+                className="flex flex-col border border-brand-gold/35 bg-brand-stone min-w-0"
               >
                 <Link
                   to={`/product/${product.slug}`}
-                  className="aspect-[3/4] w-full overflow-hidden bg-[#F5F1EB] block"
+                  className="aspect-[3/4] w-full overflow-hidden bg-brand-stone block"
                 >
                   <ProductVisual
                     name={product.name}
@@ -86,16 +86,16 @@ export function WishlistPage() {
 
                 <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
                   <div className="min-w-0">
-                    <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#6E6259] truncate">
+                    <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-brand-charcoal/65 truncate">
                       {product.categoryLabel}
                     </p>
                     <Link
                       to={`/product/${product.slug}`}
-                      className="text-[13px] sm:text-sm font-medium text-[#141210] hover:underline mt-0.5 block line-clamp-2 sm:line-clamp-1 leading-snug"
+                      className="text-[13px] sm:text-sm font-medium text-brand-charcoal hover:text-brand-burgundy hover:underline mt-0.5 block line-clamp-2 sm:line-clamp-1 leading-snug"
                     >
                       {product.name}
                     </Link>
-                    <p className="text-[13px] sm:text-sm font-semibold tabular-nums text-[#141210] mt-1">
+                    <p className="text-[13px] sm:text-sm font-semibold tabular-nums text-brand-charcoal mt-1">
                       {formatINR(product.price)}
                     </p>
                   </div>
@@ -111,9 +111,9 @@ export function WishlistPage() {
                           1
                         )
                       }
-                      className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 bg-[#231917] text-white text-[11px] sm:text-xs font-medium hover:bg-[#3A2B27] transition-colors whitespace-nowrap"
+                      className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 bg-brand-burgundy text-brand-ivory text-[11px] sm:text-xs font-medium hover:bg-brand-burgundy-hover transition-colors whitespace-nowrap"
                     >
-                      <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+                      <ShoppingBag className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
                       <span className="sm:hidden">Add</span>
                       <span className="hidden sm:inline">Add to Cart</span>
                     </button>
@@ -121,7 +121,7 @@ export function WishlistPage() {
                       type="button"
                       onClick={() => removeFromWishlist(product.id)}
                       aria-label={`Remove ${product.name} from wishlist`}
-                      className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#E6E0D8] text-[#5C4D44] hover:text-[#141210] hover:border-[#231917] shrink-0"
+                      className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-brand-charcoal/20 bg-brand-ivory text-brand-charcoal/70 hover:text-brand-burgundy hover:border-brand-burgundy shrink-0"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

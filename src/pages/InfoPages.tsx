@@ -36,25 +36,25 @@ export function FaqPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="bg-white">
+    <div className="bg-brand-ivory">
       <PageMeta
         title={`Frequently Asked Questions — ${siteConfig.brandName}`}
         description={`Answers to common questions about website checkout, payments, sizing, shipping, and exchanges at ${siteConfig.brandName}.`}
       />
 
-      <section className="bg-[#FAF8F5] border-b border-[#E6E0D8]">
+      <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
             Client Care · {siteConfig.brandName}
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-[#141210] mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
             Frequently Asked Questions
           </h1>
         </div>
       </section>
 
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="divide-y divide-[#E6E0D8] border-y border-[#E6E0D8]">
+        <div className="divide-y divide-brand-stone border-y border-brand-stone">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -65,15 +65,15 @@ export function FaqPage() {
                   aria-expanded={isOpen}
                   className="w-full py-5 flex items-center justify-between gap-4 text-left"
                 >
-                  <span className="text-base font-medium text-[#141210]">{item.q}</span>
+                  <span className="text-base font-medium text-brand-charcoal">{item.q}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#5C4D44] shrink-0 transition-transform ${
+                    className={`w-4 h-4 text-brand-burgundy shrink-0 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <p className="pb-5 text-sm text-[#5C4D44] leading-relaxed max-w-3xl">
+                  <p className="pb-5 text-sm text-brand-charcoal/80 leading-relaxed max-w-3xl">
                     {item.a}
                   </p>
                 )}
@@ -82,10 +82,10 @@ export function FaqPage() {
           })}
         </div>
 
-        <div className="mt-10 p-5 sm:p-6 bg-[#FAF8F5] border border-[#E6E0D8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-10 p-5 sm:p-6 bg-brand-stone border border-brand-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-[#141210]">Still need assistance?</p>
-            <p className="text-xs text-[#6E6259] mt-0.5">
+            <p className="text-sm font-semibold text-brand-charcoal">Still need assistance?</p>
+            <p className="text-xs text-brand-charcoal/75 mt-0.5">
               Chat with our styling &amp; customer support desk on WhatsApp ({siteConfig.whatsapp.displayNumber}).
             </p>
           </div>
@@ -93,7 +93,7 @@ export function FaqPage() {
             href={buildSupportWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center px-5 py-3 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center px-5 py-3 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 hover:bg-brand-burgundy-hover transition-colors"
           >
             Chat on WhatsApp
           </a>
@@ -105,21 +105,21 @@ export function FaqPage() {
 
 export function SizeGuidePage() {
   return (
-    <div className="bg-white">
+    <div className="bg-brand-ivory">
       <PageMeta
         title={`Size Guide — ${siteConfig.brandName}`}
         description={`Body measurement charts and fit notes for kurtis, dresses, tops, and bottoms at ${siteConfig.brandName}.`}
       />
 
-      <section className="bg-[#FAF8F5] border-b border-[#E6E0D8]">
+      <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
             Fit &amp; Measurements · {siteConfig.brandName}
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-[#141210] mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
             Size &amp; Fit Guide
           </h1>
-          <p className="text-sm text-[#5C4D44] mt-3 max-w-2xl">
+          <p className="text-sm text-brand-charcoal/80 mt-3 max-w-2xl">
             Measurements below represent body measurements in inches. Natural cotton and linen weaves do not stretch—if you are between sizes, we recommend selecting the larger size.
           </p>
         </div>
@@ -127,12 +127,12 @@ export function SizeGuidePage() {
 
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
         <div>
-          <h2 className="font-editorial text-2xl font-medium text-[#141210] mb-4">
+          <h2 className="font-editorial text-2xl font-medium text-brand-charcoal mb-4">
             Kurtis, Dresses, Tops &amp; Co-ord Sets (Body Measurements in Inches)
           </h2>
-          <div className="overflow-x-auto border border-[#E6E0D8]">
+          <div className="overflow-x-auto border border-brand-gold/40">
             <table className="w-full text-left text-xs sm:text-sm tabular-nums">
-              <thead className="bg-[#FAF8F5] border-b border-[#E6E0D8] text-xs uppercase tracking-wider text-[#6E6259]">
+              <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-burgundy">
                 <tr>
                   <th className="py-3 px-3 sm:px-5">Size</th>
                   <th className="py-3 px-3 sm:px-5">Bust</th>
@@ -141,7 +141,7 @@ export function SizeGuidePage() {
                   <th className="py-3 px-3 sm:px-5">Shoulder</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0EBE4]">
+              <tbody className="divide-y divide-brand-stone">
                 {[
                   ['XS', '32"', '26"', '35"', '13.5"'],
                   ['S', '34"', '28"', '37"', '14.0"'],
@@ -151,7 +151,7 @@ export function SizeGuidePage() {
                   ['XXL', '42"', '36"', '45"', '16.0"'],
                 ].map(([sz, bust, waist, hip, sh]) => (
                   <tr key={sz}>
-                    <td className="py-3 px-3 sm:px-5 font-semibold">{sz}</td>
+                    <td className="py-3 px-3 sm:px-5 font-semibold text-brand-burgundy">{sz}</td>
                     <td className="py-3 px-3 sm:px-5">{bust}</td>
                     <td className="py-3 px-3 sm:px-5">{waist}</td>
                     <td className="py-3 px-3 sm:px-5">{hip}</td>
@@ -164,12 +164,12 @@ export function SizeGuidePage() {
         </div>
 
         <div>
-          <h2 className="font-editorial text-2xl font-medium text-[#141210] mb-4">
+          <h2 className="font-editorial text-2xl font-medium text-brand-charcoal mb-4">
             Bottoms: Wide-Leg Trousers, Straight Pants &amp; Palazzos
           </h2>
-          <div className="overflow-x-auto border border-[#E6E0D8]">
+          <div className="overflow-x-auto border border-brand-gold/40">
             <table className="w-full text-left text-xs sm:text-sm tabular-nums">
-              <thead className="bg-[#FAF8F5] border-b border-[#E6E0D8] text-xs uppercase tracking-wider text-[#6E6259]">
+              <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-burgundy">
                 <tr>
                   <th className="py-3 px-3 sm:px-5">Size</th>
                   <th className="py-3 px-3 sm:px-5">Waist</th>
@@ -178,7 +178,7 @@ export function SizeGuidePage() {
                   <th className="py-3 px-3 sm:px-5">Outseam Length</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0EBE4]">
+              <tbody className="divide-y divide-brand-stone">
                 {[
                   ['XS', '26"', '35"', '27.5"', '38.5"'],
                   ['S', '28"', '37"', '27.5"', '39.0"'],
@@ -188,7 +188,7 @@ export function SizeGuidePage() {
                   ['XXL', '36"', '45"', '28.5"', '41.0"'],
                 ].map(([sz, w, h, ins, out]) => (
                   <tr key={sz}>
-                    <td className="py-3 px-3 sm:px-5 font-semibold">{sz}</td>
+                    <td className="py-3 px-3 sm:px-5 font-semibold text-brand-burgundy">{sz}</td>
                     <td className="py-3 px-3 sm:px-5">{w}</td>
                     <td className="py-3 px-3 sm:px-5">{h}</td>
                     <td className="py-3 px-3 sm:px-5">{ins}</td>
@@ -200,22 +200,22 @@ export function SizeGuidePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-[#FAF8F5] border border-[#E6E0D8]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-brand-stone border border-brand-gold/40">
           <div>
-            <h3 className="text-sm font-semibold text-[#141210]">1. Bust</h3>
-            <p className="text-xs text-[#5C4D44] mt-1 leading-relaxed">
+            <h3 className="text-sm font-semibold text-brand-burgundy">1. Bust</h3>
+            <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Measure horizontally across the fullest part of your chest with arms relaxed at your sides.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-[#141210]">2. Waist</h3>
-            <p className="text-xs text-[#5C4D44] mt-1 leading-relaxed">
+            <h3 className="text-sm font-semibold text-brand-burgundy">2. Waist</h3>
+            <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Measure around the narrowest part of your natural waistline, keeping the tape comfortable.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-[#141210]">3. Hip</h3>
-            <p className="text-xs text-[#5C4D44] mt-1 leading-relaxed">
+            <h3 className="text-sm font-semibold text-brand-burgundy">3. Hip</h3>
+            <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Stand with feet together and measure around the fullest part of your hips.
             </p>
           </div>
@@ -235,39 +235,39 @@ function PolicyLayout({
   sections: Array<{ heading: string; body: string }>;
 }) {
   return (
-    <div className="bg-white">
+    <div className="bg-brand-ivory">
       <PageMeta title={`${title} — ${siteConfig.brandName}`} description={subtitle} />
 
-      <section className="bg-[#FAF8F5] border-b border-[#E6E0D8]">
+      <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
             Store Policies · {siteConfig.brandName}
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-[#141210] mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
             {title}
           </h1>
-          <p className="text-sm text-[#5C4D44] mt-3">{subtitle}</p>
+          <p className="text-sm text-brand-charcoal/80 mt-3">{subtitle}</p>
         </div>
       </section>
 
       <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div className="p-4 bg-[#FAF8F5] border border-[#E6E0D8] text-xs text-[#5C4D44]">
-          <strong className="text-[#141210]">Draft Policy Notice:</strong> {siteConfig.legalNotice}
+        <div className="p-4 bg-brand-stone border border-brand-gold/40 text-xs text-brand-charcoal/80">
+          <strong className="text-brand-burgundy">Draft Policy Notice:</strong> {siteConfig.legalNotice}
         </div>
 
         {sections.map((sec) => (
           <section key={sec.heading} className="space-y-2.5">
-            <h2 className="font-editorial text-2xl font-medium text-[#141210]">
+            <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
               {sec.heading}
             </h2>
-            <p className="text-sm text-[#5C4D44] leading-relaxed">{sec.body}</p>
+            <p className="text-sm text-brand-charcoal/80 leading-relaxed">{sec.body}</p>
           </section>
         ))}
 
-        <div className="pt-6 border-t border-[#E6E0D8] text-xs text-[#6E6259] flex flex-wrap gap-4">
+        <div className="pt-6 border-t border-brand-stone text-xs text-brand-charcoal/70 flex flex-wrap gap-4">
           <span>Questions? Contact {siteConfig.contact.supportEmail}</span>
           <span>·</span>
-          <Link to="/contact" className="underline text-[#231917]">
+          <Link to="/contact" className="underline text-brand-burgundy">
             Contact Support
           </Link>
         </div>

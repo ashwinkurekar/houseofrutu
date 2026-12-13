@@ -242,7 +242,7 @@ export function CheckoutPage() {
           contact: shippingPayload.phone,
         },
         theme: {
-          color: '#231917',
+          color: '#54151E',
         },
         handler: async (response: {
           razorpay_order_id: string;
@@ -304,36 +304,36 @@ export function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="bg-white py-20 px-4 text-center">
+      <div className="bg-brand-ivory py-20 px-4 text-center">
         <PageMeta title={`Checkout — ${siteConfig.brandName}`} />
-        <h1 className="font-editorial text-4xl text-[#141210]">Your Shopping Bag is Empty</h1>
-        <p className="text-sm text-[#5C4D44] mt-3">
+        <h1 className="font-editorial text-4xl text-brand-charcoal">Your Shopping Bag is Empty</h1>
+        <p className="text-sm text-brand-charcoal/75 mt-3">
           Add garments to your shopping bag before proceeding to checkout.
         </p>
         <Link
           to="/shop"
-          className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em]"
+          className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
         >
           <span>Shop Collection</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 text-brand-gold" />
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-brand-ivory">
       <PageMeta
         title={`Secure Checkout — ${siteConfig.brandName}`}
         description={`Complete your ${siteConfig.brandName} order securely via Razorpay online checkout.`}
       />
 
-      <section className="bg-[#FAF8F5] border-b border-[#E6E0D8]">
+      <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
             {siteConfig.brandName} · Website Checkout
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-[#141210] mt-1.5">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-1.5">
             Secure Checkout
           </h1>
         </div>
@@ -343,13 +343,13 @@ export function CheckoutPage() {
         {/* Left: Customer Auth + Delivery Address */}
         <div className="lg:col-span-7 space-y-6 sm:space-y-8 min-w-0">
           {gatewayStatus && !gatewayStatus.ready && (
-            <div className="p-4 bg-[#FAF8F5] border border-[#8C5A3C] text-xs text-[#3B302B] flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-[#8C5A3C] shrink-0 mt-0.5" />
+            <div className="p-4 bg-brand-stone border border-brand-gold text-xs text-brand-charcoal flex items-start gap-3">
+              <AlertCircle className="w-4 h-4 text-brand-burgundy shrink-0 mt-0.5" />
               <div className="space-y-1 min-w-0">
-                <p className="font-semibold text-[#141210]">
+                <p className="font-semibold text-brand-charcoal">
                   Payment Gateway &amp; Server Verification Pending Setup
                 </p>
-                <p>
+                <p className="text-brand-charcoal/80">
                   Checkout UI and server-side Razorpay endpoints are prepared. Live payment requires running your Supabase SQL migration and configuring server environment keys (<code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>).
                 </p>
               </div>
@@ -357,23 +357,23 @@ export function CheckoutPage() {
           )}
 
           {!authLoading && !user ? (
-            <div className="p-5 sm:p-8 bg-[#FAF8F5] border border-[#E6E0D8] space-y-4">
-              <h2 className="font-editorial text-2xl font-medium text-[#141210]">
+            <div className="p-5 sm:p-8 bg-brand-stone border border-brand-gold/40 space-y-4">
+              <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
                 Sign In to Continue Checkout
               </h2>
-              <p className="text-sm text-[#5C4D44]">
+              <p className="text-sm text-brand-charcoal/80">
                 Every customer places orders through an authenticated {siteConfig.brandName} account so your delivery addresses, payment receipts, and tracking history remain private and accessible.
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
                 <Link
                   to="/login?redirect=/checkout"
-                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em]"
+                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
                 >
                   Sign In with Email
                 </Link>
                 <Link
                   to="/register?redirect=/checkout"
-                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center border border-[#231917] text-[#141210] text-xs font-semibold uppercase tracking-[0.14em] bg-white"
+                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center border border-brand-burgundy text-brand-burgundy text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
                 >
                   Create New Account
                 </Link>
@@ -381,12 +381,12 @@ export function CheckoutPage() {
             </div>
           ) : (
             <form id="checkout-form" onSubmit={handlePayNow} noValidate className="space-y-7">
-              <div className="p-4 sm:p-5 bg-[#FAF8F5] border border-[#E6E0D8] flex items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 bg-brand-stone border border-brand-gold/35 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs uppercase tracking-[0.14em] text-[#6E6259]">
+                  <p className="text-xs uppercase tracking-[0.14em] text-brand-burgundy font-medium">
                     Signed-In Customer
                   </p>
-                  <p className="text-sm font-medium text-[#141210] mt-0.5 break-all sm:break-normal">
+                  <p className="text-sm font-medium text-brand-charcoal mt-0.5 break-all sm:break-normal">
                     {profile?.fullName || 'Customer'} · {user?.email}
                   </p>
                 </div>
@@ -395,8 +395,8 @@ export function CheckoutPage() {
 
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#231917]" />
-                  <h2 className="font-editorial text-2xl font-medium text-[#141210]">
+                  <MapPin className="w-4 h-4 text-brand-burgundy" />
+                  <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
                     1. Delivery Address
                   </h2>
                 </div>
@@ -408,8 +408,8 @@ export function CheckoutPage() {
                         key={addr.id}
                         className={`block p-4 border cursor-pointer transition-colors ${
                           selectedAddressId === addr.id
-                            ? 'border-[#231917] bg-[#FAF8F5]'
-                            : 'border-[#E6E0D8] hover:border-[#8E837A]'
+                            ? 'border-brand-gold ring-1 ring-brand-gold bg-brand-stone'
+                            : 'border-brand-stone hover:border-brand-gold/60'
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -418,18 +418,18 @@ export function CheckoutPage() {
                             name="savedAddress"
                             checked={selectedAddressId === addr.id}
                             onChange={() => setSelectedAddressId(addr.id)}
-                            className="mt-1 accent-[#231917]"
+                            className="mt-1 accent-brand-burgundy"
                           />
                           <div className="text-sm">
-                            <p className="font-semibold text-[#141210]">
+                            <p className="font-semibold text-brand-charcoal">
                               {addr.label} · {addr.recipientName}
                             </p>
-                            <p className="text-xs text-[#5C4D44] mt-0.5">
+                            <p className="text-xs text-brand-charcoal/80 mt-0.5">
                               {addr.addressLine1}
                               {addr.addressLine2 ? `, ${addr.addressLine2}` : ''}, {addr.city},{' '}
                               {addr.state} — {addr.pinCode}
                             </p>
-                            <p className="text-xs text-[#6E6259] mt-0.5 tabular-nums">
+                            <p className="text-xs text-brand-charcoal/65 mt-0.5 tabular-nums">
                               Phone: {addr.phone}
                             </p>
                           </div>
@@ -440,17 +440,17 @@ export function CheckoutPage() {
                     <label
                       className={`block p-4 border cursor-pointer transition-colors ${
                         selectedAddressId === 'new'
-                          ? 'border-[#231917] bg-[#FAF8F5]'
-                          : 'border-[#E6E0D8]'
+                          ? 'border-brand-gold ring-1 ring-brand-gold bg-brand-stone'
+                          : 'border-brand-stone'
                       }`}
                     >
-                      <div className="flex items-center gap-3 text-sm font-medium text-[#141210]">
+                      <div className="flex items-center gap-3 text-sm font-medium text-brand-charcoal">
                         <input
                           type="radio"
                           name="savedAddress"
                           checked={selectedAddressId === 'new'}
                           onChange={() => setSelectedAddressId('new')}
-                          className="accent-[#231917]"
+                          className="accent-brand-burgundy"
                         />
                         <span>Use a new delivery address</span>
                       </div>
@@ -459,26 +459,26 @@ export function CheckoutPage() {
                 )}
 
                 {selectedAddressId === 'new' && (
-                  <div className="p-4 sm:p-6 border border-[#E6E0D8] space-y-4">
+                  <div className="p-4 sm:p-6 border border-brand-stone bg-brand-stone/35 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-[#231917] mb-1">
+                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
                           Recipient Full Name *
                         </label>
                         <input
                           type="text"
                           value={recipientName}
                           onChange={(e) => setRecipientName(e.target.value)}
-                          className="w-full min-h-[44px] px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
                         />
                         {formErrors.recipientName && (
-                          <p className="text-xs text-[#7D2E18] mt-1">
+                          <p className="text-xs text-brand-burgundy mt-1">
                             {formErrors.recipientName}
                           </p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#231917] mb-1">
+                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
                           Mobile Number *
                         </label>
                         <input
@@ -486,16 +486,16 @@ export function CheckoutPage() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="10-digit mobile number"
-                          className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm tabular-nums"
+                          className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm tabular-nums"
                         />
                         {formErrors.phone && (
-                          <p className="text-xs text-[#7D2E18] mt-1">{formErrors.phone}</p>
+                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.phone}</p>
                         )}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-burgundy mb-1">
                         Street Address *
                       </label>
                       <textarea
@@ -503,10 +503,10 @@ export function CheckoutPage() {
                         value={addressLine}
                         onChange={(e) => setAddressLine(e.target.value)}
                         placeholder="Flat / House No., Building, Street, Area"
-                        className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                        className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
                       />
                       {formErrors.addressLine && (
-                        <p className="text-xs text-[#7D2E18] mt-1">
+                        <p className="text-xs text-brand-burgundy mt-1">
                           {formErrors.addressLine}
                         </p>
                       )}
@@ -514,35 +514,35 @@ export function CheckoutPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-[#231917] mb-1">
+                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
                           City *
                         </label>
                         <input
                           type="text"
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          className="w-full px-3 py-2.5 border border-[#E6E0D8] text-sm"
+                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
                         />
                         {formErrors.city && (
-                          <p className="text-xs text-[#7D2E18] mt-1">{formErrors.city}</p>
+                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.city}</p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#231917] mb-1">
+                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
                           State *
                         </label>
                         <input
                           type="text"
                           value={stateName}
                           onChange={(e) => setStateName(e.target.value)}
-                          className="w-full px-3 py-2.5 border border-[#E6E0D8] text-sm"
+                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
                         />
                         {formErrors.state && (
-                          <p className="text-xs text-[#7D2E18] mt-1">{formErrors.state}</p>
+                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.state}</p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#231917] mb-1">
+                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
                           PIN Code *
                         </label>
                         <input
@@ -550,20 +550,20 @@ export function CheckoutPage() {
                           maxLength={6}
                           value={pinCode}
                           onChange={(e) => setPinCode(e.target.value)}
-                          className="w-full px-3 py-2.5 border border-[#E6E0D8] text-sm tabular-nums"
+                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm tabular-nums"
                         />
                         {formErrors.pinCode && (
-                          <p className="text-xs text-[#7D2E18] mt-1">{formErrors.pinCode}</p>
+                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.pinCode}</p>
                         )}
                       </div>
                     </div>
 
-                    <label className="inline-flex items-center gap-2 text-xs text-[#5C4D44]">
+                    <label className="inline-flex items-center gap-2 text-xs text-brand-charcoal/80">
                       <input
                         type="checkbox"
                         checked={saveNewAddress}
                         onChange={(e) => setSaveNewAddress(e.target.checked)}
-                        className="accent-[#231917]"
+                        className="accent-brand-burgundy"
                       />
                       <span>Save this address to my account for future orders</span>
                     </label>
@@ -571,7 +571,7 @@ export function CheckoutPage() {
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-[#231917] mb-1">
+                  <label className="block text-xs font-medium text-brand-burgundy mb-1">
                     Delivery Instructions (Optional)
                   </label>
                   <input
@@ -579,7 +579,7 @@ export function CheckoutPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Gate code, preferred delivery window, etc."
-                    className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                    className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
                   />
                 </div>
               </div>
@@ -588,15 +588,15 @@ export function CheckoutPage() {
         </div>
 
         {/* Right: Order Summary + Razorpay Online Payment */}
-        <div className="lg:col-span-5 bg-[#FAF8F5] border border-[#E6E0D8] p-5 sm:p-8 space-y-6 lg:sticky lg:top-24 min-w-0">
-          <h2 className="font-editorial text-2xl font-medium text-[#141210]">
+        <div className="lg:col-span-5 bg-brand-stone border border-brand-gold/40 p-5 sm:p-8 space-y-6 lg:sticky lg:top-24 min-w-0">
+          <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
             2. Order Summary &amp; Payment
           </h2>
 
-          <div className="divide-y divide-[#E6E0D8] max-h-72 overflow-y-auto pr-1">
+          <div className="divide-y divide-brand-charcoal/15 max-h-72 overflow-y-auto pr-1">
             {items.map((item) => (
               <div key={item.cartItemId} className="py-3 flex gap-3">
-                <div className="w-14 aspect-[3/4] shrink-0 bg-white overflow-hidden">
+                <div className="w-14 aspect-[3/4] shrink-0 bg-brand-ivory overflow-hidden">
                   <ProductVisual
                     name={item.name}
                     primaryImage={item.primaryImage}
@@ -606,32 +606,32 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-[#141210] truncate">{item.name}</p>
-                  <p className="text-xs text-[#6E6259]">
+                  <p className="text-sm font-medium text-brand-charcoal truncate">{item.name}</p>
+                  <p className="text-xs text-brand-charcoal/70">
                     {item.selectedSize} · {item.selectedColor.name} · Qty {item.quantity}
                   </p>
                 </div>
-                <p className="text-sm font-semibold tabular-nums text-[#141210] shrink-0">
+                <p className="text-sm font-semibold tabular-nums text-brand-charcoal shrink-0">
                   {formatINR(item.price * item.quantity)}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="space-y-2 text-sm pt-2 border-t border-[#E6E0D8]">
-            <div className="flex justify-between text-[#5C4D44]">
+          <div className="space-y-2 text-sm pt-2 border-t border-brand-charcoal/15">
+            <div className="flex justify-between text-brand-charcoal/80">
               <span>Subtotal</span>
-              <span className="tabular-nums font-medium text-[#141210]">
+              <span className="tabular-nums font-medium text-brand-charcoal">
                 {formatINR(subtotal)}
               </span>
             </div>
-            <div className="flex justify-between text-[#5C4D44]">
+            <div className="flex justify-between text-brand-charcoal/80">
               <span>Shipping</span>
               <span className="tabular-nums">
                 {estimatedShipping === 0 ? 'FREE (₹0)' : formatINR(estimatedShipping)}
               </span>
             </div>
-            <div className="flex justify-between pt-3 border-t border-[#E6E0D8] text-base font-semibold text-[#141210]">
+            <div className="flex justify-between pt-3 border-t border-brand-charcoal/15 text-base font-semibold text-brand-charcoal">
               <span>Total Payable</span>
               <span className="tabular-nums">{formatINR(estimatedTotal)}</span>
             </div>
@@ -640,7 +640,7 @@ export function CheckoutPage() {
           {checkoutError && (
             <div
               role="alert"
-              className="p-3.5 bg-[#FDF3EF] border border-[#E3B4A4] text-xs text-[#7D2E18]"
+              className="p-3.5 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy"
             >
               {checkoutError}
             </div>
@@ -651,9 +651,9 @@ export function CheckoutPage() {
               type="submit"
               form="checkout-form"
               disabled={submitting}
-              className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-[#3A2B27] disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 text-center"
+              className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-brand-burgundy-hover disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 text-center"
             >
-              <CreditCard className="w-4 h-4 shrink-0" />
+              <CreditCard className="w-4 h-4 shrink-0 text-brand-gold" />
               <span className="leading-snug">
                 {submitting
                   ? 'Preparing Secure Payment...'
@@ -662,13 +662,13 @@ export function CheckoutPage() {
             </button>
           )}
 
-          <div className="pt-2 space-y-2 text-xs text-[#6E6259]">
-            <p className="flex items-center gap-2 text-[#141210] font-medium">
+          <div className="pt-2 space-y-2 text-xs text-brand-charcoal/70">
+            <p className="flex items-center gap-2 text-brand-charcoal font-medium">
               <ShieldCheck className="w-4 h-4 text-[#3C6E47]" />
               <span>Server-verified Razorpay checkout (UPI, Cards, NetBanking)</span>
             </p>
             <p className="flex items-center gap-2">
-              <Lock className="w-3.5 h-3.5" />
+              <Lock className="w-3.5 h-3.5 text-brand-burgundy" />
               <span>All payments are verified server-side before order confirmation.</span>
             </p>
             <a
@@ -677,9 +677,9 @@ export function CheckoutPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 pt-2 text-[#231917] underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 pt-2 text-brand-burgundy underline underline-offset-4"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
+              <MessageCircle className="w-3.5 h-3.5 text-brand-gold" />
               <span>Need help? Chat with Support on WhatsApp</span>
             </a>
           </div>

@@ -46,21 +46,21 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-brand-ivory">
       <PageMeta
         title={`Contact Us — ${siteConfig.brandName}`}
         description={`Reach ${siteConfig.brandName} customer support via WhatsApp (${siteConfig.whatsapp.displayNumber}), email, or our Mumbai sample studio address.`}
       />
 
-      <section className="bg-[#FAF8F5] border-b border-[#E6E0D8]">
+      <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
             Client Concierge · {siteConfig.brandName}
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-[#141210] mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
             Contact Us
           </h1>
-          <p className="text-sm sm:text-base text-[#5C4D44] mt-3 max-w-2xl">
+          <p className="text-sm sm:text-base text-brand-charcoal/80 mt-3 max-w-2xl">
             Questions about sizing, custom sleeve notes, order availability, or exchanges? Our studio team responds personally via WhatsApp and email.
           </p>
         </div>
@@ -69,82 +69,82 @@ export function ContactPage() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
         {/* Left: Direct Channels */}
         <div className="lg:col-span-5 space-y-6 min-w-0">
-          <div className="p-5 sm:p-6 bg-[#FAF8F5] border border-[#E6E0D8] space-y-5">
-            <h2 className="font-editorial text-2xl font-medium text-[#141210]">
+          <div className="p-5 sm:p-6 bg-brand-stone border border-brand-gold/40 space-y-5">
+            <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
               Direct Channels
             </h2>
 
-            <div className="space-y-4 text-sm text-[#3B302B]">
+            <div className="space-y-4 text-sm text-brand-charcoal">
               <div className="flex items-start gap-3">
-                <MessageCircle className="w-4 h-4 text-[#231917] shrink-0 mt-1" />
+                <MessageCircle className="w-4 h-4 text-brand-burgundy shrink-0 mt-1" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#141210]">WhatsApp Support &amp; Product Enquiries</p>
-                  <p className="text-[#5C4D44] tabular-nums">{siteConfig.whatsapp.displayNumber}</p>
+                  <p className="font-semibold text-brand-charcoal">WhatsApp Support &amp; Product Enquiries</p>
+                  <p className="text-brand-charcoal/80 tabular-nums">{siteConfig.whatsapp.displayNumber}</p>
                   <a
                     href={buildSupportWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-2 px-4 py-2.5 bg-[#231917] text-white text-xs font-medium hover:bg-[#3A2B27] transition-colors"
+                    className="mt-2 inline-flex items-center gap-2 px-4 py-2.5 bg-brand-burgundy text-brand-ivory text-xs font-medium hover:bg-brand-burgundy-hover transition-colors"
                   >
                     <span>Message on WhatsApp</span>
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-[#E6E0D8]">
-                <Phone className="w-4 h-4 text-[#231917] shrink-0 mt-1" />
+              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
+                <Phone className="w-4 h-4 text-brand-burgundy shrink-0 mt-1" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#141210]">Business Phone</p>
-                  <p className="text-[#5C4D44] tabular-nums">{siteConfig.contact.phoneDisplay}</p>
+                  <p className="font-semibold text-brand-charcoal">Business Phone</p>
+                  <p className="text-brand-charcoal/80 tabular-nums">{siteConfig.contact.phoneDisplay}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-[#E6E0D8]">
-                <Mail className="w-4 h-4 text-[#231917] shrink-0 mt-1" />
+              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
+                <Mail className="w-4 h-4 text-brand-burgundy shrink-0 mt-1" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#141210]">Customer Support Email</p>
+                  <p className="font-semibold text-brand-charcoal">Customer Support Email</p>
                   <a
                     href={`mailto:${siteConfig.contact.supportEmail}`}
-                    className="text-[#5C4D44] underline underline-offset-4 hover:text-[#141210] break-all sm:break-normal"
+                    className="text-brand-burgundy underline underline-offset-4 hover:text-brand-charcoal break-all sm:break-normal"
                   >
                     {siteConfig.contact.supportEmail}
                   </a>
-                  <p className="text-xs text-[#6E6259] mt-0.5">{siteConfig.contact.responseWindow}</p>
+                  <p className="text-xs text-brand-charcoal/65 mt-0.5">{siteConfig.contact.responseWindow}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-[#E6E0D8]">
-                <Clock className="w-4 h-4 text-[#231917] shrink-0 mt-1" />
+              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
+                <Clock className="w-4 h-4 text-brand-burgundy shrink-0 mt-1" />
                 <div>
-                  <p className="font-semibold text-[#141210]">Business Hours</p>
-                  <p className="text-[#5C4D44]">{siteConfig.contact.businessHours}</p>
+                  <p className="font-semibold text-brand-charcoal">Business Hours</p>
+                  <p className="text-brand-charcoal/80">{siteConfig.contact.businessHours}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-[#E6E0D8]">
-                <MapPin className="w-4 h-4 text-[#231917] shrink-0 mt-1" />
+              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
+                <MapPin className="w-4 h-4 text-brand-burgundy shrink-0 mt-1" />
                 <div>
-                  <p className="font-semibold text-[#141210]">Studio Address (Editable Sample)</p>
-                  <p className="text-[#5C4D44]">{siteConfig.contact.studioAddressLine1}</p>
-                  <p className="text-[#5C4D44]">{siteConfig.contact.studioAddressLine2}</p>
+                  <p className="font-semibold text-brand-charcoal">Studio Address (Editable Sample)</p>
+                  <p className="text-brand-charcoal/80">{siteConfig.contact.studioAddressLine1}</p>
+                  <p className="text-brand-charcoal/80">{siteConfig.contact.studioAddressLine2}</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="p-6 border border-[#E6E0D8] space-y-3">
-            <h3 className="text-sm font-semibold text-[#141210]">Quick Answers</h3>
-            <p className="text-xs text-[#5C4D44]">
+          <div className="p-6 bg-brand-stone/50 border border-brand-gold/30 space-y-3">
+            <h3 className="text-sm font-semibold text-brand-charcoal">Quick Answers</h3>
+            <p className="text-xs text-brand-charcoal/80">
               Looking for dispatch timelines, size measurements, or exchange eligibility?
             </p>
             <div className="flex flex-wrap gap-3 text-xs font-medium">
-              <Link to="/faq" className="underline underline-offset-4 text-[#231917]">
+              <Link to="/faq" className="underline underline-offset-4 text-brand-burgundy">
                 Read FAQ
               </Link>
-              <Link to="/size-guide" className="underline underline-offset-4 text-[#231917]">
+              <Link to="/size-guide" className="underline underline-offset-4 text-brand-burgundy">
                 Size Guide
               </Link>
-              <Link to="/return-policy" className="underline underline-offset-4 text-[#231917]">
+              <Link to="/return-policy" className="underline underline-offset-4 text-brand-burgundy">
                 Return Policy
               </Link>
             </div>
@@ -153,18 +153,18 @@ export function ContactPage() {
 
         {/* Right: Validated Contact Form with Mailto Fallback */}
         <div className="lg:col-span-7 min-w-0">
-          <div className="p-5 sm:p-10 border border-[#E6E0D8] bg-white">
-            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+          <div className="p-5 sm:p-10 border border-brand-gold/40 bg-brand-stone/35">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
               Send an Inquiry
             </h2>
-            <p className="text-xs text-[#6E6259] mt-1.5">
+            <p className="text-xs text-brand-charcoal/70 mt-1.5">
               Frontend validation prepares a direct email draft for your mail client—no messages are transmitted to a backend server yet.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#231917] mb-1">
+                  <label className="block text-xs font-medium text-brand-burgundy mb-1">
                     Full Name *
                   </label>
                   <input
@@ -172,13 +172,13 @@ export function ContactPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-[#E6E0D8] focus:border-[#231917] text-sm focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
                   />
-                  {errors.name && <p className="text-xs text-[#7D2E18] mt-1">{errors.name}</p>}
+                  {errors.name && <p className="text-xs text-brand-burgundy mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#231917] mb-1">
+                  <label className="block text-xs font-medium text-brand-burgundy mb-1">
                     Email Address *
                   </label>
                   <input
@@ -186,14 +186,14 @@ export function ContactPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 border border-[#E6E0D8] focus:border-[#231917] text-sm focus:outline-none"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
                   />
-                  {errors.email && <p className="text-xs text-[#7D2E18] mt-1">{errors.email}</p>}
+                  {errors.email && <p className="text-xs text-brand-burgundy mt-1">{errors.email}</p>}
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#231917] mb-1">
+                <label className="block text-xs font-medium text-brand-burgundy mb-1">
                   Subject *
                 </label>
                 <input
@@ -201,13 +201,13 @@ export function ContactPage() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Sizing question, bulk order, exchange request..."
-                  className="w-full min-h-[44px] px-3.5 py-2.5 border border-[#E6E0D8] focus:border-[#231917] text-sm focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
                 />
-                {errors.subject && <p className="text-xs text-[#7D2E18] mt-1">{errors.subject}</p>}
+                {errors.subject && <p className="text-xs text-brand-burgundy mt-1">{errors.subject}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#231917] mb-1">
+                <label className="block text-xs font-medium text-brand-burgundy mb-1">
                   Message *
                 </label>
                 <textarea
@@ -215,22 +215,22 @@ export function ContactPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share your message or product SKU..."
-                  className="w-full px-3.5 py-2.5 border border-[#E6E0D8] focus:border-[#231917] text-sm focus:outline-none"
+                  className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
                 />
-                {errors.message && <p className="text-xs text-[#7D2E18] mt-1">{errors.message}</p>}
+                {errors.message && <p className="text-xs text-brand-burgundy mt-1">{errors.message}</p>}
               </div>
 
               <button
                 type="submit"
-                className="w-full sm:w-auto min-h-[46px] px-7 py-3.5 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#3A2B27] transition-colors"
+                className="w-full sm:w-auto min-h-[46px] px-7 py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
               >
                 Prepare Email Draft
               </button>
             </form>
 
             {mailtoHref && (
-              <div className="mt-6 p-4 bg-[#FAF8F5] border border-[#231917] space-y-2.5 text-xs text-[#3B302B]">
-                <p className="font-semibold text-[#141210]">
+              <div className="mt-6 p-4 bg-brand-stone border border-brand-gold space-y-2.5 text-xs text-brand-charcoal">
+                <p className="font-semibold text-brand-burgundy">
                   Inquiry Validated — Ready to Send via Your Email App
                 </p>
                 <p>
@@ -240,7 +240,7 @@ export function ContactPage() {
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a
                     href={mailtoHref}
-                    className="px-4 py-2 bg-[#231917] text-white font-medium"
+                    className="px-4 py-2 bg-brand-burgundy text-brand-ivory font-medium hover:bg-brand-burgundy-hover transition-colors"
                   >
                     Open Email App
                   </a>
@@ -248,7 +248,7 @@ export function ContactPage() {
                     href={buildSupportWhatsAppUrl(`Hello ${siteConfig.brandName}, regarding "${subject.trim()}": ${message.trim()}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 border border-[#231917] text-[#141210] font-medium"
+                    className="px-4 py-2 border border-brand-burgundy text-brand-burgundy bg-brand-ivory font-medium hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
                   >
                     Send on WhatsApp Instead
                   </a>

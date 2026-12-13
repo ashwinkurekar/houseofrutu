@@ -172,19 +172,19 @@ export function CatalogExplorer({
       <div>
         <label
           htmlFor="catalog-search"
-          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231917] mb-2.5"
+          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5"
         >
           Search Collection
         </label>
         <div className="relative">
-          <Search className="w-4 h-4 text-[#8E837A] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-brand-charcoal/55 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             id="catalog-search"
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Name, fabric, SKU..."
-            className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#E6E0D8] focus:border-[#231917] text-sm text-[#141210] placeholder:text-[#8E837A] focus:outline-none"
+            className="w-full pl-9 pr-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none"
           />
         </div>
       </div>
@@ -192,7 +192,7 @@ export function CatalogExplorer({
       {/* Category Filter */}
       {!fixedCategory && (
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231917] mb-2.5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
             Category
           </p>
           <div className="space-y-1.5">
@@ -201,8 +201,8 @@ export function CatalogExplorer({
               onClick={() => setSelectedCategory('all')}
               className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                 selectedCategory === 'all'
-                  ? 'bg-[#231917] text-white font-medium'
-                  : 'text-[#5C4D44] hover:bg-[#FAF8F5]'
+                  ? 'bg-brand-burgundy text-brand-ivory font-medium border-l-2 border-brand-gold'
+                  : 'text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
               All Categories
@@ -214,8 +214,8 @@ export function CatalogExplorer({
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                   selectedCategory === cat.slug
-                    ? 'bg-[#231917] text-white font-medium'
-                    : 'text-[#5C4D44] hover:bg-[#FAF8F5]'
+                    ? 'bg-brand-burgundy text-brand-ivory font-medium border-l-2 border-brand-gold'
+                    : 'text-brand-charcoal/80 hover:bg-brand-stone'
                 }`}
               >
                 {cat.label}
@@ -227,7 +227,7 @@ export function CatalogExplorer({
 
       {/* Price Range Filter */}
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231917] mb-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
           Price Range
         </p>
         <div className="space-y-1.5">
@@ -238,8 +238,8 @@ export function CatalogExplorer({
               onClick={() => setSelectedPriceRange(range.id)}
               className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                 selectedPriceRange === range.id
-                  ? 'bg-[#231917] text-white font-medium'
-                  : 'text-[#5C4D44] hover:bg-[#FAF8F5]'
+                  ? 'bg-brand-burgundy text-brand-ivory font-medium border-l-2 border-brand-gold'
+                  : 'text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
               {range.label}
@@ -250,7 +250,7 @@ export function CatalogExplorer({
 
       {/* Size Filter */}
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231917] mb-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
           Size
         </p>
         <div className="flex flex-wrap gap-2">
@@ -259,8 +259,8 @@ export function CatalogExplorer({
             onClick={() => setSelectedSize('all')}
             className={`px-3 py-1.5 text-xs border transition-colors ${
               selectedSize === 'all'
-                ? 'border-[#231917] bg-[#231917] text-white'
-                : 'border-[#E6E0D8] text-[#5C4D44] hover:border-[#231917]'
+                ? 'border-brand-burgundy bg-brand-burgundy text-brand-ivory ring-1 ring-brand-gold/50'
+                : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-burgundy'
             }`}
           >
             All
@@ -272,8 +272,8 @@ export function CatalogExplorer({
               onClick={() => setSelectedSize(sz)}
               className={`px-3 py-1.5 text-xs border transition-colors ${
                 selectedSize === sz
-                  ? 'border-[#231917] bg-[#231917] text-white'
-                  : 'border-[#E6E0D8] text-[#5C4D44] hover:border-[#231917]'
+                  ? 'border-brand-burgundy bg-brand-burgundy text-brand-ivory ring-1 ring-brand-gold/50'
+                  : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-burgundy'
               }`}
             >
               {sz}
@@ -284,7 +284,7 @@ export function CatalogExplorer({
 
       {/* Colour Filter */}
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#231917] mb-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
           Colour
         </p>
         <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -293,8 +293,8 @@ export function CatalogExplorer({
             onClick={() => setSelectedColor('all')}
             className={`w-full text-left px-3 py-1.5 text-xs border transition-colors ${
               selectedColor === 'all'
-                ? 'border-[#231917] bg-[#231917] text-white'
-                : 'border-transparent text-[#5C4D44] hover:bg-[#FAF8F5]'
+                ? 'border-brand-burgundy bg-brand-burgundy text-brand-ivory'
+                : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
             }`}
           >
             All Shades
@@ -306,12 +306,12 @@ export function CatalogExplorer({
               onClick={() => setSelectedColor(col.name)}
               className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-xs transition-colors ${
                 selectedColor === col.name
-                  ? 'bg-[#231917] text-white font-medium'
-                  : 'text-[#5C4D44] hover:bg-[#FAF8F5]'
+                  ? 'bg-brand-burgundy text-brand-ivory font-medium'
+                  : 'text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
               <span
-                className="w-3.5 h-3.5 border border-[#D4CCC1] shrink-0"
+                className="w-3.5 h-3.5 border border-brand-charcoal/25 shrink-0"
                 style={{ backgroundColor: col.hex }}
               />
               <span className="truncate">{col.name}</span>
@@ -324,7 +324,7 @@ export function CatalogExplorer({
         <button
           type="button"
           onClick={handleClearFilters}
-          className="w-full py-2.5 border border-[#231917] text-xs font-medium uppercase tracking-[0.12em] text-[#231917] hover:bg-[#231917] hover:text-white transition-colors"
+          className="w-full py-2.5 border border-brand-burgundy text-xs font-medium uppercase tracking-[0.12em] text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
         >
           Clear All Filters
         </button>
@@ -333,17 +333,17 @@ export function CatalogExplorer({
   );
 
   return (
-    <div className="bg-white">
+    <div className="bg-brand-ivory">
       {/* Editorial Collection Header */}
-      <section className="bg-[#FAF8F5] border-b border-[#E6E0D8]">
+      <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
             {siteConfig.brandName} · Collection
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-[#141210] mt-2 text-balance">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2 text-balance">
             {title}
           </h1>
-          <p className="text-sm sm:text-base text-[#5C4D44] mt-3 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-brand-charcoal/80 mt-3 max-w-2xl leading-relaxed">
             {subtitle}
           </p>
         </div>
@@ -351,19 +351,19 @@ export function CatalogExplorer({
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         {/* Toolbar: Product Count + Mobile Filter Button + Sort */}
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-[#E6E0D8]">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-brand-stone">
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 px-4 py-2 min-h-[40px] border border-[#E6E0D8] text-xs font-medium text-[#141210]"
+              className="lg:hidden inline-flex items-center gap-2 px-4 py-2 min-h-[40px] bg-brand-stone/60 border border-brand-gold/50 text-xs font-medium text-brand-charcoal"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-brand-burgundy" />
               <span>Filters</span>
             </button>
 
-            <p className="text-xs sm:text-sm text-[#5C4D44] tabular-nums">
-              Showing <strong className="text-[#141210]">{filteredProducts.length}</strong>{' '}
+            <p className="text-xs sm:text-sm text-brand-charcoal/75 tabular-nums">
+              Showing <strong className="text-brand-charcoal">{filteredProducts.length}</strong>{' '}
               {filteredProducts.length === 1 ? 'product' : 'products'}
             </p>
 
@@ -371,7 +371,7 @@ export function CatalogExplorer({
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="text-xs text-[#8C5A3C] underline underline-offset-4 hover:text-[#231917]"
+                className="text-xs text-brand-burgundy underline underline-offset-4 hover:text-brand-charcoal"
               >
                 Clear filters
               </button>
@@ -379,14 +379,14 @@ export function CatalogExplorer({
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-            <label htmlFor="catalog-sort" className="text-xs text-[#6E6259] whitespace-nowrap">
+            <label htmlFor="catalog-sort" className="text-xs text-brand-charcoal/70 whitespace-nowrap">
               Sort by
             </label>
             <select
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="flex-1 sm:flex-none px-3 py-2 min-h-[40px] bg-white border border-[#E6E0D8] focus:border-[#231917] text-xs sm:text-sm text-[#141210] focus:outline-none"
+              className="flex-1 sm:flex-none px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/25 focus:border-brand-burgundy text-xs sm:text-sm text-brand-charcoal focus:outline-none"
             >
               <option value="newest">Newest Arrivals</option>
               <option value="popular">Popularity</option>
@@ -404,18 +404,18 @@ export function CatalogExplorer({
 
           <div className="min-w-0">
             {filteredProducts.length === 0 ? (
-              <div className="py-14 sm:py-16 px-6 bg-[#FAF8F5] border border-[#E6E0D8] text-center">
-                <p className="font-editorial text-2xl text-[#141210]">
+              <div className="py-14 sm:py-16 px-6 bg-brand-stone border border-brand-gold/40 text-center">
+                <p className="font-editorial text-2xl text-brand-charcoal">
                   No silhouettes matched your selection
                 </p>
-                <p className="text-sm text-[#6E6259] mt-2">
+                <p className="text-sm text-brand-charcoal/75 mt-2">
                   Try removing a size, shade, or price filter (such as{' '}
                   {formatINR(1500)}) to explore more pieces.
                 </p>
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="mt-6 px-6 py-3 bg-[#231917] text-white text-xs font-medium uppercase tracking-[0.14em] hover:bg-[#3A2B27] transition-colors"
+                  className="mt-6 px-6 py-3 bg-brand-burgundy text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
                 >
                   Clear All Filters
                 </button>
@@ -435,20 +435,20 @@ export function CatalogExplorer({
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/45"
+            className="fixed inset-0 bg-brand-charcoal/55"
             onClick={() => setMobileFiltersOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative w-[88vw] max-w-[320px] bg-white h-full overflow-y-auto p-5 sm:p-6 z-10 shadow-2xl">
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E6E0D8]">
-              <span className="text-sm font-semibold uppercase tracking-[0.14em] text-[#231917]">
+          <aside className="relative w-[88vw] max-w-[320px] bg-brand-ivory text-brand-charcoal border-r border-brand-gold/40 h-full overflow-y-auto p-5 sm:p-6 z-10 shadow-2xl">
+            <div className="flex items-center justify-between pb-4 mb-6 border-b border-brand-stone">
+              <span className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-burgundy">
                 Filter Products
               </span>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="w-10 h-10 flex items-center justify-center text-[#5C4D44] -mr-1"
+                className="w-10 h-10 flex items-center justify-center text-brand-burgundy -mr-1"
               >
                 <X className="w-5 h-5" />
               </button>

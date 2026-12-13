@@ -174,9 +174,9 @@ export function AdminPage() {
 
   if (authLoading) {
     return (
-      <div className="bg-[#FAF8F5] min-h-screen flex items-center justify-center p-6">
+      <div className="bg-brand-ivory min-h-screen flex items-center justify-center p-6">
         <PageMeta title={`Admin — ${siteConfig.brandName}`} />
-        <p className="text-sm text-[#6E6259]">Verifying administrator access...</p>
+        <p className="text-sm text-brand-charcoal/70">Verifying administrator access...</p>
       </div>
     );
   }
@@ -184,36 +184,36 @@ export function AdminPage() {
   // Real Admin Auth Gate — never expose admin CRUD UI to unauthenticated or non-admin users
   if (!user || !isAdmin) {
     return (
-      <div className="bg-[#FAF8F5] min-h-screen flex items-center justify-center p-4">
+      <div className="bg-brand-ivory min-h-screen flex items-center justify-center p-4">
         <PageMeta title={`Admin Access Restricted — ${siteConfig.brandName}`} />
-        <div className="max-w-lg w-full bg-white border border-[#E6E0D8] p-5 sm:p-10 space-y-5">
-          <div className="w-12 h-12 bg-[#231917] text-white flex items-center justify-center">
-            <Lock className="w-5 h-5" />
+        <div className="max-w-lg w-full bg-brand-stone border border-brand-gold/40 p-5 sm:p-10 space-y-5">
+          <div className="w-12 h-12 bg-brand-burgundy text-brand-ivory border border-brand-gold/50 flex items-center justify-center">
+            <Lock className="w-5 h-5 text-brand-gold" />
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#6E6259]">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy">
               {siteConfig.brandName} · Protected Workspace
             </p>
-            <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210] mt-1">
+            <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal mt-1">
               {!user ? 'Admin Sign In Required' : 'Admin Access Restricted'}
             </h1>
           </div>
 
           {!user ? (
             <>
-              <p className="text-sm text-[#5C4D44] leading-relaxed">
+              <p className="text-sm text-brand-charcoal/80 leading-relaxed">
                 This dashboard is protected by Supabase Authentication and role-based access control (<code>admin_roles</code>). Please sign in with an authorized store administrator account.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/login?redirect=/admin"
-                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em]"
+                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                 >
                   Sign In as Admin
                 </Link>
                 <Link
                   to="/"
-                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 border border-[#E6E0D8] text-xs font-medium text-[#141210]"
+                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 bg-brand-ivory border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
                 >
                   Return to Storefront
                 </Link>
@@ -221,18 +221,18 @@ export function AdminPage() {
             </>
           ) : (
             <>
-              <p className="text-sm text-[#5C4D44] leading-relaxed">
+              <p className="text-sm text-brand-charcoal/80 leading-relaxed">
                 You are currently signed in as{' '}
-                <strong className="break-all sm:break-normal">{user.email}</strong>, which does not currently hold an active entry in the <code>public.admin_roles</code> table.
+                <strong className="break-all sm:break-normal text-brand-charcoal">{user.email}</strong>, which does not currently hold an active entry in the <code>public.admin_roles</code> table.
               </p>
-              <div className="p-4 bg-[#FAF8F5] border border-[#E6E0D8] text-xs text-[#3B302B] space-y-2">
-                <p className="font-semibold text-[#141210]">
+              <div className="p-4 bg-brand-ivory border border-brand-gold/35 text-xs text-brand-charcoal/85 space-y-2">
+                <p className="font-semibold text-brand-charcoal">
                   To grant admin access to this account:
                 </p>
                 <p>
                   Run your database schema migration in the Supabase SQL Editor, then execute:
                 </p>
-                <pre className="p-3 bg-white border border-[#E6E0D8] overflow-x-auto whitespace-pre-wrap break-all sm:whitespace-pre sm:break-normal text-[11px] text-[#141210]">
+                <pre className="p-3 bg-brand-stone/50 border border-brand-charcoal/15 overflow-x-auto whitespace-pre-wrap break-all sm:whitespace-pre sm:break-normal text-[11px] text-brand-charcoal">
                   {`insert into public.admin_roles (user_id, role)\nvalues ('${user.id}', 'owner')\non conflict (user_id) do nothing;`}
                 </pre>
               </div>
@@ -240,13 +240,13 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em]"
+                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                 >
                   Sign Out
                 </button>
                 <Link
                   to="/"
-                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 border border-[#E6E0D8] text-xs font-medium text-[#141210]"
+                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 bg-brand-ivory border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
                 >
                   Return to Storefront
                 </Link>
@@ -581,20 +581,20 @@ export function AdminPage() {
         : 'Local catalog preview (Supabase not configured)';
 
   return (
-    <div className="bg-[#FAF8F5] min-h-screen">
+    <div className="bg-brand-ivory min-h-screen">
       <PageMeta
         title={`Admin Dashboard — ${siteConfig.brandName}`}
         description={`Authorized store management dashboard for ${siteConfig.brandName}.`}
       />
 
       {/* Top Admin Session Bar */}
-      <div className="bg-[#231917] text-white px-3 sm:px-6 lg:px-8 py-3">
+      <div className="bg-brand-burgundy text-brand-ivory border-b border-brand-gold/40 px-3 sm:px-6 lg:px-8 py-3">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-start sm:items-center gap-2 min-w-0">
             {tablesReady && !catalogError ? (
-              <ShieldCheck className="w-4 h-4 text-[#9FD3A8] shrink-0 mt-0.5 sm:mt-0" />
+              <ShieldCheck className="w-4 h-4 text-brand-gold shrink-0 mt-0.5 sm:mt-0" />
             ) : (
-              <AlertTriangle className="w-4 h-4 text-[#E6C594] shrink-0 mt-0.5 sm:mt-0" />
+              <AlertTriangle className="w-4 h-4 text-brand-gold shrink-0 mt-0.5 sm:mt-0" />
             )}
             <span className="min-w-0 break-words leading-relaxed">
               <strong>Admin Authenticated:</strong>{' '}
@@ -605,13 +605,13 @@ export function AdminPage() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <Link to="/" className="underline text-white/90">
+            <Link to="/" className="underline text-brand-ivory/90 hover:text-brand-gold transition-colors">
               View Storefront
             </Link>
             <button
               type="button"
               onClick={() => void signOut()}
-              className="inline-flex items-center gap-1 text-white/90 hover:text-white"
+              className="inline-flex items-center gap-1 text-brand-ivory/90 hover:text-brand-gold transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -623,7 +623,7 @@ export function AdminPage() {
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-5 lg:gap-8 items-start">
           {/* Mobile & Tablet Admin Section Navigation */}
-          <div className="lg:hidden bg-white border border-[#E6E0D8]">
+          <div className="lg:hidden bg-brand-stone border border-brand-gold/35">
             <button
               type="button"
               onClick={() => setMobileAdminMenuOpen((prev) => !prev)}
@@ -631,12 +631,12 @@ export function AdminPage() {
               className="w-full flex items-center justify-between px-4 py-3 min-h-[48px] text-left"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <Menu className="w-4 h-4 text-[#231917] shrink-0" />
+                <Menu className="w-4 h-4 text-brand-burgundy shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#6E6259]">
+                  <p className="text-[10px] uppercase tracking-[0.16em] text-brand-charcoal/70">
                     Admin Workspace
                   </p>
-                  <p className="text-xs font-semibold text-[#141210] truncate">
+                  <p className="text-xs font-semibold text-brand-charcoal truncate">
                     {navItems.find(
                       (i) =>
                         i.id === activeTab ||
@@ -645,7 +645,7 @@ export function AdminPage() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.12em] font-semibold text-[#231917] shrink-0">
+              <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.12em] font-semibold text-brand-burgundy shrink-0">
                 <span>{mobileAdminMenuOpen ? 'Close' : 'Menu'}</span>
                 {mobileAdminMenuOpen ? (
                   <X className="w-4 h-4" />
@@ -655,7 +655,7 @@ export function AdminPage() {
               </span>
             </button>
             {mobileAdminMenuOpen && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-3 border-t border-[#E6E0D8]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-3 border-t border-brand-gold/30 bg-brand-ivory/60">
                 {navItems.map((item) => {
                   const isActive =
                     activeTab === item.id ||
@@ -674,10 +674,10 @@ export function AdminPage() {
                           setActiveTab(item.id);
                         }
                       }}
-                      className={`w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[42px] text-xs font-medium transition-colors text-left ${
+                      className={`w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[42px] text-xs font-medium transition-colors text-left border ${
                         isActive
-                          ? 'bg-[#231917] text-white'
-                          : 'text-[#5C4D44] bg-[#FAF8F5] hover:text-[#141210]'
+                          ? 'bg-brand-burgundy text-brand-ivory border-brand-burgundy'
+                          : 'text-brand-charcoal bg-brand-ivory border-brand-charcoal/15 hover:border-brand-burgundy hover:text-brand-burgundy'
                       }`}
                     >
                       {item.icon}
@@ -690,12 +690,12 @@ export function AdminPage() {
           </div>
 
           {/* Desktop Sidebar */}
-          <aside className="hidden lg:block bg-white border border-[#E6E0D8] p-4 space-y-1">
-            <div className="px-3 py-2 pb-3 mb-2 border-b border-[#E6E0D8]">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#6E6259]">
+          <aside className="hidden lg:block bg-brand-stone border border-brand-gold/35 p-4 space-y-1">
+            <div className="px-3 py-2 pb-3 mb-2 border-b border-brand-gold/30">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-brand-burgundy">
                 {siteConfig.brandName}
               </p>
-              <p className="text-sm font-semibold text-[#141210]">Admin Workspace</p>
+              <p className="text-sm font-semibold text-brand-charcoal">Admin Workspace</p>
             </div>
             {navItems.map((item) => {
               const isActive =
@@ -716,8 +716,8 @@ export function AdminPage() {
                   }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-medium transition-colors text-left ${
                     isActive
-                      ? 'bg-[#231917] text-white'
-                      : 'text-[#5C4D44] hover:bg-[#FAF8F5] hover:text-[#141210]'
+                      ? 'bg-brand-burgundy text-brand-ivory'
+                      : 'text-brand-charcoal hover:bg-brand-ivory hover:text-brand-burgundy'
                   }`}
                 >
                   {item.icon}
@@ -728,15 +728,15 @@ export function AdminPage() {
           </aside>
 
           {/* Main Workspace */}
-          <div className="bg-white border border-[#E6E0D8] p-4 sm:p-6 lg:p-8 space-y-6 min-w-0">
+          <div className="bg-brand-ivory border border-brand-gold/35 p-4 sm:p-6 lg:p-8 space-y-6 min-w-0">
             {statusMessage && (
-              <div className="p-3.5 bg-[#FAF8F5] border border-[#231917] text-xs font-medium text-[#141210] flex items-center gap-2">
+              <div className="p-3.5 bg-brand-stone border border-brand-gold/50 text-xs font-medium text-brand-charcoal flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#3C6E47] shrink-0" />
                 <span>{statusMessage}</span>
               </div>
             )}
             {errorMessage && (
-              <div className="p-3.5 bg-[#FDF3EF] border border-[#E3B4A4] text-xs font-medium text-[#7D2E18]">
+              <div className="p-3.5 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy">
                 {errorMessage}
               </div>
             )}
@@ -744,19 +744,19 @@ export function AdminPage() {
             {/* 1. OVERVIEW */}
             {activeTab === 'overview' && (
               <div className="space-y-6 sm:space-y-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6E0D8] pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-gold/35 pb-5">
                   <div className="min-w-0">
-                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
                       Dashboard Overview
                     </h1>
-                    <p className="text-xs text-[#6E6259] mt-1">
+                    <p className="text-xs text-brand-charcoal/70 mt-1">
                       Online store metrics and fulfillment overview for {siteConfig.brandName}.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={startAddProduct}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.12em]"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Product</span>
@@ -764,12 +764,12 @@ export function AdminPage() {
                 </div>
 
                 <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5 tabular-nums">
-                  <div className="p-3.5 sm:p-5 bg-[#FAF8F5] border border-[#E6E0D8] min-w-0">
-                    <p className="text-[11px] sm:text-xs text-[#6E6259]">Catalog SKUs</p>
-                    <p className="text-2xl sm:text-3xl font-semibold text-[#141210] mt-1">
+                  <div className="p-3.5 sm:p-5 bg-brand-stone border border-brand-gold/35 min-w-0">
+                    <p className="text-[11px] sm:text-xs text-brand-charcoal/70">Catalog SKUs</p>
+                    <p className="text-2xl sm:text-3xl font-semibold text-brand-charcoal mt-1">
                       {managedProducts.length}
                     </p>
-                    <p className="text-[11px] text-[#6E6259] mt-1 break-words">
+                    <p className="text-[11px] text-brand-charcoal/70 mt-1 break-words">
                       Source:{' '}
                       {catalogError
                         ? 'Supabase Error'
@@ -780,37 +780,37 @@ export function AdminPage() {
                           : 'Local Preview'}
                     </p>
                   </div>
-                  <div className="p-3.5 sm:p-5 bg-[#FAF8F5] border border-[#E6E0D8] min-w-0">
-                    <p className="text-[11px] sm:text-xs text-[#6E6259]">Total Inventory Units</p>
-                    <p className="text-2xl sm:text-3xl font-semibold text-[#141210] mt-1">
+                  <div className="p-3.5 sm:p-5 bg-brand-stone border border-brand-gold/35 min-w-0">
+                    <p className="text-[11px] sm:text-xs text-brand-charcoal/70">Total Inventory Units</p>
+                    <p className="text-2xl sm:text-3xl font-semibold text-brand-charcoal mt-1">
                       {totalInventoryUnits}
                     </p>
-                    <p className="text-[11px] text-[#8C5A3C] mt-1">
+                    <p className="text-[11px] text-brand-burgundy font-medium mt-1">
                       {lowStockItems.length} low-stock SKUs
                     </p>
                   </div>
-                  <div className="p-3.5 sm:p-5 bg-[#FAF8F5] border border-[#E6E0D8] min-w-0">
-                    <p className="text-[11px] sm:text-xs text-[#6E6259]">Website Orders</p>
-                    <p className="text-2xl sm:text-3xl font-semibold text-[#141210] mt-1">
+                  <div className="p-3.5 sm:p-5 bg-brand-stone border border-brand-gold/35 min-w-0">
+                    <p className="text-[11px] sm:text-xs text-brand-charcoal/70">Website Orders</p>
+                    <p className="text-2xl sm:text-3xl font-semibold text-brand-charcoal mt-1">
                       {orders.length}
                     </p>
-                    <p className="text-[11px] text-[#6E6259] mt-1">
+                    <p className="text-[11px] text-brand-charcoal/70 mt-1">
                       {ordersSource === 'supabase' ? 'Live Razorpay orders' : 'Sample preview'}
                     </p>
                   </div>
-                  <div className="p-3.5 sm:p-5 bg-[#FAF8F5] border border-[#E6E0D8] min-w-0">
-                    <p className="text-[11px] sm:text-xs text-[#6E6259]">Registered Customers</p>
-                    <p className="text-2xl sm:text-3xl font-semibold text-[#141210] mt-1">
+                  <div className="p-3.5 sm:p-5 bg-brand-stone border border-brand-gold/35 min-w-0">
+                    <p className="text-[11px] sm:text-xs text-brand-charcoal/70">Registered Customers</p>
+                    <p className="text-2xl sm:text-3xl font-semibold text-brand-charcoal mt-1">
                       {customers.length}
                     </p>
-                    <p className="text-[11px] text-[#6E6259] mt-1">
+                    <p className="text-[11px] text-brand-charcoal/70 mt-1">
                       {customersSource === 'supabase' ? 'Live profiles' : 'Sample preview'}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#231917] mb-3">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-3">
                     Recent Website Orders {ordersSource === 'demo' ? '(Sample Preview)' : ''}
                   </h2>
                   {/* Mobile Orders Card List */}
@@ -818,20 +818,20 @@ export function AdminPage() {
                     {orders.slice(0, 8).map((ord) => (
                       <div
                         key={ord.id}
-                        className="p-3.5 bg-[#FAF8F5] border border-[#E6E0D8] space-y-1.5 text-xs"
+                        className="p-3.5 bg-brand-stone border border-brand-gold/35 space-y-1.5 text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[#141210]">{ord.orderNumber}</span>
-                          <span className="font-semibold text-[#141210]">
+                          <span className="font-semibold text-brand-charcoal">{ord.orderNumber}</span>
+                          <span className="font-semibold text-brand-charcoal">
                             {formatINR(ord.totalAmount)}
                           </span>
                         </div>
-                        <p className="text-[#5C4D44]">
+                        <p className="text-brand-charcoal/80">
                           {ord.customerName} · {ord.city}
                         </p>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6E6259] capitalize pt-1 border-t border-[#E6E0D8]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-brand-charcoal/70 capitalize pt-1 border-t border-brand-charcoal/15">
                           <span>Payment: {ord.paymentStatus}</span>
-                          <span className="font-medium text-[#141210]">
+                          <span className="font-medium text-brand-charcoal">
                             {ord.status.replace('_', ' ')}
                           </span>
                         </div>
@@ -839,9 +839,9 @@ export function AdminPage() {
                     ))}
                   </div>
                   {/* Tablet & Desktop Orders Table */}
-                  <div className="hidden md:block overflow-x-auto border border-[#E6E0D8]">
+                  <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                     <table className="w-full text-left text-xs tabular-nums">
-                      <thead className="bg-[#FAF8F5] border-b border-[#E6E0D8] text-[#6E6259] uppercase">
+                      <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
                         <tr>
                           <th className="py-3 px-4">Order #</th>
                           <th className="py-3 px-4">Customer</th>
@@ -851,17 +851,17 @@ export function AdminPage() {
                           <th className="py-3 px-4">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#F0EBE4]">
+                      <tbody className="divide-y divide-brand-stone">
                         {orders.slice(0, 8).map((ord) => (
                           <tr key={ord.id}>
-                            <td className="py-3 px-4 font-medium">{ord.orderNumber}</td>
-                            <td className="py-3 px-4">{ord.customerName}</td>
-                            <td className="py-3 px-4">{ord.city}</td>
-                            <td className="py-3 px-4 font-semibold">
+                            <td className="py-3 px-4 font-medium text-brand-charcoal">{ord.orderNumber}</td>
+                            <td className="py-3 px-4 text-brand-charcoal">{ord.customerName}</td>
+                            <td className="py-3 px-4 text-brand-charcoal/80">{ord.city}</td>
+                            <td className="py-3 px-4 font-semibold text-brand-charcoal">
                               {formatINR(ord.totalAmount)}
                             </td>
-                            <td className="py-3 px-4 capitalize">{ord.paymentStatus}</td>
-                            <td className="py-3 px-4 capitalize">
+                            <td className="py-3 px-4 capitalize text-brand-charcoal/80">{ord.paymentStatus}</td>
+                            <td className="py-3 px-4 capitalize text-brand-charcoal">
                               {ord.status.replace('_', ' ')}
                             </td>
                           </tr>
@@ -876,12 +876,12 @@ export function AdminPage() {
             {/* 2. PRODUCTS LIST */}
             {activeTab === 'products' && (
               <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6E0D8] pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-gold/35 pb-5">
                   <div className="min-w-0">
-                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
                       Products ({managedProducts.length})
                     </h1>
-                    <p className="text-xs text-[#6E6259] mt-1">
+                    <p className="text-xs text-brand-charcoal/70 mt-1">
                       {catalogError
                         ? `Supabase connection or schema error: ${catalogError}`
                         : tablesReady
@@ -903,7 +903,7 @@ export function AdminPage() {
                           void refreshAdminCatalog();
                         }}
                         disabled={loadingCatalog}
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] border border-[#E6E0D8] text-xs text-[#5C4D44] hover:text-[#141210] disabled:opacity-60"
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-xs text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy transition-colors disabled:opacity-60"
                       >
                         <RefreshCw
                           className={`w-3.5 h-3.5 ${loadingCatalog ? 'animate-spin' : ''}`}
@@ -918,7 +918,7 @@ export function AdminPage() {
                           resetDemoCatalog();
                           setStatusMessage('Demo catalog restored to default items.');
                         }}
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] border border-[#E6E0D8] text-xs text-[#5C4D44] hover:text-[#141210]"
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-xs text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy transition-colors"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>Reset Local Data</span>
@@ -927,7 +927,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={startAddProduct}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.12em]"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Product</span>
@@ -936,23 +936,23 @@ export function AdminPage() {
                 </div>
 
                 {catalogError && (
-                  <div className="p-4 bg-[#FDF3EF] border border-[#E3B4A4] text-xs text-[#7D2E18]">
+                  <div className="p-4 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
                     <strong>Database Sync Issue:</strong> {catalogError}
                   </div>
                 )}
 
                 {tablesReady && managedProducts.length === 0 && !catalogError ? (
-                  <div className="p-6 sm:p-10 bg-[#FAF8F5] border border-[#E6E0D8] text-center space-y-3">
-                    <p className="font-editorial text-xl sm:text-2xl text-[#141210]">
+                  <div className="p-6 sm:p-10 bg-brand-stone border border-brand-gold/40 text-center space-y-3">
+                    <p className="font-editorial text-xl sm:text-2xl text-brand-charcoal">
                       Supabase Products Table Is Empty
                     </p>
-                    <p className="text-xs text-[#5C4D44] max-w-md mx-auto">
+                    <p className="text-xs text-brand-charcoal/80 max-w-md mx-auto">
                       Your Supabase database is connected and ready. Click below to add your first garment—it will save directly to Supabase and appear immediately on the live storefront.
                     </p>
                     <button
                       type="button"
                       onClick={startAddProduct}
-                      className="inline-flex items-center justify-center gap-1.5 mt-2 px-5 py-2.5 min-h-[42px] bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.12em]"
+                      className="inline-flex items-center justify-center gap-1.5 mt-2 px-5 py-2.5 min-h-[42px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add First Product</span>
@@ -965,14 +965,14 @@ export function AdminPage() {
                       {managedProducts.map((prod) => (
                         <div
                           key={prod.id}
-                          className="p-3.5 bg-[#FAF8F5] border border-[#E6E0D8] space-y-2.5 text-xs"
+                          className="p-3.5 bg-brand-stone border border-brand-gold/35 space-y-2.5 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] text-[#6E6259]">{prod.sku}</span>
+                            <span className="text-[11px] text-brand-charcoal/70">{prod.sku}</span>
                             <span
                               className={
                                 prod.isActive === false
-                                  ? 'text-[#7D2E18] font-semibold'
+                                  ? 'text-brand-burgundy font-semibold'
                                   : 'text-[#3C6E47] font-semibold'
                               }
                             >
@@ -980,18 +980,18 @@ export function AdminPage() {
                             </span>
                           </div>
                           <div>
-                            <p className="text-sm font-semibold text-[#141210] leading-snug">
+                            <p className="text-sm font-semibold text-brand-charcoal leading-snug">
                               {prod.name}
                             </p>
-                            <p className="text-[11px] text-[#6E6259] mt-0.5">
+                            <p className="text-[11px] text-brand-charcoal/70 mt-0.5">
                               {prod.categoryLabel}
                             </p>
                           </div>
-                          <div className="flex items-center justify-between gap-2 text-xs pt-1 border-t border-[#E6E0D8]">
-                            <span className="font-semibold text-[#141210]">
+                          <div className="flex items-center justify-between gap-2 text-xs pt-1 border-t border-brand-charcoal/15">
+                            <span className="font-semibold text-brand-charcoal">
                               {formatINR(prod.price)}
                             </span>
-                            <span className="text-[#5C4D44]">
+                            <span className="text-brand-charcoal/80">
                               {prod.stockCount} ({prod.stockStatus})
                             </span>
                           </div>
@@ -999,7 +999,7 @@ export function AdminPage() {
                             <button
                               type="button"
                               onClick={() => startEditProduct(prod)}
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-white border border-[#E6E0D8] hover:border-[#231917] text-xs font-medium text-[#141210]"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-xs font-medium text-brand-charcoal transition-colors"
                             >
                               <Pencil className="w-3.5 h-3.5" />
                               <span>Edit</span>
@@ -1014,7 +1014,7 @@ export function AdminPage() {
                                   setStatusMessage(`Removed "${prod.name}".`);
                                 }
                               }}
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-white border border-[#E6E0D8] text-[#7D2E18] hover:border-[#7D2E18] text-xs font-medium"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory text-xs font-medium transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>Delete</span>
@@ -1025,9 +1025,9 @@ export function AdminPage() {
                     </div>
 
                     {/* Tablet & Desktop Products Table */}
-                    <div className="hidden md:block overflow-x-auto border border-[#E6E0D8]">
+                    <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                       <table className="w-full text-left text-xs tabular-nums">
-                        <thead className="bg-[#FAF8F5] border-b border-[#E6E0D8] text-[#6E6259] uppercase">
+                        <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
                           <tr>
                             <th className="py-3 px-4">SKU</th>
                             <th className="py-3 px-4">Product Name</th>
@@ -1038,25 +1038,25 @@ export function AdminPage() {
                             <th className="py-3 px-4 text-right">Actions</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F0EBE4]">
+                        <tbody className="divide-y divide-brand-stone">
                           {managedProducts.map((prod) => (
                             <tr key={prod.id}>
-                              <td className="py-3 px-4 text-[#6E6259]">{prod.sku}</td>
-                              <td className="py-3 px-4 font-medium text-[#141210]">
+                              <td className="py-3 px-4 text-brand-charcoal/70">{prod.sku}</td>
+                              <td className="py-3 px-4 font-medium text-brand-charcoal">
                                 {prod.name}
                               </td>
-                              <td className="py-3 px-4">{prod.categoryLabel}</td>
-                              <td className="py-3 px-4 font-semibold">
+                              <td className="py-3 px-4 text-brand-charcoal/85">{prod.categoryLabel}</td>
+                              <td className="py-3 px-4 font-semibold text-brand-charcoal">
                                 {formatINR(prod.price)}
                               </td>
-                              <td className="py-3 px-4">
+                              <td className="py-3 px-4 text-brand-charcoal/85">
                                 {prod.stockCount} ({prod.stockStatus})
                               </td>
                               <td className="py-3 px-4">
                                 <span
                                   className={
                                     prod.isActive === false
-                                      ? 'text-[#7D2E18] font-medium'
+                                      ? 'text-brand-burgundy font-medium'
                                       : 'text-[#3C6E47] font-medium'
                                   }
                                 >
@@ -1067,7 +1067,7 @@ export function AdminPage() {
                                 <button
                                   type="button"
                                   onClick={() => startEditProduct(prod)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#E6E0D8] hover:border-[#231917]"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-brand-charcoal transition-colors"
                                 >
                                   <Pencil className="w-3 h-3" />
                                   <span>Edit</span>
@@ -1082,7 +1082,7 @@ export function AdminPage() {
                                       setStatusMessage(`Removed "${prod.name}".`);
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#E6E0D8] text-[#7D2E18] hover:border-[#7D2E18]"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-ivory border border-brand-burgundy/40 text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
                                 >
                                   <Trash2 className="w-3 h-3" />
                                   <span>Delete</span>
@@ -1101,11 +1101,11 @@ export function AdminPage() {
             {/* 3 & 4. ADD / EDIT PRODUCT */}
             {(activeTab === 'add-product' || activeTab === 'edit-product') && (
               <div className="space-y-6 max-w-2xl">
-                <div className="border-b border-[#E6E0D8] pb-4">
-                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210] break-words">
+                <div className="border-b border-brand-gold/35 pb-4">
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal break-words">
                     {editingProduct ? `Edit Product: ${editingProduct.name}` : 'Add New Product'}
                   </h1>
-                  <p className="text-xs text-[#6E6259] mt-1">
+                  <p className="text-xs text-brand-charcoal/70 mt-1">
                     Upload garment photography to Supabase Storage and manage sizes, pricing, and stock.
                   </p>
                 </div>
@@ -1113,7 +1113,7 @@ export function AdminPage() {
                 <form onSubmit={handleSaveProduct} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Product Name *
                       </label>
                       <input
@@ -1121,29 +1121,29 @@ export function AdminPage() {
                         value={formName}
                         onChange={(e) => setFormName(e.target.value)}
                         placeholder="e.g., Handwoven Linen Kurti"
-                        className="w-full px-3.5 py-2.5 min-h-[42px] border border-[#E6E0D8] text-sm"
+                        className="w-full px-3.5 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         SKU / Product ID *
                       </label>
                       <input
                         type="text"
                         value={formSku}
                         onChange={(e) => setFormSku(e.target.value)}
-                        className="w-full px-3.5 py-2.5 min-h-[42px] border border-[#E6E0D8] text-sm tabular-nums"
+                        className="w-full px-3.5 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
                     </div>
                   </div>
 
                   {/* Product Image URL + Supabase Storage Upload */}
-                  <div className="p-3.5 sm:p-4 bg-[#FAF8F5] border border-[#E6E0D8] space-y-3">
+                  <div className="p-3.5 sm:p-4 bg-brand-stone border border-brand-gold/35 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="text-xs font-medium text-[#231917]">
+                      <label className="text-xs font-medium text-brand-charcoal">
                         Primary Product Image
                       </label>
-                      <label className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] bg-[#231917] text-white text-[11px] font-semibold uppercase tracking-[0.1em] cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-[11px] font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors">
                         <Upload className="w-3.5 h-3.5" />
                         <span>
                           {uploadingImage ? 'Uploading...' : 'Upload to Supabase Storage'}
@@ -1162,11 +1162,11 @@ export function AdminPage() {
                       value={formPrimaryImage}
                       onChange={(e) => setFormPrimaryImage(e.target.value)}
                       placeholder="https://... or upload an image above"
-                      className="w-full px-3.5 py-2 min-h-[40px] bg-white border border-[#E6E0D8] text-xs"
+                      className="w-full px-3.5 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-xs text-brand-charcoal"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] text-[#6E6259] mb-1">
+                        <label className="block text-[11px] text-brand-charcoal/70 mb-1">
                           Additional Image URLs (optional, comma-separated)
                         </label>
                         <input
@@ -1174,17 +1174,17 @@ export function AdminPage() {
                           value={formAdditionalImages}
                           onChange={(e) => setFormAdditionalImages(e.target.value)}
                           placeholder="https://..., https://..."
-                          className="w-full px-3 py-2 min-h-[40px] bg-white border border-[#E6E0D8] text-xs"
+                          className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-xs text-brand-charcoal"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] text-[#6E6259] mb-1">
+                        <label className="block text-[11px] text-brand-charcoal/70 mb-1">
                           Image Crop / Focal Position
                         </label>
                         <select
                           value={formImageFocalPosition}
                           onChange={(e) => setFormImageFocalPosition(e.target.value)}
-                          className="w-full px-3 py-2 min-h-[40px] bg-white border border-[#E6E0D8] text-xs"
+                          className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-xs text-brand-charcoal"
                         >
                           <option value="object-center">Center (Default)</option>
                           <option value="object-top">Top (Portrait / Neckline)</option>
@@ -1193,7 +1193,7 @@ export function AdminPage() {
                       </div>
                     </div>
                     {formPrimaryImage && (
-                      <div className="w-24 aspect-[3/4] bg-white border border-[#E6E0D8] overflow-hidden">
+                      <div className="w-24 aspect-[3/4] bg-brand-ivory border border-brand-gold/40 overflow-hidden">
                         <img
                           src={formPrimaryImage}
                           alt="Product preview"
@@ -1205,13 +1205,13 @@ export function AdminPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Category
                       </label>
                       <select
                         value={formCategory}
                         onChange={(e) => setFormCategory(e.target.value as CategorySlug)}
-                        className="w-full px-3 py-2.5 min-h-[42px] border border-[#E6E0D8] text-sm bg-white"
+                        className="w-full px-3 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
                       >
                         {activeCategories.map((cat) => (
                           <option key={cat.slug} value={cat.slug}>
@@ -1221,121 +1221,121 @@ export function AdminPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Price (INR)
                       </label>
                       <input
                         type="number"
                         value={formPrice}
                         onChange={(e) => setFormPrice(e.target.value)}
-                        className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm tabular-nums"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Original Price (INR)
                       </label>
                       <input
                         type="number"
                         value={formOriginalPrice}
                         onChange={(e) => setFormOriginalPrice(e.target.value)}
-                        className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm tabular-nums"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Stock Count
                       </label>
                       <input
                         type="number"
                         value={formStockCount}
                         onChange={(e) => setFormStockCount(e.target.value)}
-                        className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm tabular-nums"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Primary Shade Name
                       </label>
                       <input
                         type="text"
                         value={formColorName}
                         onChange={(e) => setFormColorName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Shade Hex
                       </label>
                       <input
                         type="color"
                         value={formColorHex}
                         onChange={(e) => setFormColorHex(e.target.value)}
-                        className="w-full h-[42px] px-1 py-1 border border-[#E6E0D8] bg-white"
+                        className="w-full h-[42px] px-1 py-1 border border-brand-charcoal/20 bg-brand-ivory"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Available Sizes (comma-separated)
                       </label>
                       <input
                         type="text"
                         value={formSizes}
                         onChange={(e) => setFormSizes(e.target.value)}
-                        className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#231917] mb-1">
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
                         Fabric Composition
                       </label>
                       <input
                         type="text"
                         value={formFabric}
                         onChange={(e) => setFormFabric(e.target.value)}
-                        className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#231917] mb-1">
+                    <label className="block text-xs font-medium text-brand-charcoal mb-1">
                       Care Instructions
                     </label>
                     <input
                       type="text"
                       value={formCare}
                       onChange={(e) => setFormCare(e.target.value)}
-                      className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                      className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#231917] mb-1">
+                    <label className="block text-xs font-medium text-brand-charcoal mb-1">
                       Description
                     </label>
                     <textarea
                       rows={3}
                       value={formDescription}
                       onChange={(e) => setFormDescription(e.target.value)}
-                      className="w-full px-3.5 py-2.5 border border-[#E6E0D8] text-sm"
+                      className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
                     />
                   </div>
 
-                  <div className="flex flex-wrap gap-5 pt-1 text-xs text-[#231917]">
+                  <div className="flex flex-wrap gap-5 pt-1 text-xs text-brand-charcoal">
                     <label className="inline-flex items-center gap-2">
                       <input
                         type="checkbox"
                         checked={formIsActive}
                         onChange={(e) => setFormIsActive(e.target.checked)}
-                        className="accent-[#231917]"
+                        className="accent-brand-burgundy"
                       />
                       <span>Active (Visible on Storefront)</span>
                     </label>
@@ -1344,7 +1344,7 @@ export function AdminPage() {
                         type="checkbox"
                         checked={formIsNew}
                         onChange={(e) => setFormIsNew(e.target.checked)}
-                        className="accent-[#231917]"
+                        className="accent-brand-burgundy"
                       />
                       <span>Mark as New Arrival</span>
                     </label>
@@ -1353,7 +1353,7 @@ export function AdminPage() {
                         type="checkbox"
                         checked={formIsBestSeller}
                         onChange={(e) => setFormIsBestSeller(e.target.checked)}
-                        className="accent-[#231917]"
+                        className="accent-brand-burgundy"
                       />
                       <span>Mark as Best Seller</span>
                     </label>
@@ -1362,7 +1362,7 @@ export function AdminPage() {
                         type="checkbox"
                         checked={formIsTrending}
                         onChange={(e) => setFormIsTrending(e.target.checked)}
-                        className="accent-[#231917]"
+                        className="accent-brand-burgundy"
                       />
                       <span>Mark as Trending</span>
                     </label>
@@ -1372,7 +1372,7 @@ export function AdminPage() {
                     <button
                       type="submit"
                       disabled={savingProduct}
-                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-[#231917] text-white text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
+                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors disabled:opacity-60"
                     >
                       {savingProduct
                         ? 'Saving...'
@@ -1383,7 +1383,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => setActiveTab('products')}
-                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] border border-[#E6E0D8] text-xs font-medium text-[#5C4D44]"
+                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-brand-ivory border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy hover:bg-brand-stone/50 transition-colors"
                     >
                       Cancel
                     </button>
@@ -1395,12 +1395,12 @@ export function AdminPage() {
             {/* 5. CATEGORIES */}
             {activeTab === 'categories' && (
               <div className="space-y-6">
-                <div className="border-b border-[#E6E0D8] pb-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="border-b border-brand-gold/35 pb-4 flex flex-wrap items-center justify-between gap-4">
                   <div className="min-w-0">
-                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
                       Categories ({activeCategories.length})
                     </h1>
-                    <p className="text-xs text-[#6E6259] mt-1">
+                    <p className="text-xs text-brand-charcoal/70 mt-1">
                       {categoriesError
                         ? `Supabase error: ${categoriesError}`
                         : categoriesTablesReady
@@ -1415,7 +1415,7 @@ export function AdminPage() {
                       type="button"
                       onClick={() => void refreshAdminCatalog()}
                       disabled={loadingCatalog}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] border border-[#E6E0D8] text-xs text-[#5C4D44] hover:text-[#141210]"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-xs text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy transition-colors"
                     >
                       <RefreshCw
                         className={`w-3.5 h-3.5 ${loadingCatalog ? 'animate-spin' : ''}`}
@@ -1426,7 +1426,7 @@ export function AdminPage() {
                 </div>
 
                 {categoriesError && (
-                  <div className="p-4 bg-[#FDF3EF] border border-[#E3B4A4] text-xs text-[#7D2E18]">
+                  <div className="p-4 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
                     <strong>Category Fetch Issue:</strong> {categoriesError}
                   </div>
                 )}
@@ -1437,15 +1437,15 @@ export function AdminPage() {
                       (p) => p.category === cat.slug
                     ).length;
                     return (
-                      <div key={cat.id} className="p-4 sm:p-5 border border-[#E6E0D8] bg-[#FAF8F5]">
+                      <div key={cat.id} className="p-4 sm:p-5 border border-brand-gold/35 bg-brand-stone">
                         <div className="flex flex-wrap justify-between items-center gap-2">
-                          <h2 className="text-base font-semibold text-[#141210]">{cat.name}</h2>
-                          <span className="text-xs text-[#6E6259] tabular-nums">
+                          <h2 className="text-base font-semibold text-brand-charcoal">{cat.name}</h2>
+                          <span className="text-xs text-brand-burgundy font-medium tabular-nums">
                             {count} {count === 1 ? 'product' : 'products'}
                           </span>
                         </div>
-                        <p className="text-xs text-[#5C4D44] mt-1">{cat.description}</p>
-                        <p className="text-[11px] text-[#8E837A] mt-2 break-all">
+                        <p className="text-xs text-brand-charcoal/80 mt-1">{cat.description}</p>
+                        <p className="text-[11px] text-brand-charcoal/60 mt-2 break-all">
                           Slug: /category/{cat.slug}
                         </p>
                       </div>
@@ -1458,11 +1458,11 @@ export function AdminPage() {
             {/* 6. INVENTORY */}
             {activeTab === 'inventory' && (
               <div className="space-y-6">
-                <div className="border-b border-[#E6E0D8] pb-4">
-                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+                <div className="border-b border-brand-gold/35 pb-4">
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
                     Inventory Control
                   </h1>
-                  <p className="text-xs text-[#6E6259] mt-1">
+                  <p className="text-xs text-brand-charcoal/70 mt-1">
                     Adjust garment stock counts across the catalog.
                   </p>
                 </div>
@@ -1472,16 +1472,16 @@ export function AdminPage() {
                   {managedProducts.map((p) => (
                     <div
                       key={p.id}
-                      className="p-3.5 bg-[#FAF8F5] border border-[#E6E0D8] space-y-2.5 text-xs"
+                      className="p-3.5 bg-brand-stone border border-brand-gold/35 space-y-2.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] text-[#6E6259]">{p.sku}</span>
-                        <span className="font-medium text-[#141210]">{p.stockStatus}</span>
+                        <span className="text-[11px] text-brand-charcoal/70">{p.sku}</span>
+                        <span className="font-medium text-brand-burgundy">{p.stockStatus}</span>
                       </div>
-                      <p className="text-sm font-semibold text-[#141210]">{p.name}</p>
-                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E6E0D8]">
-                        <span className="text-[#5C4D44]">
-                          Units: <strong className="text-[#141210]">{p.stockCount}</strong>
+                      <p className="text-sm font-semibold text-brand-charcoal">{p.name}</p>
+                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-brand-charcoal/15">
+                        <span className="text-brand-charcoal/80">
+                          Units: <strong className="text-brand-charcoal">{p.stockCount}</strong>
                         </span>
                         <div className="flex items-center gap-2">
                           <button
@@ -1501,7 +1501,7 @@ export function AdminPage() {
                               });
                               if (error) setErrorMessage(error);
                             }}
-                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-white border border-[#E6E0D8] font-medium"
+                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy font-medium text-brand-charcoal transition-colors"
                           >
                             -1
                           </button>
@@ -1517,7 +1517,7 @@ export function AdminPage() {
                               });
                               if (error) setErrorMessage(error);
                             }}
-                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-white border border-[#E6E0D8] font-medium"
+                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy font-medium text-brand-charcoal transition-colors"
                           >
                             +5
                           </button>
@@ -1528,9 +1528,9 @@ export function AdminPage() {
                 </div>
 
                 {/* Tablet & Desktop Inventory Table */}
-                <div className="hidden md:block overflow-x-auto border border-[#E6E0D8]">
+                <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                   <table className="w-full text-left text-xs tabular-nums">
-                    <thead className="bg-[#FAF8F5] border-b border-[#E6E0D8] text-[#6E6259] uppercase">
+                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
                       <tr>
                         <th className="py-3 px-4">SKU</th>
                         <th className="py-3 px-4">Product</th>
@@ -1539,13 +1539,13 @@ export function AdminPage() {
                         <th className="py-3 px-4 text-right">Quick Adjust</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F0EBE4]">
+                    <tbody className="divide-y divide-brand-stone">
                       {managedProducts.map((p) => (
                         <tr key={p.id}>
-                          <td className="py-3 px-4 text-[#6E6259]">{p.sku}</td>
-                          <td className="py-3 px-4 font-medium">{p.name}</td>
-                          <td className="py-3 px-4">{p.stockStatus}</td>
-                          <td className="py-3 px-4 font-semibold">{p.stockCount}</td>
+                          <td className="py-3 px-4 text-brand-charcoal/70">{p.sku}</td>
+                          <td className="py-3 px-4 font-medium text-brand-charcoal">{p.name}</td>
+                          <td className="py-3 px-4 text-brand-charcoal/85">{p.stockStatus}</td>
+                          <td className="py-3 px-4 font-semibold text-brand-charcoal">{p.stockCount}</td>
                           <td className="py-3 px-4 text-right space-x-2">
                             <button
                               type="button"
@@ -1564,7 +1564,7 @@ export function AdminPage() {
                                 });
                                 if (error) setErrorMessage(error);
                               }}
-                              className="px-2.5 py-1 border border-[#E6E0D8]"
+                              className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy text-brand-charcoal transition-colors"
                             >
                               -1
                             </button>
@@ -1580,7 +1580,7 @@ export function AdminPage() {
                                 });
                                 if (error) setErrorMessage(error);
                               }}
-                              className="px-2.5 py-1 border border-[#E6E0D8]"
+                              className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy text-brand-charcoal transition-colors"
                             >
                               +5
                             </button>
@@ -1596,11 +1596,11 @@ export function AdminPage() {
             {/* 7. WEBSITE ORDERS & FULFILLMENT */}
             {activeTab === 'orders' && (
               <div className="space-y-6">
-                <div className="border-b border-[#E6E0D8] pb-4">
-                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+                <div className="border-b border-brand-gold/35 pb-4">
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
                     Website Orders {ordersSource === 'demo' ? '(Sample Preview)' : ''}
                   </h1>
-                  <p className="text-xs text-[#6E6259] mt-1">
+                  <p className="text-xs text-brand-charcoal/70 mt-1">
                     {ordersSource === 'supabase'
                       ? 'Verified online orders with Razorpay payment references and shipment tracking.'
                       : 'Sample preview until your Supabase orders table is created.'}
@@ -1612,33 +1612,33 @@ export function AdminPage() {
                   {orders.map((ord) => (
                     <div
                       key={ord.id}
-                      className="p-3.5 bg-[#FAF8F5] border border-[#E6E0D8] space-y-2.5 text-xs"
+                      className="p-3.5 bg-brand-stone border border-brand-gold/35 space-y-2.5 text-xs"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="font-semibold text-[#141210]">{ord.orderNumber}</p>
-                          <p className="text-[11px] text-[#6E6259]">{ord.createdAt}</p>
+                          <p className="font-semibold text-brand-charcoal">{ord.orderNumber}</p>
+                          <p className="text-[11px] text-brand-charcoal/70">{ord.createdAt}</p>
                         </div>
-                        <p className="font-semibold text-[#141210]">
+                        <p className="font-semibold text-brand-charcoal">
                           {formatINR(ord.totalAmount)} ({ord.itemsCount})
                         </p>
                       </div>
 
-                      <div className="text-[#5C4D44]">
-                        <p className="font-medium text-[#141210]">{ord.customerName}</p>
+                      <div className="text-brand-charcoal/80">
+                        <p className="font-medium text-brand-charcoal">{ord.customerName}</p>
                         <p className="text-[11px]">
                           {ord.city} · {ord.mobile}
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6E6259]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-brand-charcoal/70">
                         <span className="capitalize">Payment: {ord.paymentStatus}</span>
                         {ord.razorpayPaymentId && (
                           <span className="break-all">ID: {ord.razorpayPaymentId}</span>
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-[#E6E0D8] space-y-2.5">
+                      <div className="pt-2 border-t border-brand-charcoal/15 space-y-2.5">
                         {editingOrderId === ord.id ? (
                           <div className="space-y-2">
                             <select
@@ -1646,7 +1646,7 @@ export function AdminPage() {
                               onChange={(e) =>
                                 setOrderStatusDraft(e.target.value as OrderStatus)
                               }
-                              className="w-full px-3 py-2 min-h-[40px] border border-[#E6E0D8] bg-white text-xs"
+                              className="w-full px-3 py-2 min-h-[40px] border border-brand-charcoal/20 bg-brand-ivory text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
                             >
                               {ORDER_STATUS_OPTIONS.map((st) => (
                                 <option key={st} value={st}>
@@ -1659,28 +1659,28 @@ export function AdminPage() {
                               value={courierDraft}
                               onChange={(e) => setCourierDraft(e.target.value)}
                               placeholder="Courier name"
-                              className="w-full px-3 py-2 min-h-[40px] bg-white border border-[#E6E0D8] text-xs"
+                              className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
                             />
                             <input
                               type="text"
                               value={trackingDraft}
                               onChange={(e) => setTrackingDraft(e.target.value)}
                               placeholder="Tracking number"
-                              className="w-full px-3 py-2 min-h-[40px] bg-white border border-[#E6E0D8] text-xs"
+                              className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
                             />
                             <div className="grid grid-cols-2 gap-2">
                               <button
                                 type="button"
                                 disabled={savingOrder}
                                 onClick={() => void handleSaveOrderUpdate(ord.id)}
-                                className="min-h-[40px] px-3 py-2 bg-[#231917] text-white text-xs font-medium"
+                                className="min-h-[40px] px-3 py-2 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-medium transition-colors"
                               >
                                 {savingOrder ? 'Saving...' : 'Save'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setEditingOrderId(null)}
-                                className="min-h-[40px] px-3 py-2 bg-white border border-[#E6E0D8] text-xs font-medium"
+                                className="min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-brand-charcoal hover:border-brand-burgundy text-xs font-medium transition-colors"
                               >
                                 Cancel
                               </button>
@@ -1689,11 +1689,11 @@ export function AdminPage() {
                         ) : (
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                              <p className="font-medium capitalize text-[#141210]">
+                              <p className="font-medium capitalize text-brand-charcoal">
                                 {ord.status.replace('_', ' ')}
                               </p>
                               {ord.trackingNumber && (
-                                <p className="text-[11px] text-[#6E6259] break-all">
+                                <p className="text-[11px] text-brand-charcoal/70 break-all">
                                   {ord.courierName || 'Courier'}: {ord.trackingNumber}
                                 </p>
                               )}
@@ -1706,7 +1706,7 @@ export function AdminPage() {
                                 setCourierDraft(ord.courierName || '');
                                 setTrackingDraft(ord.trackingNumber || '');
                               }}
-                              className="min-h-[40px] px-3 py-2 bg-white border border-[#E6E0D8] hover:border-[#231917] text-xs font-medium"
+                              className="min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-xs font-medium text-brand-charcoal transition-colors"
                             >
                               Update Tracking
                             </button>
@@ -1718,9 +1718,9 @@ export function AdminPage() {
                 </div>
 
                 {/* Tablet & Desktop Orders Table */}
-                <div className="hidden md:block overflow-x-auto border border-[#E6E0D8]">
+                <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                   <table className="w-full text-left text-xs tabular-nums">
-                    <thead className="bg-[#FAF8F5] border-b border-[#E6E0D8] text-[#6E6259] uppercase">
+                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
                       <tr>
                         <th className="py-3 px-4">Order #</th>
                         <th className="py-3 px-4">Customer</th>
@@ -1731,24 +1731,24 @@ export function AdminPage() {
                         <th className="py-3 px-4 text-right">Fulfillment</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F0EBE4]">
+                    <tbody className="divide-y divide-brand-stone">
                       {orders.map((ord) => (
                         <tr key={ord.id}>
-                          <td className="py-3 px-4 font-medium">
+                          <td className="py-3 px-4 font-medium text-brand-charcoal">
                             <p>{ord.orderNumber}</p>
-                            <p className="text-[11px] text-[#6E6259]">{ord.createdAt}</p>
+                            <p className="text-[11px] text-brand-charcoal/70">{ord.createdAt}</p>
                           </td>
                           <td className="py-3 px-4">
-                            <p className="font-medium text-[#141210]">{ord.customerName}</p>
-                            <p className="text-[11px] text-[#6E6259]">
+                            <p className="font-medium text-brand-charcoal">{ord.customerName}</p>
+                            <p className="text-[11px] text-brand-charcoal/70">
                               {ord.city} · {ord.mobile}
                             </p>
                           </td>
-                          <td className="py-3 px-4 font-semibold">
+                          <td className="py-3 px-4 font-semibold text-brand-charcoal">
                             {formatINR(ord.totalAmount)} ({ord.itemsCount})
                           </td>
-                          <td className="py-3 px-4 capitalize">{ord.paymentStatus}</td>
-                          <td className="py-3 px-4 text-[#6E6259]">
+                          <td className="py-3 px-4 capitalize text-brand-charcoal/85">{ord.paymentStatus}</td>
+                          <td className="py-3 px-4 text-brand-charcoal/70">
                             {ord.razorpayPaymentId || '—'}
                           </td>
                           <td className="py-3 px-4">
@@ -1759,7 +1759,7 @@ export function AdminPage() {
                                   onChange={(e) =>
                                     setOrderStatusDraft(e.target.value as OrderStatus)
                                   }
-                                  className="w-full px-2 py-1 border border-[#E6E0D8] bg-white text-xs"
+                                  className="w-full px-2 py-1 border border-brand-charcoal/20 bg-brand-ivory text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
                                 >
                                   {ORDER_STATUS_OPTIONS.map((st) => (
                                     <option key={st} value={st}>
@@ -1772,23 +1772,23 @@ export function AdminPage() {
                                   value={courierDraft}
                                   onChange={(e) => setCourierDraft(e.target.value)}
                                   placeholder="Courier name"
-                                  className="w-full px-2 py-1 border border-[#E6E0D8] text-xs"
+                                  className="w-full px-2 py-1 bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
                                 />
                                 <input
                                   type="text"
                                   value={trackingDraft}
                                   onChange={(e) => setTrackingDraft(e.target.value)}
                                   placeholder="Tracking number"
-                                  className="w-full px-2 py-1 border border-[#E6E0D8] text-xs"
+                                  className="w-full px-2 py-1 bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
                                 />
                               </div>
                             ) : (
                               <div>
-                                <p className="font-medium capitalize text-[#141210]">
+                                <p className="font-medium capitalize text-brand-charcoal">
                                   {ord.status.replace('_', ' ')}
                                 </p>
                                 {ord.trackingNumber && (
-                                  <p className="text-[11px] text-[#6E6259]">
+                                  <p className="text-[11px] text-brand-charcoal/70">
                                     {ord.courierName || 'Courier'}: {ord.trackingNumber}
                                   </p>
                                 )}
@@ -1802,14 +1802,14 @@ export function AdminPage() {
                                   type="button"
                                   disabled={savingOrder}
                                   onClick={() => void handleSaveOrderUpdate(ord.id)}
-                                  className="px-2.5 py-1 bg-[#231917] text-white text-xs"
+                                  className="px-2.5 py-1 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs transition-colors"
                                 >
                                   {savingOrder ? 'Saving...' : 'Save'}
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setEditingOrderId(null)}
-                                  className="px-2.5 py-1 border border-[#E6E0D8] text-xs"
+                                  className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 text-brand-charcoal hover:border-brand-burgundy text-xs transition-colors"
                                 >
                                   Cancel
                                 </button>
@@ -1823,7 +1823,7 @@ export function AdminPage() {
                                   setCourierDraft(ord.courierName || '');
                                   setTrackingDraft(ord.trackingNumber || '');
                                 }}
-                                className="px-2.5 py-1 border border-[#E6E0D8] hover:border-[#231917] text-xs"
+                                className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-brand-charcoal text-xs transition-colors"
                               >
                                 Update Tracking
                               </button>
@@ -1840,8 +1840,8 @@ export function AdminPage() {
             {/* 8. CUSTOMERS */}
             {activeTab === 'customers' && (
               <div className="space-y-6">
-                <div className="border-b border-[#E6E0D8] pb-4">
-                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+                <div className="border-b border-brand-gold/35 pb-4">
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
                     Customers {customersSource === 'demo' ? '(Sample Preview)' : ''}
                   </h1>
                 </div>
@@ -1851,29 +1851,29 @@ export function AdminPage() {
                   {customers.map((cust) => (
                     <div
                       key={cust.id}
-                      className="p-3.5 bg-[#FAF8F5] border border-[#E6E0D8] space-y-1.5 text-xs"
+                      className="p-3.5 bg-brand-stone border border-brand-gold/35 space-y-1.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#141210]">{cust.name}</span>
-                        <span className="font-semibold text-[#141210]">
+                        <span className="font-semibold text-brand-charcoal">{cust.name}</span>
+                        <span className="font-semibold text-brand-charcoal">
                           {formatINR(cust.totalSpent)}
                         </span>
                       </div>
-                      <p className="text-[#6E6259] break-all">{cust.email || '—'}</p>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5C4D44] pt-1 border-t border-[#E6E0D8]">
+                      <p className="text-brand-charcoal/70 break-all">{cust.email || '—'}</p>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-brand-charcoal/80 pt-1 border-t border-brand-charcoal/15">
                         <span>
                           {cust.city} · {cust.ordersCount} orders
                         </span>
-                        <span className="text-[#6E6259]">Last: {cust.lastOrderDate}</span>
+                        <span className="text-brand-charcoal/70">Last: {cust.lastOrderDate}</span>
                       </div>
                     </div>
                   ))}
                 </div>
 
                 {/* Tablet & Desktop Customers Table */}
-                <div className="hidden md:block overflow-x-auto border border-[#E6E0D8]">
+                <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                   <table className="w-full text-left text-xs tabular-nums">
-                    <thead className="bg-[#FAF8F5] border-b border-[#E6E0D8] text-[#6E6259] uppercase">
+                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
                       <tr>
                         <th className="py-3 px-4">Name</th>
                         <th className="py-3 px-4">Email</th>
@@ -1883,17 +1883,17 @@ export function AdminPage() {
                         <th className="py-3 px-4">Last Activity</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F0EBE4]">
+                    <tbody className="divide-y divide-brand-stone">
                       {customers.map((cust) => (
                         <tr key={cust.id}>
-                          <td className="py-3 px-4 font-medium">{cust.name}</td>
-                          <td className="py-3 px-4 text-[#6E6259]">{cust.email || '—'}</td>
-                          <td className="py-3 px-4">{cust.city}</td>
-                          <td className="py-3 px-4">{cust.ordersCount}</td>
-                          <td className="py-3 px-4 font-semibold">
+                          <td className="py-3 px-4 font-medium text-brand-charcoal">{cust.name}</td>
+                          <td className="py-3 px-4 text-brand-charcoal/70">{cust.email || '—'}</td>
+                          <td className="py-3 px-4 text-brand-charcoal/85">{cust.city}</td>
+                          <td className="py-3 px-4 text-brand-charcoal/85">{cust.ordersCount}</td>
+                          <td className="py-3 px-4 font-semibold text-brand-charcoal">
                             {formatINR(cust.totalSpent)}
                           </td>
-                          <td className="py-3 px-4 text-[#6E6259]">{cust.lastOrderDate}</td>
+                          <td className="py-3 px-4 text-brand-charcoal/70">{cust.lastOrderDate}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1905,62 +1905,62 @@ export function AdminPage() {
             {/* 9. STORE SETTINGS */}
             {activeTab === 'settings' && (
               <div className="space-y-6 max-w-2xl">
-                <div className="border-b border-[#E6E0D8] pb-4">
-                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#141210]">
+                <div className="border-b border-brand-gold/35 pb-4">
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
                     Store Settings &amp; Integrations
                   </h1>
-                  <p className="text-xs text-[#6E6259] mt-1">
+                  <p className="text-xs text-brand-charcoal/70 mt-1">
                     Brand configuration in <code>src/config/siteConfig.ts</code> and server payment gateway status.
                   </p>
                 </div>
 
-                <dl className="divide-y divide-[#E6E0D8] border border-[#E6E0D8] text-sm">
+                <dl className="divide-y divide-brand-gold/30 border border-brand-gold/35 bg-brand-stone/40 text-sm">
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">Brand Name</dt>
-                    <dd className="font-semibold text-[#141210]">{siteConfig.brandName}</dd>
+                    <dt className="text-brand-charcoal/70">Brand Name</dt>
+                    <dd className="font-semibold text-brand-charcoal">{siteConfig.brandName}</dd>
                   </div>
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">Tagline</dt>
-                    <dd className="font-medium text-[#141210]">{siteConfig.tagline}</dd>
+                    <dt className="text-brand-charcoal/70">Tagline</dt>
+                    <dd className="font-medium text-brand-charcoal">{siteConfig.tagline}</dd>
                   </div>
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">
+                    <dt className="text-brand-charcoal/70">
                       WhatsApp Customer Support Number
-                      <span className="block text-[11px] text-[#8E837A]">
+                      <span className="block text-[11px] text-brand-charcoal/60">
                         Support &amp; product enquiries only (orders are placed on website)
                       </span>
                     </dt>
-                    <dd className="font-semibold text-[#141210] tabular-nums">
+                    <dd className="font-semibold text-brand-charcoal tabular-nums">
                       {siteConfig.whatsapp.displayNumber}
                     </dd>
                   </div>
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">Support Email</dt>
-                    <dd className="font-medium text-[#141210] break-all sm:break-normal">
+                    <dt className="text-brand-charcoal/70">Support Email</dt>
+                    <dd className="font-medium text-brand-charcoal break-all sm:break-normal">
                       {siteConfig.contact.supportEmail}
                     </dd>
                   </div>
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">Razorpay Server Keys</dt>
-                    <dd className="font-semibold text-[#141210]">
+                    <dt className="text-brand-charcoal/70">Razorpay Server Keys</dt>
+                    <dd className="font-semibold text-brand-charcoal">
                       {gatewayStatus?.razorpayConfigured ? 'Configured' : 'Pending Secrets'}
                     </dd>
                   </div>
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">Supabase Service Role Key</dt>
-                    <dd className="font-semibold text-[#141210]">
+                    <dt className="text-brand-charcoal/70">Supabase Service Role Key</dt>
+                    <dd className="font-semibold text-brand-charcoal">
                       {gatewayStatus?.serverSupabaseConfigured ? 'Configured' : 'Pending Secrets'}
                     </dd>
                   </div>
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">Free Shipping Threshold</dt>
-                    <dd className="font-semibold text-[#141210] tabular-nums">
+                    <dt className="text-brand-charcoal/70">Free Shipping Threshold</dt>
+                    <dd className="font-semibold text-brand-charcoal tabular-nums">
                       {formatINR(siteConfig.shipping.freeShippingThreshold)}
                     </dd>
                   </div>
                   <div className="p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4">
-                    <dt className="text-[#6E6259]">Standard Shipping Fee</dt>
-                    <dd className="font-semibold text-[#141210] tabular-nums">
+                    <dt className="text-brand-charcoal/70">Standard Shipping Fee</dt>
+                    <dd className="font-semibold text-brand-charcoal tabular-nums">
                       {formatINR(siteConfig.shipping.standardShippingFee)}
                     </dd>
                   </div>

@@ -18,7 +18,7 @@ interface ProductVisualProps {
 
 function darkenHex(hex: string, amount = 0.22): string {
   const clean = hex.replace('#', '');
-  if (clean.length !== 6) return '#231917';
+  if (clean.length !== 6) return '#54151E';
   const num = parseInt(clean, 16);
   const r = Math.max(0, Math.round(((num >> 16) & 255) * (1 - amount)));
   const g = Math.max(0, Math.round(((num >> 8) & 255) * (1 - amount)));
@@ -28,7 +28,7 @@ function darkenHex(hex: string, amount = 0.22): string {
 
 function lightenHex(hex: string, amount = 0.25): string {
   const clean = hex.replace('#', '');
-  if (clean.length !== 6) return '#E8E2D9';
+  if (clean.length !== 6) return '#E9DFD1';
   const num = parseInt(clean, 16);
   const r = Math.min(255, Math.round(((num >> 16) & 255) + (255 - ((num >> 16) & 255)) * amount));
   const g = Math.min(255, Math.round(((num >> 8) & 255) + (255 - ((num >> 8) & 255)) * amount));
@@ -39,7 +39,7 @@ function lightenHex(hex: string, amount = 0.25): string {
 function GarmentPlateSVG({
   silhouette,
   patternType = 'solid',
-  accentHex = '#8C5A3C',
+  accentHex = '#B08A4A',
   mode = 'primary',
   name,
   fabricLabel,
@@ -60,7 +60,7 @@ function GarmentPlateSVG({
 
   if (mode === 'fabric') {
     return (
-      <div className="relative w-full h-full bg-[#F5F1EB] flex flex-col justify-between p-6 overflow-hidden select-none">
+      <div className="relative w-full h-full bg-brand-stone flex flex-col justify-between p-6 overflow-hidden select-none">
         <svg
           viewBox="0 0 300 400"
           className="absolute inset-0 w-full h-full opacity-90"
@@ -78,7 +78,7 @@ function GarmentPlateSVG({
           <circle cx="150" cy="175" r="78" fill={baseColor} fillOpacity="0.92" />
           <circle cx="150" cy="175" r="72" fill="none" stroke={highlightColor} strokeWidth="0.8" strokeDasharray="3 4" />
           {patternType === 'floral' && (
-            <g stroke="#FAF8F5" strokeWidth="1.2" fill="none" opacity="0.85">
+            <g stroke="#F4EBDD" strokeWidth="1.2" fill="none" opacity="0.85">
               <circle cx="150" cy="175" r="14" />
               <circle cx="150" cy="153" r="8" />
               <circle cx="150" cy="197" r="8" />
@@ -87,7 +87,7 @@ function GarmentPlateSVG({
             </g>
           )}
           {patternType === 'striped' && (
-            <g stroke="#FAF8F5" strokeWidth="1.5" opacity="0.55">
+            <g stroke="#F4EBDD" strokeWidth="1.5" opacity="0.55">
               <line x1="95" y1="145" x2="205" y2="145" />
               <line x1="85" y1="165" x2="215" y2="165" />
               <line x1="85" y1="185" x2="215" y2="185" />
@@ -95,13 +95,13 @@ function GarmentPlateSVG({
             </g>
           )}
           {patternType === 'embroidered' && (
-            <g stroke="#E9D6B5" strokeWidth="1.3" fill="none" opacity="0.9">
+            <g stroke="#B08A4A" strokeWidth="1.3" fill="none" opacity="0.9">
               <polygon points="150,140 176,175 150,210 124,175" />
               <polygon points="150,152 167,175 150,198 133,175" />
             </g>
           )}
           {patternType === 'geometric' && (
-            <g stroke="#FAF8F5" strokeWidth="1.1" fill="none" opacity="0.7">
+            <g stroke="#F4EBDD" strokeWidth="1.1" fill="none" opacity="0.7">
               <rect x="126" y="151" width="48" height="48" />
               <line x1="126" y1="151" x2="174" y2="199" />
               <line x1="174" y1="151" x2="126" y2="199" />
@@ -109,16 +109,16 @@ function GarmentPlateSVG({
           )}
         </svg>
 
-        <div className="relative z-10 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#231917]/80 font-medium">
+        <div className="relative z-10 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-brand-burgundy font-medium">
           <span>Textile Swatch</span>
           <span>Atelier Archive</span>
         </div>
 
-        <div className="relative z-10 bg-white/92 backdrop-blur-xs border border-[#E6E0D8] p-3.5 text-left">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#6E6259]">
+        <div className="relative z-10 bg-brand-ivory/95 backdrop-blur-xs border border-brand-gold/40 p-3.5 text-left">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-brand-charcoal/70">
             {colorName || 'Natural Dye Finish'}
           </p>
-          <p className="text-sm font-medium text-[#141210] mt-0.5 truncate">
+          <p className="text-sm font-medium text-brand-charcoal mt-0.5 truncate">
             {fabricLabel || 'Breathable Natural Fibre'}
           </p>
         </div>
@@ -127,7 +127,7 @@ function GarmentPlateSVG({
   }
 
   return (
-    <div className="relative w-full h-full bg-[#F5F1EB] overflow-hidden select-none">
+    <div className="relative w-full h-full bg-brand-stone overflow-hidden select-none">
       <svg
         viewBox="0 0 360 480"
         className="w-full h-full"
@@ -136,9 +136,9 @@ function GarmentPlateSVG({
       >
         <defs>
           <linearGradient id={`bg-${uid}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F7F4EE" />
-            <stop offset="60%" stopColor="#EFE9DF" />
-            <stop offset="100%" stopColor="#E6DDD0" />
+            <stop offset="0%" stopColor="#F4EBDD" />
+            <stop offset="60%" stopColor="#EFE5D7" />
+            <stop offset="100%" stopColor="#E9DFD1" />
           </linearGradient>
           <linearGradient id={`garment-${uid}`} x1="0.15" y1="0" x2="0.85" y2="1">
             <stop offset="0%" stopColor={highlightColor} />
@@ -146,34 +146,34 @@ function GarmentPlateSVG({
             <stop offset="100%" stopColor={shadeColor} />
           </linearGradient>
           <pattern id={`pat-floral-${uid}`} width="36" height="36" patternUnits="userSpaceOnUse">
-            <circle cx="10" cy="12" r="3" fill="#FAF8F5" fillOpacity="0.48" />
-            <circle cx="26" cy="26" r="2.6" fill="#FAF8F5" fillOpacity="0.45" />
-            <path d="M10 15 Q14 20 10 24 M26 20 Q22 16 26 12" stroke="#FAF8F5" strokeOpacity="0.45" strokeWidth="1" fill="none" />
+            <circle cx="10" cy="12" r="3" fill="#F4EBDD" fillOpacity="0.48" />
+            <circle cx="26" cy="26" r="2.6" fill="#F4EBDD" fillOpacity="0.45" />
+            <path d="M10 15 Q14 20 10 24 M26 20 Q22 16 26 12" stroke="#F4EBDD" strokeOpacity="0.45" strokeWidth="1" fill="none" />
           </pattern>
           <pattern id={`pat-geo-${uid}`} width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#FAF8F5" strokeOpacity="0.34" strokeWidth="1" />
+            <path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#F4EBDD" strokeOpacity="0.34" strokeWidth="1" />
           </pattern>
           <pattern id={`pat-stripe-${uid}`} width="12" height="12" patternUnits="userSpaceOnUse">
-            <line x1="4" y1="0" x2="4" y2="12" stroke="#FAF8F5" strokeOpacity="0.42" strokeWidth="1.2" />
+            <line x1="4" y1="0" x2="4" y2="12" stroke="#F4EBDD" strokeOpacity="0.42" strokeWidth="1.2" />
             <line x1="10" y1="0" x2="10" y2="12" stroke={shadeColor} strokeOpacity="0.2" strokeWidth="0.6" />
           </pattern>
           <filter id={`shadow-${uid}`} x="-15%" y="-10%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#231917" floodOpacity="0.12" />
+            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#54151E" floodOpacity="0.12" />
           </filter>
         </defs>
 
         {/* Studio backdrop with subtle architectural sunlight beam */}
         <rect width="360" height="480" fill={`url(#bg-${uid})`} />
-        <polygon points="0,0 210,0 110,480 0,480" fill="#FFFFFF" fillOpacity="0.28" />
-        <line x1="28" y1="444" x2="332" y2="444" stroke="#D9D0C3" strokeWidth="1" />
+        <polygon points="0,0 210,0 110,480 0,480" fill="#F4EBDD" fillOpacity="0.35" />
+        <line x1="28" y1="444" x2="332" y2="444" stroke="#B08A4A" strokeOpacity="0.45" strokeWidth="1" />
 
         {/* Subtle editorial frame */}
         <g transform={mode === 'detail' ? 'translate(-45, -20) scale(1.25)' : 'translate(0, 0)'}>
           {/* Wooden Atelier Hanger */}
           {!silhouette.startsWith('accessory') && (
-            <g stroke="#5C4438" strokeWidth="2.2" fill="none" strokeLinecap="round">
+            <g stroke="#B08A4A" strokeWidth="2.2" fill="none" strokeLinecap="round">
               <path d="M180 42 C180 34, 188 32, 188 39 C188 45, 180 47, 180 54" />
-              <path d="M180 54 L126 78 C122 80, 123 84, 128 84 L232 84 C237 84, 238 80, 234 78 Z" fill="#6E5243" fillOpacity="0.18" />
+              <path d="M180 54 L126 78 C122 80, 123 84, 128 84 L232 84 C237 84, 238 80, 234 78 Z" fill="#B08A4A" fillOpacity="0.18" />
             </g>
           )}
 
@@ -196,7 +196,7 @@ function GarmentPlateSVG({
                   />
                 )}
                 {patternType === 'embroidered' && (
-                  <g stroke="#E5CEA4" strokeWidth="1.4" fill="none">
+                  <g stroke="#B08A4A" strokeWidth="1.4" fill="none">
                     <rect x="163" y="96" width="34" height="72" rx="2" strokeOpacity="0.85" />
                     <path d="M170 108 L190 108 M170 122 L190 122 M170 136 L190 136 M170 150 L190 150" />
                     <path d="M128 386 Q141 378 154 386 T180 386 T206 386 T232 386" />
@@ -204,9 +204,9 @@ function GarmentPlateSVG({
                 )}
                 {/* Placket & Buttons */}
                 <line x1="180" y1="96" x2="180" y2="176" stroke={shadeColor} strokeWidth="1.5" />
-                <circle cx="180" cy="112" r="2.2" fill="#FAF8F5" />
-                <circle cx="180" cy="130" r="2.2" fill="#FAF8F5" />
-                <circle cx="180" cy="148" r="2.2" fill="#FAF8F5" />
+                <circle cx="180" cy="112" r="2.2" fill="#F4EBDD" />
+                <circle cx="180" cy="130" r="2.2" fill="#F4EBDD" />
+                <circle cx="180" cy="148" r="2.2" fill="#F4EBDD" />
               </g>
             )}
 
@@ -227,8 +227,8 @@ function GarmentPlateSVG({
                   <line x1="202" y1="166" x2="248" y2="410" />
                 </g>
                 {/* Zari Hem Border */}
-                <path d="M80 398 Q180 414 280 398" stroke="#C8A26A" strokeWidth="5" fill="none" />
-                <path d="M146 166 Q180 172 214 166" stroke="#C8A26A" strokeWidth="2.5" fill="none" />
+                <path d="M80 398 Q180 414 280 398" stroke="#B08A4A" strokeWidth="5" fill="none" />
+                <path d="M146 166 Q180 172 214 166" stroke="#B08A4A" strokeWidth="2.5" fill="none" />
               </g>
             )}
 
@@ -320,7 +320,7 @@ function GarmentPlateSVG({
                 )}
                 {silhouette === 'bottom-palazzo' && (
                   <g stroke={shadeColor} strokeOpacity="0.4" strokeWidth="1">
-                    <path d="M180 104 L172 132 M180 104 L188 132" stroke="#5C4438" strokeWidth="1.6" />
+                    <path d="M180 104 L172 132 M180 104 L188 132" stroke="#B08A4A" strokeWidth="1.6" />
                     <line x1="90" y1="390" x2="168" y2="390" />
                     <line x1="192" y1="390" x2="270" y2="390" />
                   </g>
@@ -358,7 +358,7 @@ function GarmentPlateSVG({
                     fill={`url(#pat-floral-${uid})`}
                   />
                 )}
-                <rect x="122" y="108" width="116" height="248" fill="none" stroke="#FAF8F5" strokeOpacity="0.45" strokeWidth="1.5" />
+                <rect x="122" y="108" width="116" height="248" fill="none" stroke="#F4EBDD" strokeOpacity="0.45" strokeWidth="1.5" />
                 {/* Hand-knotted fringe */}
                 <g stroke={shadeColor} strokeWidth="1.4">
                   {Array.from({ length: 18 }).map((_, i) => (
@@ -374,7 +374,8 @@ function GarmentPlateSVG({
         <text
           x="24"
           y="466"
-          fill="#6E6259"
+          fill="#292321"
+          fillOpacity="0.65"
           fontSize="9.5"
           letterSpacing="2.2"
           fontFamily="Plus Jakarta Sans, sans-serif"
@@ -403,7 +404,7 @@ export function ProductVisual({
   const canShowRaster = Boolean(primaryImage) && !imgFailed && mode !== 'fabric';
 
   return (
-    <div className={`relative w-full h-full overflow-hidden bg-[#F5F1EB] ${className}`}>
+    <div className={`relative w-full h-full overflow-hidden bg-brand-stone ${className}`}>
       {canShowRaster ? (
         <img
           src={primaryImage}
