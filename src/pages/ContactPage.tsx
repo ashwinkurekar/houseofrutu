@@ -235,7 +235,13 @@ export function ContactPage() {
                 </p>
                 <p>
                   Because this storefront is in its frontend-only phase, no server submission was made. Click below to open your email application pre-addressed to{' '}
-                  <strong>{siteConfig.contact.supportEmail}</strong>, or message us faster on WhatsApp.
+                  <a
+                    href={`mailto:${siteConfig.contact.supportEmail}`}
+                    className="font-semibold text-brand-purple underline underline-offset-4 hover:text-brand-charcoal break-all sm:break-normal"
+                  >
+                    {siteConfig.contact.supportEmail}
+                  </a>
+                  , or message us faster on WhatsApp.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a

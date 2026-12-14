@@ -85,8 +85,15 @@ export function FaqPage() {
         <div className="mt-10 p-5 sm:p-6 bg-brand-stone border border-brand-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-sm font-semibold text-brand-charcoal">Still need assistance?</p>
-            <p className="text-xs text-brand-charcoal/75 mt-0.5">
-              Chat with our styling &amp; customer support desk on WhatsApp ({siteConfig.whatsapp.displayNumber}).
+            <p className="text-xs text-brand-charcoal/75 mt-0.5 leading-relaxed">
+              Chat with our styling &amp; customer support desk on WhatsApp ({siteConfig.whatsapp.displayNumber}) or email{' '}
+              <a
+                href={`mailto:${siteConfig.contact.supportEmail}`}
+                className="text-brand-purple underline underline-offset-4 hover:text-brand-charcoal font-medium break-all sm:break-normal"
+              >
+                {siteConfig.contact.supportEmail}
+              </a>
+              .
             </p>
           </div>
           <a
@@ -264,9 +271,17 @@ function PolicyLayout({
           </section>
         ))}
 
-        <div className="pt-6 border-t border-brand-stone text-xs text-brand-charcoal/70 flex flex-wrap gap-4">
-          <span>Questions? Contact {siteConfig.contact.supportEmail}</span>
-          <span>·</span>
+        <div className="pt-6 border-t border-brand-stone text-xs text-brand-charcoal/70 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span>
+            Questions? Contact{' '}
+            <a
+              href={`mailto:${siteConfig.contact.supportEmail}`}
+              className="text-brand-purple underline underline-offset-4 hover:text-brand-charcoal font-medium break-all sm:break-normal"
+            >
+              {siteConfig.contact.supportEmail}
+            </a>
+          </span>
+          <span aria-hidden="true">·</span>
           <Link to="/contact" className="underline text-brand-purple">
             Contact Support
           </Link>

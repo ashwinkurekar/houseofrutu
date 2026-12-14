@@ -127,9 +127,20 @@ export function AboutPage() {
                   <span className="w-6 h-6 bg-brand-purple text-brand-ivory border border-brand-gold/50 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5 text-brand-gold" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-sm font-semibold text-brand-charcoal">{item.title}</h3>
                     <p className="text-sm text-brand-charcoal/80 mt-0.5">{item.detail}</p>
+                    {item.title.includes('WhatsApp') && (
+                      <p className="text-xs text-brand-charcoal/75 mt-1">
+                        Email Support:{' '}
+                        <a
+                          href={`mailto:${siteConfig.contact.supportEmail}`}
+                          className="text-brand-purple underline underline-offset-4 hover:text-brand-charcoal font-medium break-all sm:break-normal"
+                        >
+                          {siteConfig.contact.supportEmail}
+                        </a>
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}

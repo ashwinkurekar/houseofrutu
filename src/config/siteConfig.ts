@@ -24,8 +24,8 @@ export const siteConfig = {
       'Hello HOUSE OF RUTU support team, I have a question about sizing, fabric, or an existing website order.',
   },
   contact: {
-    supportEmail: 'support@houseofrutu.example',
-    pressEmail: 'atelier@houseofrutu.example',
+    supportEmail: 'hello@houseofrutu.in',
+    pressEmail: 'hello@houseofrutu.in',
     phoneDisplay: '+91 7028532178',
     businessHours: 'Monday to Saturday, 10:30 AM – 6:30 PM IST (Editable)',
     responseWindow: 'Replies within 24–48 business hours',
