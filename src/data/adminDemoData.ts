@@ -9,7 +9,7 @@ import {
  * Automatically replaced once Supabase tables are created and populated.
  */
 export const demoAdminCategories: AdminCategoryRecord[] = [
-  { id: 'cat-1', name: 'Kurtis', slug: 'kurtis', description: 'Handloom and printed kurtis', displayOrder: 1 },
+  { id: 'cat-1', name: 'Kurtis', slug: 'kurtis', description: 'Contemporary tailored and printed kurtis', displayOrder: 1 },
   { id: 'cat-2', name: 'Dresses', slug: 'dresses', description: 'Maxi and midi dresses', displayOrder: 2 },
   { id: 'cat-3', name: 'Co-ord Sets', slug: 'co-ord-sets', description: 'Matched linen & printed sets', displayOrder: 3 },
   { id: 'cat-4', name: 'Tops', slug: 'tops', description: 'Poplin shirts and ribbed knits', displayOrder: 4 },

@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Check,
+  ChevronLeft,
+  ChevronRight,
   Heart,
+  Maximize2,
   MessageCircle,
   Minus,
   Plus,
@@ -9,35 +12,51 @@ import {
   ShoppingBag,
   Star,
   X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { PageMeta } from '@/src/components/PageMeta';
 import { ProductCard } from '@/src/components/ProductCard';
-import { ProductVisual, ProductVisualMode } from '@/src/components/ProductVisual';
+import { ProductVisual } from '@/src/components/ProductVisual';
 import { formatINR, siteConfig } from '@/src/config/siteConfig';
 import { useCatalog } from '@/src/context/AdminDemoContext';
+import { useAuth } from '@/src/context/AuthContext';
 import { useCart } from '@/src/context/CartContext';
 import { useWishlist } from '@/src/context/WishlistContext';
 import { getProductBySlug, getRelatedProducts } from '@/src/data/products';
+import {
+  fetchProductReviews,
+  submitProductReview,
+} from '@/src/services/storefrontService';
 import { buildProductEnquiryWhatsAppUrl } from '@/src/services/whatsappService';
-import { ProductColorOption } from '@/src/types/store';
+import { ProductColorOption, ProductReviewRecord } from '@/src/types/store';
 
-const GALLERY_VIEWS: Array<{ mode: ProductVisualMode; label: string }> = [
-  { mode: 'primary', label: 'Primary View' },
-  { mode: 'detail', label: 'Silhouette & Detail' },
-  { mode: 'fabric', label: 'Textile & Shade' },
-];
+interface GallerySlide {
+  id: string;
+  label: string;
+  imageUrl?: string;
+  mode: 'primary' | 'detail' | 'fabric';
+}
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { products } = useCatalog();
+  const { user, profile } = useAuth();
   const { addToCart, closeDrawer } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
 
   const product = slug ? getProductBySlug(products, slug) : undefined;
 
-  const [activeView, setActiveView] = useState<ProductVisualMode>('primary');
+  const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0);
+  const [inlineZoomed, setInlineZoomed] = useState<boolean>(false);
+  const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number }>({
+    x: 50,
+    y: 35,
+  });
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedColor, setSelectedColor] = useState<ProductColorOption | null>(null);
   const [quantity, setQuantity] = useState<number>(1);
@@ -45,14 +64,103 @@ export function ProductDetailPage() {
   const [addedFeedback, setAddedFeedback] = useState<boolean>(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState<boolean>(false);
 
+  // Genuine customer reviews state
+  const [reviews, setReviews] = useState<ProductReviewRecord[]>([]);
+  const [reviewsTablesReady, setReviewsTablesReady] = useState<boolean>(true);
+  const [loadingReviews, setLoadingReviews] = useState<boolean>(false);
+  const [reviewRating, setReviewRating] = useState<number>(5);
+  const [reviewTitle, setReviewTitle] = useState<string>('');
+  const [reviewComment, setReviewComment] = useState<string>('');
+  const [reviewNotice, setReviewNotice] = useState<string>('');
+  const [reviewError, setReviewError] = useState<string>('');
+  const [submittingReview, setSubmittingReview] = useState<boolean>(false);
+
   useEffect(() => {
-    setActiveView('primary');
+    setActiveSlideIndex(0);
+    setInlineZoomed(false);
+    setLightboxOpen(false);
     setSelectedSize('');
     setSelectedColor(null);
     setQuantity(1);
     setValidationError('');
     setAddedFeedback(false);
+    setReviewNotice('');
+    setReviewError('');
   }, [slug]);
+
+  useEffect(() => {
+    if (!product) {
+      setReviews([]);
+      return;
+    }
+    let active = true;
+    setLoadingReviews(true);
+    fetchProductReviews(product.id)
+      .then(({ reviews: list, tablesReady }) => {
+        if (!active) return;
+        setReviews(list);
+        setReviewsTablesReady(tablesReady);
+      })
+      .catch(() => {
+        if (!active) return;
+        setReviews([]);
+        setReviewsTablesReady(false);
+      })
+      .finally(() => {
+        if (active) setLoadingReviews(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [product?.id]);
+
+  const gallerySlides: GallerySlide[] = useMemo(() => {
+    if (!product) return [];
+    const uniquePhotos = Array.from(
+      new Set(
+        [product.primaryImage, ...(product.imageUrls ?? [])]
+          .map((u) => u?.trim())
+          .filter((u): u is string => Boolean(u))
+      )
+    );
+
+    if (uniquePhotos.length > 1) {
+      return [
+        ...uniquePhotos.map((url, idx) => ({
+          id: `photo-${idx}`,
+          label: idx === 0 ? 'Primary View' : `View ${idx + 1}`,
+          imageUrl: url,
+          mode: 'primary' as const,
+        })),
+        {
+          id: 'fabric-swatch',
+          label: 'Textile & Shade',
+          mode: 'fabric' as const,
+        },
+      ];
+    }
+
+    return [
+      {
+        id: 'primary',
+        label: 'Primary View',
+        imageUrl: uniquePhotos[0],
+        mode: 'primary',
+      },
+      {
+        id: 'detail',
+        label: 'Silhouette & Detail',
+        imageUrl: uniquePhotos[0],
+        mode: 'detail',
+      },
+      {
+        id: 'fabric',
+        label: 'Textile & Shade',
+        mode: 'fabric',
+      },
+    ];
+  }, [product]);
 
   if (!product) {
     return (
@@ -64,7 +172,7 @@ export function ProductDetailPage() {
         </p>
         <Link
           to="/shop"
-          className="mt-8 inline-block px-7 py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+          className="mt-8 inline-block px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
         >
           Explore Shop All
         </Link>
@@ -72,8 +180,24 @@ export function ProductDetailPage() {
     );
   }
 
+  const activeSlide = gallerySlides[activeSlideIndex] ?? gallerySlides[0];
   const wishlisted = isWishlisted(product.id);
   const related = getRelatedProducts(products, product, 4);
+
+  const selectedSizeStock =
+    selectedSize && product.sizeInventory
+      ? product.sizeInventory[selectedSize]
+      : undefined;
+  const effectiveAvailableStock =
+    typeof selectedSizeStock === 'number' ? selectedSizeStock : product.stockCount;
+  const isSelectedSizeOutOfStock =
+    product.stockCount <= 0 ||
+    (typeof selectedSizeStock === 'number' && selectedSizeStock <= 0);
+
+  const averageReviewRating =
+    reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+      : 0;
 
   const validateSelections = (): boolean => {
     if (!selectedSize && !selectedColor) {
@@ -86,6 +210,12 @@ export function ProductDetailPage() {
     }
     if (!selectedColor) {
       setValidationError('Please select a colour shade before continuing.');
+      return false;
+    }
+    if (isSelectedSizeOutOfStock) {
+      setValidationError(
+        `Size ${selectedSize} is currently out of stock. Please choose another size or enquire via WhatsApp.`
+      );
       return false;
     }
     setValidationError('');
@@ -106,11 +236,64 @@ export function ProductDetailPage() {
     navigate('/checkout');
   };
 
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setReviewError('');
+    setReviewNotice('');
+
+    if (!user) {
+      setReviewError('Please sign in to submit a product review.');
+      return;
+    }
+    if (reviewComment.trim().length < 10) {
+      setReviewError('Please write at least 10 characters describing your fit or fabric experience.');
+      return;
+    }
+
+    setSubmittingReview(true);
+    const { error, missingTable } = await submitProductReview({
+      productId: product.id,
+      userId: user.id,
+      reviewerName:
+        profile?.fullName?.trim() ||
+        user.email?.split('@')[0] ||
+        'Verified Customer',
+      rating: reviewRating,
+      title: reviewTitle,
+      comment: reviewComment,
+    });
+    setSubmittingReview(false);
+
+    if (error) {
+      setReviewError(
+        missingTable
+          ? 'Customer reviews require creating the product_reviews table in Supabase first. No review was saved.'
+          : error
+      );
+      return;
+    }
+
+    setReviewTitle('');
+    setReviewComment('');
+    setReviewRating(5);
+    setReviewNotice(
+      'Thank you! Your review has been submitted and awaits studio approval before appearing publicly.'
+    );
+  };
+
   const enquiryUrl = buildProductEnquiryWhatsAppUrl({
     product,
     selectedSize: selectedSize || undefined,
     selectedColorName: selectedColor?.name,
   });
+
+  const handleMainImageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!inlineZoomed) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    setZoomOrigin({ x, y });
+  };
 
   return (
     <div className="bg-brand-ivory">
@@ -124,62 +307,126 @@ export function ProductDetailPage() {
         aria-label="Breadcrumb"
         className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-brand-charcoal/65 flex flex-wrap items-center gap-2"
       >
-        <Link to="/" className="hover:text-brand-burgundy">
+        <Link to="/" className="hover:text-brand-purple">
           Home
         </Link>
         <span aria-hidden="true">/</span>
-        <Link to={`/category/${product.category}`} className="hover:text-brand-burgundy">
+        <Link to={`/category/${product.category}`} className="hover:text-brand-purple">
           {product.categoryLabel}
         </Link>
         <span aria-hidden="true">/</span>
-        <span className="text-brand-burgundy font-medium">{product.name}</span>
+        <span className="text-brand-purple font-medium">{product.name}</span>
       </nav>
 
       {/* Main Product Module */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
-          {/* Left: Gallery with Thumbnails */}
+          {/* Left: Multi-Image Gallery + Zoom */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-[88px_1fr] gap-3 sm:gap-4 min-w-0">
-            <div className="order-2 sm:order-1 grid grid-cols-3 sm:grid-cols-1 gap-2.5 sm:gap-3">
-              {GALLERY_VIEWS.map((view) => (
+            <div className="order-2 sm:order-1 grid grid-cols-4 sm:grid-cols-1 gap-2.5 sm:gap-3">
+              {gallerySlides.map((slide, idx) => (
                 <button
-                  key={view.mode}
+                  key={slide.id}
                   type="button"
-                  onClick={() => setActiveView(view.mode)}
-                  aria-label={`View ${view.label}`}
+                  onClick={() => {
+                    setActiveSlideIndex(idx);
+                    setInlineZoomed(false);
+                  }}
+                  aria-label={`View ${slide.label}`}
                   className={`aspect-[3/4] overflow-hidden border transition-colors ${
-                    activeView === view.mode
+                    activeSlideIndex === idx
                       ? 'border-brand-gold ring-1 ring-brand-gold'
                       : 'border-brand-stone hover:border-brand-gold/60'
                   }`}
                 >
                   <ProductVisual
                     name={product.name}
-                    primaryImage={product.primaryImage}
+                    primaryImage={slide.imageUrl}
                     imageFocalPosition={product.imageFocalPosition}
                     silhouette={product.silhouette}
                     patternType={product.patternType}
                     accentHex={selectedColor?.hex ?? product.accentHex}
                     fabricLabel={product.fabric}
                     colorName={selectedColor?.name ?? product.colors[0]?.name}
-                    mode={view.mode}
+                    mode={slide.mode}
                   />
                 </button>
               ))}
             </div>
 
-            <div className="order-1 sm:order-2 aspect-[3/4] w-full overflow-hidden bg-brand-stone border border-brand-gold/30">
-              <ProductVisual
-                name={product.name}
-                primaryImage={product.primaryImage}
-                imageFocalPosition={product.imageFocalPosition}
-                silhouette={product.silhouette}
-                patternType={product.patternType}
-                accentHex={selectedColor?.hex ?? product.accentHex}
-                fabricLabel={product.fabric}
-                colorName={selectedColor?.name ?? product.colors[0]?.name}
-                mode={activeView}
-              />
+            <div className="order-1 sm:order-2 relative aspect-[3/4] w-full overflow-hidden bg-brand-stone border border-brand-gold/30">
+              <div
+                onClick={() => {
+                  if (activeSlide?.mode !== 'fabric') {
+                    setInlineZoomed((z) => !z);
+                  }
+                }}
+                onMouseMove={handleMainImageMouseMove}
+                onMouseLeave={() => setInlineZoomed(false)}
+                className={`w-full h-full ${
+                  activeSlide?.mode !== 'fabric'
+                    ? inlineZoomed
+                      ? 'cursor-zoom-out'
+                      : 'cursor-zoom-in'
+                    : ''
+                }`}
+              >
+                <div
+                  className="w-full h-full transition-transform duration-200 ease-out"
+                  style={
+                    inlineZoomed
+                      ? {
+                          transform: 'scale(1.85)',
+                          transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                        }
+                      : undefined
+                  }
+                >
+                  <ProductVisual
+                    name={product.name}
+                    primaryImage={activeSlide?.imageUrl}
+                    imageFocalPosition={product.imageFocalPosition}
+                    silhouette={product.silhouette}
+                    patternType={product.patternType}
+                    accentHex={selectedColor?.hex ?? product.accentHex}
+                    fabricLabel={product.fabric}
+                    colorName={selectedColor?.name ?? product.colors[0]?.name}
+                    mode={activeSlide?.mode ?? 'primary'}
+                  />
+                </div>
+              </div>
+
+              {/* Gallery Zoom & Lightbox Controls */}
+              <div className="absolute bottom-3 right-3 z-10 flex items-center gap-2">
+                {activeSlide?.mode !== 'fabric' && (
+                  <button
+                    type="button"
+                    onClick={() => setInlineZoomed((z) => !z)}
+                    aria-label={inlineZoomed ? 'Zoom out image' : 'Zoom in image'}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-brand-ivory/95 border border-brand-gold/50 text-[11px] font-medium text-brand-charcoal hover:border-brand-purple hover:text-brand-purple shadow-xs"
+                  >
+                    {inlineZoomed ? (
+                      <>
+                        <ZoomOut className="w-3.5 h-3.5" />
+                        <span>Reset</span>
+                      </>
+                    ) : (
+                      <>
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>Zoom</span>
+                      </>
+                    )}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label="Open fullscreen product gallery"
+                  className="inline-flex items-center justify-center w-9 h-9 bg-brand-ivory/95 border border-brand-gold/50 text-brand-charcoal hover:border-brand-purple hover:text-brand-purple shadow-xs"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -187,18 +434,24 @@ export function ProductDetailPage() {
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5 sm:space-y-6 min-w-0">
             <div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-brand-charcoal/70">
-                <span className="uppercase tracking-[0.14em] text-brand-burgundy font-medium">{product.categoryLabel}</span>
+                <span className="uppercase tracking-[0.14em] text-brand-purple font-medium">
+                  {product.categoryLabel}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">SKU: {product.sku}</span>
                 <span aria-hidden="true">·</span>
                 <span
                   className={
-                    product.stockStatus === 'In Stock'
-                      ? 'text-[#3C6E47] font-medium'
-                      : 'text-brand-burgundy font-medium'
+                    isSelectedSizeOutOfStock
+                      ? 'text-brand-purple font-semibold'
+                      : product.stockStatus === 'In Stock'
+                        ? 'text-[#3C6E47] font-medium'
+                        : 'text-brand-purple font-medium'
                   }
                 >
-                  {product.stockStatus} ({product.stockCount} available)
+                  {isSelectedSizeOutOfStock
+                    ? `Out of Stock${selectedSize ? ` (${selectedSize})` : ''}`
+                    : `${product.stockStatus} (${effectiveAvailableStock} available)`}
                 </span>
               </div>
 
@@ -206,16 +459,32 @@ export function ProductDetailPage() {
                 {product.name}
               </h1>
 
-              {/* Sample Rating */}
+              {/* Genuine Rating Display (only shown when verified reviews exist) */}
               <div className="flex items-center gap-2 mt-2.5 text-xs text-brand-charcoal/75">
-                <span className="inline-flex items-center gap-1 font-semibold text-brand-charcoal">
-                  <Star className="w-3.5 h-3.5 fill-brand-gold text-brand-gold" />
-                  {product.rating.toFixed(1)}
-                </span>
-                <span>({product.reviewCount} reviews)</span>
+                {reviews.length > 0 ? (
+                  <>
+                    <span className="inline-flex items-center gap-1 font-semibold text-brand-charcoal">
+                      <Star className="w-3.5 h-3.5 fill-brand-gold text-brand-gold" />
+                      {averageReviewRating.toFixed(1)}
+                    </span>
+                    <a
+                      href="#customer-reviews"
+                      className="underline underline-offset-4 hover:text-brand-purple"
+                    >
+                      ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})
+                    </a>
+                  </>
+                ) : (
+                  <a
+                    href="#customer-reviews"
+                    className="text-brand-charcoal/65 hover:text-brand-purple underline underline-offset-4"
+                  >
+                    Be the first to review this piece
+                  </a>
+                )}
               </div>
 
-              {/* Price */}
+              {/* Price & MRP */}
               <div className="mt-4 flex flex-wrap items-baseline gap-2.5 sm:gap-3 tabular-nums">
                 <span className="text-xl sm:text-2xl font-semibold text-brand-charcoal">
                   {formatINR(product.price)}
@@ -223,10 +492,10 @@ export function ProductDetailPage() {
                 {product.originalPrice && product.originalPrice > product.price && (
                   <>
                     <span className="text-sm sm:text-base text-brand-charcoal/50 line-through">
-                      {formatINR(product.originalPrice)}
+                      MRP {formatINR(product.originalPrice)}
                     </span>
                     {product.discountPercent && (
-                      <span className="text-xs sm:text-sm font-medium text-brand-burgundy">
+                      <span className="text-xs sm:text-sm font-medium text-brand-purple">
                         Save {product.discountPercent}%
                       </span>
                     )}
@@ -239,14 +508,16 @@ export function ProductDetailPage() {
               </p>
             </div>
 
-            <p className="text-sm text-brand-charcoal/85 leading-relaxed border-t border-brand-stone pt-5">
-              {product.description}
-            </p>
+            {product.description && (
+              <p className="text-sm text-brand-charcoal/85 leading-relaxed border-t border-brand-stone pt-5">
+                {product.description}
+              </p>
+            )}
 
             {/* Colour Selector */}
             <div>
               <div className="flex items-center justify-between mb-2.5">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
                   Select Colour:{' '}
                   <span className="font-normal normal-case tracking-normal text-brand-charcoal/75">
                     {selectedColor ? selectedColor.name : 'Choose a shade'}
@@ -267,7 +538,7 @@ export function ProductDetailPage() {
                       className={`inline-flex items-center gap-2.5 px-3.5 py-2 min-h-[42px] border text-xs transition-colors ${
                         active
                           ? 'border-brand-gold ring-1 ring-brand-gold bg-brand-stone font-semibold text-brand-charcoal'
-                          : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-burgundy'
+                          : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-purple'
                       }`}
                     >
                       <span
@@ -284,7 +555,7 @@ export function ProductDetailPage() {
             {/* Size Selector + Size Guide */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
                   Select Size:{' '}
                   <span className="font-normal normal-case tracking-normal text-brand-charcoal/75">
                     {selectedSize || 'Choose a size'}
@@ -293,7 +564,7 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-xs text-brand-burgundy underline underline-offset-4 hover:text-brand-charcoal"
+                  className="inline-flex items-center gap-1.5 text-xs text-brand-purple underline underline-offset-4 hover:text-brand-charcoal"
                 >
                   <Ruler className="w-3.5 h-3.5 text-brand-gold" />
                   <span>Size Guide</span>
@@ -302,6 +573,8 @@ export function ProductDetailPage() {
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
                 {product.sizes.map((size) => {
                   const active = selectedSize === size;
+                  const sizeQty = product.sizeInventory?.[size];
+                  const sizeOut = typeof sizeQty === 'number' && sizeQty <= 0;
                   return (
                     <button
                       key={size}
@@ -312,8 +585,10 @@ export function ProductDetailPage() {
                       }}
                       className={`min-w-[46px] min-h-[42px] px-3.5 sm:px-4 py-2 border text-xs font-medium transition-colors ${
                         active
-                          ? 'border-brand-burgundy bg-brand-burgundy text-brand-ivory ring-1 ring-brand-gold/50'
-                          : 'border-brand-charcoal/20 text-brand-charcoal hover:border-brand-burgundy'
+                          ? 'border-brand-purple bg-brand-purple text-brand-ivory ring-1 ring-brand-gold/50'
+                          : sizeOut
+                            ? 'border-brand-charcoal/15 text-brand-charcoal/40 line-through'
+                            : 'border-brand-charcoal/20 text-brand-charcoal hover:border-brand-purple'
                       }`}
                     >
                       {size}
@@ -321,11 +596,17 @@ export function ProductDetailPage() {
                   );
                 })}
               </div>
+              {product.sizeMeasurements && (
+                <p className="text-xs text-brand-charcoal/75 mt-2">
+                  <strong className="text-brand-charcoal">Garment Measurements:</strong>{' '}
+                  {product.sizeMeasurements}
+                </p>
+              )}
             </div>
 
             {/* Quantity */}
             <div className="flex items-center gap-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
                 Quantity
               </span>
               <div className="inline-flex items-center border border-brand-charcoal/20 bg-brand-stone/35">
@@ -342,7 +623,11 @@ export function ProductDetailPage() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+                  onClick={() =>
+                    setQuantity((q) =>
+                      Math.min(Math.max(1, Math.min(10, effectiveAvailableStock || 10)), q + 1)
+                    )
+                  }
                   aria-label="Increase quantity"
                   className="w-10 h-10 flex items-center justify-center hover:bg-brand-stone"
                 >
@@ -355,7 +640,7 @@ export function ProductDetailPage() {
             {validationError && (
               <div
                 role="alert"
-                className="p-3.5 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy"
+                className="p-3.5 bg-brand-purple/8 border border-brand-purple/40 text-xs font-medium text-brand-purple"
               >
                 {validationError}
               </div>
@@ -367,7 +652,7 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 py-3.5 sm:py-4 px-4 sm:px-6 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                  className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 py-3.5 sm:py-4 px-4 sm:px-6 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
                 >
                   {addedFeedback ? (
                     <>
@@ -388,11 +673,15 @@ export function ProductDetailPage() {
                   aria-label={wishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
                   className={`min-w-[48px] min-h-[48px] px-3.5 sm:px-4 border flex items-center justify-center gap-2 text-xs font-medium transition-colors shrink-0 ${
                     wishlisted
-                      ? 'border-brand-gold bg-brand-stone text-brand-burgundy'
-                      : 'border-brand-charcoal/25 text-brand-charcoal hover:border-brand-burgundy'
+                      ? 'border-brand-gold bg-brand-stone text-brand-purple'
+                      : 'border-brand-charcoal/25 text-brand-charcoal hover:border-brand-purple'
                   }`}
                 >
-                  <Heart className={`w-4 h-4 ${wishlisted ? 'fill-brand-burgundy text-brand-burgundy' : ''}`} />
+                  <Heart
+                    className={`w-4 h-4 ${
+                      wishlisted ? 'fill-brand-purple text-brand-purple' : ''
+                    }`}
+                  />
                   <span className="hidden sm:inline">
                     {wishlisted ? 'Wishlisted' : 'Wishlist'}
                   </span>
@@ -402,7 +691,7 @@ export function ProductDetailPage() {
               <button
                 type="button"
                 onClick={handleBuyNowCheckout}
-                className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 border border-brand-burgundy bg-brand-stone/60 hover:bg-brand-burgundy hover:text-brand-ivory text-brand-burgundy text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors text-center"
+                className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 border border-brand-purple bg-brand-stone/60 hover:bg-brand-purple hover:text-brand-ivory text-brand-purple text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors text-center"
               >
                 Buy Now — Proceed to Checkout
               </button>
@@ -411,29 +700,238 @@ export function ProductDetailPage() {
                 href={enquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-3 px-4 border border-brand-gold/50 hover:border-brand-burgundy bg-brand-ivory text-brand-charcoal hover:text-brand-burgundy text-xs font-medium transition-colors text-center"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-3 px-4 border border-brand-gold/50 hover:border-brand-purple bg-brand-ivory text-brand-charcoal hover:text-brand-purple text-xs font-medium transition-colors text-center"
               >
-                <MessageCircle className="w-4 h-4 shrink-0 text-brand-burgundy" />
+                <MessageCircle className="w-4 h-4 shrink-0 text-brand-purple" />
                 <span className="leading-snug">
                   Product Enquiry on WhatsApp ({siteConfig.whatsapp.displayNumber})
                 </span>
               </a>
             </div>
 
-            {/* Fabric & Care */}
-            <div className="pt-5 border-t border-brand-stone space-y-3 text-xs text-brand-charcoal/80">
+            {/* Structured Garment Specifications (Honest, Editable Fields Only) */}
+            <div className="pt-5 border-t border-brand-stone space-y-3 text-xs text-brand-charcoal/85">
               <div>
-                <span className="font-semibold text-brand-charcoal">Fabric &amp; Composition: </span>
-                <span>{product.fabric}</span>
+                <span className="font-semibold text-brand-charcoal">Fabric &amp; Material: </span>
+                <span>{product.fabric || 'Fabric details will be updated by our studio.'}</span>
               </div>
-              <div>
-                <span className="font-semibold text-brand-charcoal">Garment Care: </span>
-                <span>{product.careInstructions}</span>
+              {product.fitDetails && (
+                <div>
+                  <span className="font-semibold text-brand-charcoal">Fit &amp; Silhouette: </span>
+                  <span>{product.fitDetails}</span>
+                </div>
+              )}
+              {product.designDetails && (
+                <div>
+                  <span className="font-semibold text-brand-charcoal">
+                    Embroidery &amp; Design Details:{' '}
+                  </span>
+                  <span>{product.designDetails}</span>
+                </div>
+              )}
+              {product.fabricStory && (
+                <div>
+                  <span className="font-semibold text-brand-charcoal">Fabric Story: </span>
+                  <span>{product.fabricStory}</span>
+                </div>
+              )}
+              {product.careInstructions && (
+                <div>
+                  <span className="font-semibold text-brand-charcoal">Garment Care: </span>
+                  <span>{product.careInstructions}</span>
+                </div>
+              )}
+              <div className="pt-2 border-t border-brand-stone/70 space-y-1.5">
+                <p>
+                  <span className="font-semibold text-brand-charcoal">Shipping &amp; Dispatch: </span>
+                  <span>
+                    Complimentary over {formatINR(siteConfig.shipping.freeShippingThreshold)} ·{' '}
+                    {siteConfig.shipping.estimatedDispatchDays}.{' '}
+                    <Link to="/shipping-policy" className="text-brand-purple underline">
+                      Shipping Policy
+                    </Link>
+                  </span>
+                </p>
+                <p>
+                  <span className="font-semibold text-brand-charcoal">Returns &amp; Cancellation: </span>
+                  <span>
+                    Review our{' '}
+                    <Link to="/return-policy" className="text-brand-purple underline">
+                      Returns &amp; Refunds
+                    </Link>{' '}
+                    and{' '}
+                    <Link to="/cancellation-policy" className="text-brand-purple underline">
+                      Cancellation Policy
+                    </Link>
+                    .
+                  </span>
+                </p>
               </div>
-              <div>
-                <span className="font-semibold text-brand-charcoal">Dispatch: </span>
-                <span>Ships within {siteConfig.shipping.estimatedDispatchDays}.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Genuine Customer Reviews Section */}
+      <section
+        id="customer-reviews"
+        className="border-t border-brand-stone bg-brand-ivory py-12 sm:py-16"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div className="lg:col-span-7 space-y-5">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
+                Genuine Feedback
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal mt-1">
+                Customer Reviews {reviews.length > 0 ? `(${reviews.length})` : ''}
+              </h2>
+            </div>
+
+            {loadingReviews ? (
+              <p className="text-xs text-brand-charcoal/70">Loading reviews...</p>
+            ) : reviews.length === 0 ? (
+              <div className="p-6 bg-brand-stone/60 border border-brand-gold/35 space-y-1.5">
+                <p className="text-sm font-medium text-brand-charcoal">
+                  No verified customer reviews yet for {product.name}
+                </p>
+                <p className="text-xs text-brand-charcoal/75">
+                  Reviews submitted by customers appear here once verified and approved by our studio team.
+                </p>
               </div>
+            ) : (
+              <div className="space-y-4">
+                {reviews.map((rev) => (
+                  <article
+                    key={rev.id}
+                    className="p-5 bg-brand-stone/50 border border-brand-gold/30 space-y-2"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-3.5 h-3.5 ${
+                              i < rev.rating
+                                ? 'fill-brand-gold text-brand-gold'
+                                : 'text-brand-charcoal/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      {rev.isVerifiedBuyer && (
+                        <span className="text-[10px] uppercase tracking-[0.12em] text-[#3C6E47] font-semibold">
+                          Verified Buyer
+                        </span>
+                      )}
+                    </div>
+                    {rev.title && (
+                      <h3 className="text-sm font-semibold text-brand-charcoal">{rev.title}</h3>
+                    )}
+                    <p className="text-xs sm:text-sm text-brand-charcoal/85 leading-relaxed">
+                      {rev.comment}
+                    </p>
+                    <p className="text-[11px] text-brand-charcoal/65 pt-1">
+                      {rev.reviewerName} · {rev.createdAt}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="p-5 sm:p-7 bg-brand-stone/65 border border-brand-gold/40 space-y-4">
+              <h3 className="font-editorial text-2xl font-medium text-brand-charcoal">
+                Write a Review
+              </h3>
+              {!user ? (
+                <div className="space-y-3 text-xs text-brand-charcoal/80">
+                  <p>
+                    Sign in to your {siteConfig.brandName} account to share fit and fabric feedback. Verified buyers receive a Verified Buyer tag automatically.
+                  </p>
+                  <Link
+                    to={`/login?redirect=${encodeURIComponent(`/product/${product.slug}`)}`}
+                    className="inline-flex items-center justify-center px-5 py-2.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover transition-colors"
+                  >
+                    Sign In to Review
+                  </Link>
+                </div>
+              ) : (
+                <form onSubmit={handleReviewSubmit} className="space-y-3.5">
+                  {!reviewsTablesReady && (
+                    <p className="p-3 bg-brand-ivory border border-brand-gold/40 text-[11px] text-brand-charcoal/80">
+                      Note: The <code>product_reviews</code> table is not active in Supabase yet. Admin setup details are available in the Admin Dashboard.
+                    </p>
+                  )}
+
+                  <div>
+                    <span className="block text-xs font-medium text-brand-purple mb-1.5">
+                      Rating
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewRating(star)}
+                          aria-label={`Rate ${star} out of 5`}
+                          className="p-1"
+                        >
+                          <Star
+                            className={`w-5 h-5 ${
+                              star <= reviewRating
+                                ? 'fill-brand-gold text-brand-gold'
+                                : 'text-brand-charcoal/25'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-brand-purple mb-1">
+                      Headline (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={reviewTitle}
+                      onChange={(e) => setReviewTitle(e.target.value)}
+                      placeholder="e.g., True to size and breathable"
+                      className="w-full min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs focus:border-brand-purple focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-brand-purple mb-1">
+                      Your Review *
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={reviewComment}
+                      onChange={(e) => setReviewComment(e.target.value)}
+                      placeholder="Share details about the drape, comfort, or sizing..."
+                      className="w-full px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs focus:border-brand-purple focus:outline-none"
+                    />
+                  </div>
+
+                  {reviewError && (
+                    <p className="text-xs text-brand-purple font-medium">{reviewError}</p>
+                  )}
+                  {reviewNotice && (
+                    <p className="text-xs text-[#3C6E47] font-medium">{reviewNotice}</p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submittingReview}
+                    className="w-full sm:w-auto px-6 py-2.5 min-h-[40px] bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover disabled:opacity-60 transition-colors"
+                  >
+                    {submittingReview ? 'Submitting...' : 'Submit Review'}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         </div>
@@ -444,7 +942,7 @@ export function ProductDetailPage() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="flex flex-wrap items-end justify-between gap-3 mb-7 sm:mb-8">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
                 Pair With
               </p>
               <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal mt-1">
@@ -453,7 +951,7 @@ export function ProductDetailPage() {
             </div>
             <Link
               to="/shop"
-              className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy underline underline-offset-4"
+              className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple underline underline-offset-4"
             >
               View All
             </Link>
@@ -467,6 +965,66 @@ export function ProductDetailPage() {
         </div>
       </section>
 
+      {/* Fullscreen Lightbox Gallery Modal */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-[105] bg-brand-charcoal/90 flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${product.name} image gallery`}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Close gallery"
+            className="absolute top-4 right-4 w-10 h-10 bg-brand-ivory text-brand-purple border border-brand-gold flex items-center justify-center z-10"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          {gallerySlides.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlideIndex(
+                    (idx) => (idx - 1 + gallerySlides.length) % gallerySlides.length
+                  )
+                }
+                aria-label="Previous image"
+                className="absolute left-3 sm:left-6 w-10 h-10 bg-brand-ivory/95 text-brand-purple border border-brand-gold flex items-center justify-center z-10"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlideIndex((idx) => (idx + 1) % gallerySlides.length)
+                }
+                aria-label="Next image"
+                className="absolute right-3 sm:right-6 w-10 h-10 bg-brand-ivory/95 text-brand-purple border border-brand-gold flex items-center justify-center z-10"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
+
+          <div className="w-full max-w-lg aspect-[3/4] bg-brand-ivory border border-brand-gold/50 overflow-hidden shadow-2xl">
+            <ProductVisual
+              name={product.name}
+              primaryImage={activeSlide?.imageUrl}
+              imageFocalPosition={product.imageFocalPosition}
+              silhouette={product.silhouette}
+              patternType={product.patternType}
+              accentHex={selectedColor?.hex ?? product.accentHex}
+              fabricLabel={product.fabric}
+              colorName={selectedColor?.name ?? product.colors[0]?.name}
+              mode={activeSlide?.mode ?? 'primary'}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Quick Size Guide Modal */}
       {sizeGuideOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-brand-charcoal/55">
@@ -479,7 +1037,7 @@ export function ProductDetailPage() {
                 type="button"
                 onClick={() => setSizeGuideOpen(false)}
                 aria-label="Close size guide"
-                className="w-10 h-10 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-burgundy shrink-0 -mr-1"
+                className="w-10 h-10 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple shrink-0 -mr-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -487,7 +1045,7 @@ export function ProductDetailPage() {
             <div className="mt-5 overflow-x-auto">
               <table className="w-full text-left text-xs tabular-nums border-collapse">
                 <thead>
-                  <tr className="border-b border-brand-stone text-brand-burgundy uppercase tracking-wider">
+                  <tr className="border-b border-brand-stone text-brand-purple uppercase tracking-wider">
                     <th className="py-2.5 pr-4">Size</th>
                     <th className="py-2.5 pr-4">Bust</th>
                     <th className="py-2.5 pr-4">Waist</th>
@@ -514,13 +1072,13 @@ export function ProductDetailPage() {
               </table>
             </div>
             <div className="mt-5 flex flex-wrap justify-between items-center gap-3 text-xs text-brand-charcoal/70">
-              <Link to="/size-guide" className="underline text-brand-burgundy">
+              <Link to="/size-guide" className="underline text-brand-purple">
                 Open Full Size &amp; Measuring Guide
               </Link>
               <button
                 type="button"
                 onClick={() => setSizeGuideOpen(false)}
-                className="px-4 py-2 bg-brand-burgundy text-brand-ivory font-medium hover:bg-brand-burgundy-hover transition-colors"
+                className="px-4 py-2 bg-brand-purple text-brand-ivory font-medium hover:bg-brand-purple-hover transition-colors"
               >
                 Close
               </button>

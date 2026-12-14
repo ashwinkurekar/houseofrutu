@@ -19,6 +19,7 @@ import { CheckoutPage } from '@/src/pages/CheckoutPage';
 import { ContactPage } from '@/src/pages/ContactPage';
 import { HomePage } from '@/src/pages/HomePage';
 import {
+  CancellationPolicyPage,
   FaqPage,
   PrivacyPolicyPage,
   ReturnPolicyPage,
@@ -213,6 +214,14 @@ export default function App() {
                   element={
                     <Layout>
                       <ReturnPolicyPage />
+                    </Layout>
+                  }
+                />
+                <Route
+                  path="/cancellation-policy"
+                  element={
+                    <Layout>
+                      <CancellationPolicyPage />
                     </Layout>
                   }
                 />

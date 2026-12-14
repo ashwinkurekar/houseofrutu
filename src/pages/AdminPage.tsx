@@ -4,19 +4,25 @@ import {
   Boxes,
   CheckCircle2,
   ChevronDown,
+  Copy,
   FolderTree,
   LayoutDashboard,
   Lock,
   LogOut,
+  Mail,
   Menu,
+  MessageSquare,
   Package,
   Pencil,
   Plus,
   RefreshCw,
   RotateCcw,
+  Search,
   Settings,
   ShieldCheck,
   ShoppingCart,
+  Sparkles,
+  Star,
   Trash2,
   Upload,
   Users,
@@ -33,9 +39,18 @@ import {
   demoAdminOrders,
 } from '@/src/data/adminDemoData';
 import {
+  buildOrderConfirmationEmailHtml,
+  buildOrderConfirmationEmailText,
+  buildShippingNotificationText,
+  ORDER_STATUS_MESSAGES,
+} from '@/src/services/brandTemplates';
+import {
+  deleteAdminReview,
   fetchAdminCustomers,
   fetchAdminOrders,
+  fetchAdminProductReviews,
   updateAdminOrderStatus,
+  updateAdminReviewApproval,
   uploadProductImageToStorage,
 } from '@/src/services/storefrontService';
 import {
@@ -44,8 +59,19 @@ import {
   CategorySlug,
   OrderStatus,
   Product,
+  ProductReviewRecord,
   StockStatus,
 } from '@/src/types/store';
+import {
+  BRAND_SKU_REGEX,
+  buildBrandSku,
+  deriveColorCode,
+  getNextStyleNumber,
+  isDuplicateSku,
+  SKU_COLLECTION_CODES,
+  SKU_COLOR_PRESETS,
+  suggestCollectionCodeForCategory,
+} from '@/src/utils/sku';
 
 type AdminTab =
   | 'overview'
@@ -55,6 +81,7 @@ type AdminTab =
   | 'categories'
   | 'inventory'
   | 'orders'
+  | 'reviews'
   | 'customers'
   | 'settings';
 
@@ -115,6 +142,15 @@ export function AdminPage() {
     serverSupabaseConfigured: boolean;
   } | null>(null);
 
+  const [productSearch, setProductSearch] = useState('');
+  const [templateOrder, setTemplateOrder] = useState<AdminOrderRecord | null>(null);
+  const [templateMode, setTemplateMode] = useState<'email-text' | 'email-html' | 'shipping'>('email-text');
+  const [reviewsList, setReviewsList] = useState<
+    Array<ProductReviewRecord & { productName?: string }>
+  >([]);
+  const [reviewsTablesReady, setReviewsTablesReady] = useState<boolean>(true);
+  const [loadingReviews, setLoadingReviews] = useState<boolean>(false);
+
   // Order editing modal/inline state
   const [editingOrderId, setEditingOrderId] = useState<string | null>(null);
   const [orderStatusDraft, setOrderStatusDraft] =
@@ -126,16 +162,27 @@ export function AdminPage() {
   // Form state for Add / Edit Product
   const [formName, setFormName] = useState('');
   const [formSku, setFormSku] = useState('');
+  const [skuCollectionCode, setSkuCollectionCode] = useState('FS');
+  const [skuStyleNumber, setSkuStyleNumber] = useState('001');
+  const [skuColorCode, setSkuColorCode] = useState('PRP');
+  const [skuSizeCode, setSkuSizeCode] = useState('M');
   const [formCategory, setFormCategory] = useState<CategorySlug>('kurtis');
   const [formPrice, setFormPrice] = useState('1999');
   const [formOriginalPrice, setFormOriginalPrice] = useState('2499');
   const [formStockCount, setFormStockCount] = useState('20');
-  const [formFabric, setFormFabric] = useState('100% Pure Cambric Cotton');
-  const [formCare, setFormCare] = useState('Cold gentle hand wash separately.');
+  const [formFabric, setFormFabric] = useState('');
+  const [formCare, setFormCare] = useState('');
+  const [formFitDetails, setFormFitDetails] = useState('');
+  const [formDesignDetails, setFormDesignDetails] = useState('');
+  const [formFabricStory, setFormFabricStory] = useState('');
+  const [formSizeMeasurements, setFormSizeMeasurements] = useState('');
+  const [formSizeInventoryDraft, setFormSizeInventoryDraft] = useState<
+    Record<string, string>
+  >({});
   const [formSizes, setFormSizes] = useState('XS, S, M, L, XL');
   const [formDescription, setFormDescription] = useState('');
-  const [formColorName, setFormColorName] = useState('Warm Ivory');
-  const [formColorHex, setFormColorHex] = useState('#EAE3D2');
+  const [formColorName, setFormColorName] = useState('Deep Purple');
+  const [formColorHex, setFormColorHex] = useState('#36013F');
   const [formPrimaryImage, setFormPrimaryImage] = useState('');
   const [formAdditionalImages, setFormAdditionalImages] = useState('');
   const [formImageFocalPosition, setFormImageFocalPosition] =
@@ -170,6 +217,14 @@ export function AdminPage() {
         setCustomersSource('supabase');
       }
     });
+
+    setLoadingReviews(true);
+    fetchAdminProductReviews()
+      .then(({ reviews: liveReviews, tablesReady: revReady }) => {
+        setReviewsList(liveReviews);
+        setReviewsTablesReady(revReady);
+      })
+      .finally(() => setLoadingReviews(false));
   }, [isAdmin, refreshAdminCatalog]);
 
   if (authLoading) {
@@ -187,11 +242,11 @@ export function AdminPage() {
       <div className="bg-brand-ivory min-h-screen flex items-center justify-center p-4">
         <PageMeta title={`Admin Access Restricted — ${siteConfig.brandName}`} />
         <div className="max-w-lg w-full bg-brand-stone border border-brand-gold/40 p-5 sm:p-10 space-y-5">
-          <div className="w-12 h-12 bg-brand-burgundy text-brand-ivory border border-brand-gold/50 flex items-center justify-center">
+          <div className="w-12 h-12 bg-brand-purple text-brand-ivory border border-brand-gold/50 flex items-center justify-center">
             <Lock className="w-5 h-5 text-brand-gold" />
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple">
               {siteConfig.brandName} · Protected Workspace
             </p>
             <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal mt-1">
@@ -207,13 +262,13 @@ export function AdminPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   to="/login?redirect=/admin"
-                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                 >
                   Sign In as Admin
                 </Link>
                 <Link
                   to="/"
-                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 bg-brand-ivory border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                  className="inline-flex items-center justify-center min-h-[42px] px-6 py-3 bg-brand-ivory border border-brand-purple/40 text-xs font-medium text-brand-purple hover:bg-brand-purple hover:text-brand-ivory transition-colors"
                 >
                   Return to Storefront
                 </Link>
@@ -240,13 +295,13 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
+                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors"
                 >
                   Sign Out
                 </button>
                 <Link
                   to="/"
-                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 bg-brand-ivory border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                  className="inline-flex items-center justify-center min-h-[42px] px-5 py-3 bg-brand-ivory border border-brand-purple/40 text-xs font-medium text-brand-purple hover:bg-brand-purple hover:text-brand-ivory transition-colors"
                 >
                   Return to Storefront
                 </Link>
@@ -263,19 +318,41 @@ export function AdminPage() {
     categoriesTablesReady && categories.length > 0 ? categories : demoAdminCategories;
 
   const startAddProduct = () => {
+    const defaultCat = activeCategories[0]?.slug ?? 'kurtis';
+    const defaultCol = suggestCollectionCodeForCategory(defaultCat);
+    const nextNum = getNextStyleNumber(
+      managedProducts.map((p) => p.sku),
+      defaultCol
+    );
+    const generatedSku = buildBrandSku({
+      collectionCode: defaultCol,
+      styleNumber: nextNum,
+      colorCode: 'PRP',
+      sizeCode: 'M',
+    });
+
     setEditingProduct(null);
     setFormName('');
-    setFormSku(`HR-NEW-${Math.floor(100 + Math.random() * 899)}`);
-    setFormCategory(activeCategories[0]?.slug ?? 'kurtis');
+    setSkuCollectionCode(defaultCol);
+    setSkuStyleNumber(nextNum);
+    setSkuColorCode('PRP');
+    setSkuSizeCode('M');
+    setFormSku(generatedSku);
+    setFormCategory(defaultCat);
     setFormPrice('1999');
     setFormOriginalPrice('2499');
     setFormStockCount('20');
-    setFormFabric('100% Breathable Cotton');
-    setFormCare('Cold gentle hand wash separately.');
+    setFormFabric('');
+    setFormCare('');
+    setFormFitDetails('');
+    setFormDesignDetails('');
+    setFormFabricStory('');
+    setFormSizeMeasurements('');
+    setFormSizeInventoryDraft({});
     setFormSizes('XS, S, M, L, XL');
     setFormDescription('');
-    setFormColorName('Warm Ivory');
-    setFormColorHex('#EAE3D2');
+    setFormColorName('Deep Purple');
+    setFormColorHex('#36013F');
     setFormPrimaryImage('');
     setFormAdditionalImages('');
     setFormImageFocalPosition('object-center');
@@ -291,19 +368,40 @@ export function AdminPage() {
   const startEditProduct = (product: Product) => {
     const primary = product.primaryImage ?? product.imageUrls?.[0] ?? '';
     const extraUrls = (product.imageUrls ?? []).filter((u) => u && u !== primary);
+    const sizeInvDraft: Record<string, string> = {};
+    if (product.sizeInventory) {
+      for (const [k, v] of Object.entries(product.sizeInventory)) {
+        sizeInvDraft[k] = String(v);
+      }
+    }
+
     setEditingProduct(product);
     setFormName(product.name);
     setFormSku(product.sku);
+    setSkuCollectionCode(suggestCollectionCodeForCategory(product.category));
+    setSkuStyleNumber(
+      getNextStyleNumber(
+        managedProducts.map((p) => p.sku),
+        suggestCollectionCodeForCategory(product.category)
+      )
+    );
+    setSkuColorCode(deriveColorCode(product.colors[0]?.name || 'Wine'));
+    setSkuSizeCode(product.sizes[0] || 'M');
     setFormCategory(product.category);
     setFormPrice(String(product.price));
     setFormOriginalPrice(String(product.originalPrice ?? ''));
     setFormStockCount(String(product.stockCount));
     setFormFabric(product.fabric);
     setFormCare(product.careInstructions);
+    setFormFitDetails(product.fitDetails ?? '');
+    setFormDesignDetails(product.designDetails ?? '');
+    setFormFabricStory(product.fabricStory ?? '');
+    setFormSizeMeasurements(product.sizeMeasurements ?? '');
+    setFormSizeInventoryDraft(sizeInvDraft);
     setFormSizes(product.sizes.join(', '));
     setFormDescription(product.description);
-    setFormColorName(product.colors[0]?.name ?? 'Neutral');
-    setFormColorHex(product.colors[0]?.hex ?? '#CBB9A1');
+    setFormColorName(product.colors[0]?.name ?? 'Warm Ivory');
+    setFormColorHex(product.colors[0]?.hex ?? '#EAE3D2');
     setFormPrimaryImage(primary);
     setFormAdditionalImages(extraUrls.join(', '));
     setFormImageFocalPosition(product.imageFocalPosition || 'object-center');
@@ -339,8 +437,16 @@ export function AdminPage() {
     setStatusMessage('');
     setErrorMessage('');
 
-    if (!formName.trim() || !formSku.trim()) {
+    const normalizedSku = formSku.trim().toUpperCase();
+    if (!formName.trim() || !normalizedSku) {
       setErrorMessage('Product name and SKU are required.');
+      return;
+    }
+
+    if (isDuplicateSku(normalizedSku, managedProducts, editingProduct?.id)) {
+      setErrorMessage(
+        `Duplicate SKU "${normalizedSku}" already exists in your catalog. Every SKU must be unique.`
+      );
       return;
     }
 
@@ -372,13 +478,33 @@ export function AdminPage() {
       }
     }
 
-    const stockNum = Math.max(0, Math.round(Number(formStockCount) || 0));
-    const stockStatus: StockStatus =
-      stockNum === 0 ? 'Out of Stock' : stockNum <= 8 ? 'Low Stock' : 'In Stock';
     const parsedSizes = formSizes
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean);
+    const effectiveSizes =
+      parsedSizes.length > 0
+        ? parsedSizes
+        : formCategory === 'accessories'
+          ? ['One Size']
+          : ['XS', 'S', 'M', 'L', 'XL'];
+
+    const sizeInventory: Record<string, number> = {};
+    let hasPerSizeQty = false;
+    for (const sz of effectiveSizes) {
+      const raw = formSizeInventoryDraft[sz];
+      if (raw !== undefined && raw.trim() !== '') {
+        const qty = Math.max(0, Math.round(Number(raw) || 0));
+        sizeInventory[sz] = qty;
+        hasPerSizeQty = true;
+      }
+    }
+
+    const stockNum = hasPerSizeQty
+      ? Object.values(sizeInventory).reduce((s, n) => s + n, 0)
+      : Math.max(0, Math.round(Number(formStockCount) || 0));
+    const stockStatus: StockStatus =
+      stockNum === 0 ? 'Out of Stock' : stockNum <= 8 ? 'Low Stock' : 'In Stock';
 
     const cleanPrimary = formPrimaryImage.trim();
     const extraImageUrls = formAdditionalImages
@@ -396,7 +522,7 @@ export function AdminPage() {
       const updated: Product = {
         ...editingProduct,
         name: formName.trim(),
-        sku: formSku.trim(),
+        sku: normalizedSku,
         category: formCategory,
         categoryId: selectedCategoryMeta?.id ?? editingProduct.categoryId,
         categoryLabel:
@@ -407,8 +533,13 @@ export function AdminPage() {
         stockCount: stockNum,
         stockStatus,
         fabric: formFabric.trim(),
-        careInstructions: formCare.trim() || editingProduct.careInstructions,
-        sizes: parsedSizes.length > 0 ? parsedSizes : editingProduct.sizes,
+        careInstructions: formCare.trim(),
+        fitDetails: formFitDetails.trim() || undefined,
+        designDetails: formDesignDetails.trim() || undefined,
+        fabricStory: formFabricStory.trim() || undefined,
+        sizeMeasurements: formSizeMeasurements.trim() || undefined,
+        sizeInventory: hasPerSizeQty ? sizeInventory : undefined,
+        sizes: effectiveSizes,
         description: formDescription.trim() || editingProduct.description,
         primaryImage: cleanPrimary || undefined,
         imageUrls: mergedImageUrls,
@@ -431,8 +562,8 @@ export function AdminPage() {
       }
       setStatusMessage(
         tablesReady || supabaseConnected
-          ? `Updated "${updated.name}" in Supabase.`
-          : `Updated "${updated.name}".`
+          ? `Updated "${updated.name}" (${updated.sku}) in Supabase.`
+          : `Updated "${updated.name}" (${updated.sku}).`
       );
       setActiveTab('products');
       return;
@@ -445,7 +576,7 @@ export function AdminPage() {
 
     const newProduct: Product = {
       id: `prod-${Date.now()}`,
-      sku: formSku.trim(),
+      sku: normalizedSku,
       slug,
       name: formName.trim(),
       category: formCategory,
@@ -455,21 +586,19 @@ export function AdminPage() {
       price: priceNum,
       originalPrice: origNum,
       discountPercent,
-      description:
-        formDescription.trim() ||
-        'Contemporary silhouette crafted in breathable natural fabric for everyday wear.',
+      description: formDescription.trim(),
       fabric: formFabric.trim(),
-      careInstructions: formCare.trim() || 'Cold gentle hand wash separately.',
-      sizes:
-        parsedSizes.length > 0
-          ? parsedSizes
-          : formCategory === 'accessories'
-            ? ['One Size']
-            : ['XS', 'S', 'M', 'L', 'XL'],
+      careInstructions: formCare.trim(),
+      fitDetails: formFitDetails.trim() || undefined,
+      designDetails: formDesignDetails.trim() || undefined,
+      fabricStory: formFabricStory.trim() || undefined,
+      sizeMeasurements: formSizeMeasurements.trim() || undefined,
+      sizeInventory: hasPerSizeQty ? sizeInventory : undefined,
+      sizes: effectiveSizes,
       colors: [{ name: formColorName.trim() || 'Warm Ivory', hex: formColorHex }],
       stockStatus,
       stockCount: stockNum,
-      rating: 4.8,
+      rating: 0,
       reviewCount: 0,
       isNewArrival: formIsNew,
       isBestSeller: formIsBestSeller,
@@ -504,8 +633,8 @@ export function AdminPage() {
     }
     setStatusMessage(
       tablesReady || supabaseConnected
-        ? `Published "${newProduct.name}" to Supabase catalog.`
-        : `Added "${newProduct.name}" to local preview catalog.`
+        ? `Published "${newProduct.name}" (${newProduct.sku}) to Supabase catalog.`
+        : `Added "${newProduct.name}" (${newProduct.sku}) to local preview catalog.`
     );
     setActiveTab('products');
   };
@@ -543,6 +672,16 @@ export function AdminPage() {
     setStatusMessage('Order fulfillment status updated.');
   };
 
+  const trimmedSearch = productSearch.trim().toLowerCase();
+  const filteredManagedProducts = trimmedSearch
+    ? managedProducts.filter(
+        (p) =>
+          p.sku.toLowerCase().includes(trimmedSearch) ||
+          p.name.toLowerCase().includes(trimmedSearch) ||
+          p.categoryLabel.toLowerCase().includes(trimmedSearch)
+      )
+    : managedProducts;
+
   const totalInventoryUnits = managedProducts.reduce(
     (sum, p) => sum + p.stockCount,
     0
@@ -564,6 +703,7 @@ export function AdminPage() {
     },
     { id: 'inventory', label: 'Inventory', icon: <Boxes className="w-4 h-4" /> },
     { id: 'orders', label: 'Website Orders', icon: <ShoppingCart className="w-4 h-4" /> },
+    { id: 'reviews', label: 'Customer Reviews', icon: <MessageSquare className="w-4 h-4" /> },
     { id: 'customers', label: 'Customers', icon: <Users className="w-4 h-4" /> },
     { id: 'settings', label: 'Store Settings', icon: <Settings className="w-4 h-4" /> },
   ];
@@ -588,7 +728,7 @@ export function AdminPage() {
       />
 
       {/* Top Admin Session Bar */}
-      <div className="bg-brand-burgundy text-brand-ivory border-b border-brand-gold/40 px-3 sm:px-6 lg:px-8 py-3">
+      <div className="bg-brand-purple text-brand-ivory border-b border-brand-gold/40 px-3 sm:px-6 lg:px-8 py-3">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-start sm:items-center gap-2 min-w-0">
             {tablesReady && !catalogError ? (
@@ -631,7 +771,7 @@ export function AdminPage() {
               className="w-full flex items-center justify-between px-4 py-3 min-h-[48px] text-left"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <Menu className="w-4 h-4 text-brand-burgundy shrink-0" />
+                <Menu className="w-4 h-4 text-brand-purple shrink-0" />
                 <div className="min-w-0">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-brand-charcoal/70">
                     Admin Workspace
@@ -645,7 +785,7 @@ export function AdminPage() {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.12em] font-semibold text-brand-burgundy shrink-0">
+              <span className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.12em] font-semibold text-brand-purple shrink-0">
                 <span>{mobileAdminMenuOpen ? 'Close' : 'Menu'}</span>
                 {mobileAdminMenuOpen ? (
                   <X className="w-4 h-4" />
@@ -676,8 +816,8 @@ export function AdminPage() {
                       }}
                       className={`w-full flex items-center gap-2.5 px-3 py-2.5 min-h-[42px] text-xs font-medium transition-colors text-left border ${
                         isActive
-                          ? 'bg-brand-burgundy text-brand-ivory border-brand-burgundy'
-                          : 'text-brand-charcoal bg-brand-ivory border-brand-charcoal/15 hover:border-brand-burgundy hover:text-brand-burgundy'
+                          ? 'bg-brand-purple text-brand-ivory border-brand-purple'
+                          : 'text-brand-charcoal bg-brand-ivory border-brand-charcoal/15 hover:border-brand-purple hover:text-brand-purple'
                       }`}
                     >
                       {item.icon}
@@ -692,7 +832,7 @@ export function AdminPage() {
           {/* Desktop Sidebar */}
           <aside className="hidden lg:block bg-brand-stone border border-brand-gold/35 p-4 space-y-1">
             <div className="px-3 py-2 pb-3 mb-2 border-b border-brand-gold/30">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-brand-burgundy">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-brand-purple">
                 {siteConfig.brandName}
               </p>
               <p className="text-sm font-semibold text-brand-charcoal">Admin Workspace</p>
@@ -716,8 +856,8 @@ export function AdminPage() {
                   }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-medium transition-colors text-left ${
                     isActive
-                      ? 'bg-brand-burgundy text-brand-ivory'
-                      : 'text-brand-charcoal hover:bg-brand-ivory hover:text-brand-burgundy'
+                      ? 'bg-brand-purple text-brand-ivory'
+                      : 'text-brand-charcoal hover:bg-brand-ivory hover:text-brand-purple'
                   }`}
                 >
                   {item.icon}
@@ -736,7 +876,7 @@ export function AdminPage() {
               </div>
             )}
             {errorMessage && (
-              <div className="p-3.5 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy">
+              <div className="p-3.5 bg-brand-purple/8 border border-brand-purple/40 text-xs font-medium text-brand-purple">
                 {errorMessage}
               </div>
             )}
@@ -756,7 +896,7 @@ export function AdminPage() {
                   <button
                     type="button"
                     onClick={startAddProduct}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Product</span>
@@ -785,7 +925,7 @@ export function AdminPage() {
                     <p className="text-2xl sm:text-3xl font-semibold text-brand-charcoal mt-1">
                       {totalInventoryUnits}
                     </p>
-                    <p className="text-[11px] text-brand-burgundy font-medium mt-1">
+                    <p className="text-[11px] text-brand-purple font-medium mt-1">
                       {lowStockItems.length} low-stock SKUs
                     </p>
                   </div>
@@ -810,7 +950,7 @@ export function AdminPage() {
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-3">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-purple mb-3">
                     Recent Website Orders {ordersSource === 'demo' ? '(Sample Preview)' : ''}
                   </h2>
                   {/* Mobile Orders Card List */}
@@ -841,7 +981,7 @@ export function AdminPage() {
                   {/* Tablet & Desktop Orders Table */}
                   <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                     <table className="w-full text-left text-xs tabular-nums">
-                      <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
+                      <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-purple uppercase">
                         <tr>
                           <th className="py-3 px-4">Order #</th>
                           <th className="py-3 px-4">Customer</th>
@@ -903,7 +1043,7 @@ export function AdminPage() {
                           void refreshAdminCatalog();
                         }}
                         disabled={loadingCatalog}
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-xs text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy transition-colors disabled:opacity-60"
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] bg-brand-ivory border border-brand-purple/40 text-xs text-brand-charcoal hover:border-brand-purple hover:text-brand-purple transition-colors disabled:opacity-60"
                       >
                         <RefreshCw
                           className={`w-3.5 h-3.5 ${loadingCatalog ? 'animate-spin' : ''}`}
@@ -918,7 +1058,7 @@ export function AdminPage() {
                           resetDemoCatalog();
                           setStatusMessage('Demo catalog restored to default items.');
                         }}
-                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-xs text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[40px] bg-brand-ivory border border-brand-purple/40 text-xs text-brand-charcoal hover:border-brand-purple hover:text-brand-purple transition-colors"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>Reset Local Data</span>
@@ -927,7 +1067,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={startAddProduct}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Product</span>
@@ -936,7 +1076,7 @@ export function AdminPage() {
                 </div>
 
                 {catalogError && (
-                  <div className="p-4 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
+                  <div className="p-4 bg-brand-purple/8 border border-brand-purple/40 text-xs text-brand-purple">
                     <strong>Database Sync Issue:</strong> {catalogError}
                   </div>
                 )}
@@ -952,7 +1092,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={startAddProduct}
-                      className="inline-flex items-center justify-center gap-1.5 mt-2 px-5 py-2.5 min-h-[42px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 mt-2 px-5 py-2.5 min-h-[42px] bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add First Product</span>
@@ -960,9 +1100,26 @@ export function AdminPage() {
                   </div>
                 ) : (
                   <>
+                    {/* SKU & Product Name Search Filter */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-brand-stone/55 border border-brand-gold/30 p-3">
+                      <div className="relative flex-1 max-w-md">
+                        <Search className="w-4 h-4 text-brand-charcoal/55 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="search"
+                          value={productSearch}
+                          onChange={(e) => setProductSearch(e.target.value)}
+                          placeholder="Filter by SKU (e.g. HR-FS-001) or product name..."
+                          className="w-full pl-9 pr-3 py-2 min-h-[38px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-xs text-brand-charcoal focus:outline-none"
+                        />
+                      </div>
+                      <p className="text-xs text-brand-charcoal/70 tabular-nums">
+                        Showing {filteredManagedProducts.length} of {managedProducts.length} SKUs
+                      </p>
+                    </div>
+
                     {/* Mobile Products Cards */}
                     <div className="md:hidden space-y-3 tabular-nums">
-                      {managedProducts.map((prod) => (
+                      {filteredManagedProducts.map((prod) => (
                         <div
                           key={prod.id}
                           className="p-3.5 bg-brand-stone border border-brand-gold/35 space-y-2.5 text-xs"
@@ -972,7 +1129,7 @@ export function AdminPage() {
                             <span
                               className={
                                 prod.isActive === false
-                                  ? 'text-brand-burgundy font-semibold'
+                                  ? 'text-brand-purple font-semibold'
                                   : 'text-[#3C6E47] font-semibold'
                               }
                             >
@@ -999,7 +1156,7 @@ export function AdminPage() {
                             <button
                               type="button"
                               onClick={() => startEditProduct(prod)}
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-xs font-medium text-brand-charcoal transition-colors"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple hover:text-brand-purple text-xs font-medium text-brand-charcoal transition-colors"
                             >
                               <Pencil className="w-3.5 h-3.5" />
                               <span>Edit</span>
@@ -1014,7 +1171,7 @@ export function AdminPage() {
                                   setStatusMessage(`Removed "${prod.name}".`);
                                 }
                               }}
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory text-xs font-medium transition-colors"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-purple/40 text-brand-purple hover:bg-brand-purple hover:text-brand-ivory text-xs font-medium transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>Delete</span>
@@ -1027,7 +1184,7 @@ export function AdminPage() {
                     {/* Tablet & Desktop Products Table */}
                     <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                       <table className="w-full text-left text-xs tabular-nums">
-                        <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
+                        <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-purple uppercase">
                           <tr>
                             <th className="py-3 px-4">SKU</th>
                             <th className="py-3 px-4">Product Name</th>
@@ -1039,7 +1196,7 @@ export function AdminPage() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-brand-stone">
-                          {managedProducts.map((prod) => (
+                          {filteredManagedProducts.map((prod) => (
                             <tr key={prod.id}>
                               <td className="py-3 px-4 text-brand-charcoal/70">{prod.sku}</td>
                               <td className="py-3 px-4 font-medium text-brand-charcoal">
@@ -1056,7 +1213,7 @@ export function AdminPage() {
                                 <span
                                   className={
                                     prod.isActive === false
-                                      ? 'text-brand-burgundy font-medium'
+                                      ? 'text-brand-purple font-medium'
                                       : 'text-[#3C6E47] font-medium'
                                   }
                                 >
@@ -1067,7 +1224,7 @@ export function AdminPage() {
                                 <button
                                   type="button"
                                   onClick={() => startEditProduct(prod)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-brand-charcoal transition-colors"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple hover:text-brand-purple text-brand-charcoal transition-colors"
                                 >
                                   <Pencil className="w-3 h-3" />
                                   <span>Edit</span>
@@ -1082,7 +1239,7 @@ export function AdminPage() {
                                       setStatusMessage(`Removed "${prod.name}".`);
                                     }
                                   }}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-ivory border border-brand-burgundy/40 text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-ivory border border-brand-purple/40 text-brand-purple hover:bg-brand-purple hover:text-brand-ivory transition-colors"
                                 >
                                   <Trash2 className="w-3 h-3" />
                                   <span>Delete</span>
@@ -1120,20 +1277,118 @@ export function AdminPage() {
                         type="text"
                         value={formName}
                         onChange={(e) => setFormName(e.target.value)}
-                        placeholder="e.g., Handwoven Linen Kurti"
-                        className="w-full px-3.5 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
+                        placeholder="e.g., Deep Purple Farshi Suit"
+                        className="w-full px-3.5 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-brand-charcoal mb-1">
-                        SKU / Product ID *
+                        SKU (Format: HR-COLLECTION-STYLE#-COLOR-SIZE) *
                       </label>
                       <input
                         type="text"
                         value={formSku}
-                        onChange={(e) => setFormSku(e.target.value)}
-                        className="w-full px-3.5 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
+                        onChange={(e) => setFormSku(e.target.value.toUpperCase())}
+                        placeholder="HR-FS-001-PRP-M"
+                        className="w-full px-3.5 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
+                      {formSku.trim() && !BRAND_SKU_REGEX.test(formSku.trim()) && (
+                        <p className="text-[11px] text-brand-charcoal/65 mt-1">
+                          Recommended brand format: <code>HR-FS-001-PRP-M</code>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Brand SKU Generator */}
+                  <div className="p-3.5 sm:p-4 bg-brand-stone/70 border border-brand-gold/40 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-purple">
+                        <Sparkles className="w-3.5 h-3.5 text-brand-gold" />
+                        <span>Brand SKU Generator</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const generated = buildBrandSku({
+                            collectionCode: skuCollectionCode,
+                            styleNumber: skuStyleNumber,
+                            colorCode: skuColorCode,
+                            sizeCode: skuSizeCode,
+                          });
+                          setFormSku(generated);
+                        }}
+                        className="px-3 py-1.5 bg-brand-purple text-brand-ivory text-[11px] font-semibold uppercase tracking-[0.1em] hover:bg-brand-purple-hover transition-colors"
+                      >
+                        Generate SKU
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                      <div>
+                        <label className="block text-[11px] text-brand-charcoal/70 mb-1">
+                          Collection
+                        </label>
+                        <select
+                          value={skuCollectionCode}
+                          onChange={(e) => {
+                            const nextCol = e.target.value;
+                            setSkuCollectionCode(nextCol);
+                            setSkuStyleNumber(
+                              getNextStyleNumber(
+                                managedProducts.map((p) => p.sku),
+                                nextCol
+                              )
+                            );
+                          }}
+                          className="w-full px-2 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs"
+                        >
+                          {SKU_COLLECTION_CODES.map((c) => (
+                            <option key={c.code} value={c.code}>
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] text-brand-charcoal/70 mb-1">
+                          Style #
+                        </label>
+                        <input
+                          type="text"
+                          value={skuStyleNumber}
+                          onChange={(e) => setSkuStyleNumber(e.target.value)}
+                          placeholder="001"
+                          className="w-full px-2.5 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs tabular-nums"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] text-brand-charcoal/70 mb-1">
+                          Color Code
+                        </label>
+                        <select
+                          value={skuColorCode}
+                          onChange={(e) => setSkuColorCode(e.target.value)}
+                          className="w-full px-2 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs"
+                        >
+                          {SKU_COLOR_PRESETS.map((c) => (
+                            <option key={c.code} value={c.code}>
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] text-brand-charcoal/70 mb-1">
+                          Size Code
+                        </label>
+                        <input
+                          type="text"
+                          value={skuSizeCode}
+                          onChange={(e) => setSkuSizeCode(e.target.value.toUpperCase())}
+                          placeholder="M"
+                          className="w-full px-2.5 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs uppercase"
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -1143,7 +1398,7 @@ export function AdminPage() {
                       <label className="text-xs font-medium text-brand-charcoal">
                         Primary Product Image
                       </label>
-                      <label className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-[11px] font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-[11px] font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors">
                         <Upload className="w-3.5 h-3.5" />
                         <span>
                           {uploadingImage ? 'Uploading...' : 'Upload to Supabase Storage'}
@@ -1162,7 +1417,7 @@ export function AdminPage() {
                       value={formPrimaryImage}
                       onChange={(e) => setFormPrimaryImage(e.target.value)}
                       placeholder="https://... or upload an image above"
-                      className="w-full px-3.5 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-xs text-brand-charcoal"
+                      className="w-full px-3.5 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-xs text-brand-charcoal"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
@@ -1174,7 +1429,7 @@ export function AdminPage() {
                           value={formAdditionalImages}
                           onChange={(e) => setFormAdditionalImages(e.target.value)}
                           placeholder="https://..., https://..."
-                          className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-xs text-brand-charcoal"
+                          className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-xs text-brand-charcoal"
                         />
                       </div>
                       <div>
@@ -1184,7 +1439,7 @@ export function AdminPage() {
                         <select
                           value={formImageFocalPosition}
                           onChange={(e) => setFormImageFocalPosition(e.target.value)}
-                          className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-xs text-brand-charcoal"
+                          className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-xs text-brand-charcoal"
                         >
                           <option value="object-center">Center (Default)</option>
                           <option value="object-top">Top (Portrait / Neckline)</option>
@@ -1211,7 +1466,7 @@ export function AdminPage() {
                       <select
                         value={formCategory}
                         onChange={(e) => setFormCategory(e.target.value as CategorySlug)}
-                        className="w-full px-3 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
+                        className="w-full px-3 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                       >
                         {activeCategories.map((cat) => (
                           <option key={cat.slug} value={cat.slug}>
@@ -1228,7 +1483,7 @@ export function AdminPage() {
                         type="number"
                         value={formPrice}
                         onChange={(e) => setFormPrice(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
                     </div>
                     <div>
@@ -1239,7 +1494,7 @@ export function AdminPage() {
                         type="number"
                         value={formOriginalPrice}
                         onChange={(e) => setFormOriginalPrice(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
                     </div>
                   </div>
@@ -1253,7 +1508,7 @@ export function AdminPage() {
                         type="number"
                         value={formStockCount}
                         onChange={(e) => setFormStockCount(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal tabular-nums"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal tabular-nums"
                       />
                     </div>
                     <div>
@@ -1264,7 +1519,7 @@ export function AdminPage() {
                         type="text"
                         value={formColorName}
                         onChange={(e) => setFormColorName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                     <div>
@@ -1289,7 +1544,7 @@ export function AdminPage() {
                         type="text"
                         value={formSizes}
                         onChange={(e) => setFormSizes(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                     <div>
@@ -1300,7 +1555,7 @@ export function AdminPage() {
                         type="text"
                         value={formFabric}
                         onChange={(e) => setFormFabric(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>
                   </div>
@@ -1313,8 +1568,97 @@ export function AdminPage() {
                       type="text"
                       value={formCare}
                       onChange={(e) => setFormCare(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
+                      placeholder="e.g., Dry clean recommended or cold gentle hand wash"
+                      className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                     />
+                  </div>
+
+                  {/* Per-Size Inventory Quantities (Optional) */}
+                  <div className="p-3.5 sm:p-4 bg-brand-stone/50 border border-brand-gold/30 space-y-2.5">
+                    <p className="text-xs font-medium text-brand-charcoal">
+                      Per-Size Inventory Quantities (Optional — auto-totals into Stock Count when filled)
+                    </p>
+                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                      {formSizes
+                        .split(',')
+                        .map((s) => s.trim())
+                        .filter(Boolean)
+                        .map((sz) => (
+                          <div key={sz}>
+                            <label className="block text-[11px] text-brand-purple font-medium mb-1">
+                              {sz}
+                            </label>
+                            <input
+                              type="number"
+                              min={0}
+                              value={formSizeInventoryDraft[sz] ?? ''}
+                              onChange={(e) =>
+                                setFormSizeInventoryDraft((prev) => ({
+                                  ...prev,
+                                  [sz]: e.target.value,
+                                }))
+                              }
+                              placeholder="Qty"
+                              className="w-full px-2.5 py-1.5 bg-brand-ivory border border-brand-charcoal/20 text-xs tabular-nums focus:border-brand-purple focus:outline-none"
+                            />
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+
+                  {/* Extended Product Page Specifications */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
+                        Fit &amp; Silhouette (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={formFitDetails}
+                        onChange={(e) => setFormFitDetails(e.target.value)}
+                        placeholder="e.g., Relaxed A-line fit with side slits"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
+                        Garment Size Measurements (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        value={formSizeMeasurements}
+                        onChange={(e) => setFormSizeMeasurements(e.target.value)}
+                        placeholder="e.g., Length: 46 in · Sleeve: 17 in"
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
+                        Embroidery &amp; Design Details (Optional)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={formDesignDetails}
+                        onChange={(e) => setFormDesignDetails(e.target.value)}
+                        placeholder="Only describe verified motifs, zari, or finishing details..."
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-brand-charcoal mb-1">
+                        Fabric Story (Optional)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={formFabricStory}
+                        onChange={(e) => setFormFabricStory(e.target.value)}
+                        placeholder="Optional fabric weight, weave, or drape notes..."
+                        className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -1325,7 +1669,7 @@ export function AdminPage() {
                       rows={3}
                       value={formDescription}
                       onChange={(e) => setFormDescription(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm text-brand-charcoal"
+                      className="w-full px-3.5 py-2.5 bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                     />
                   </div>
 
@@ -1335,7 +1679,7 @@ export function AdminPage() {
                         type="checkbox"
                         checked={formIsActive}
                         onChange={(e) => setFormIsActive(e.target.checked)}
-                        className="accent-brand-burgundy"
+                        className="accent-brand-purple"
                       />
                       <span>Active (Visible on Storefront)</span>
                     </label>
@@ -1344,7 +1688,7 @@ export function AdminPage() {
                         type="checkbox"
                         checked={formIsNew}
                         onChange={(e) => setFormIsNew(e.target.checked)}
-                        className="accent-brand-burgundy"
+                        className="accent-brand-purple"
                       />
                       <span>Mark as New Arrival</span>
                     </label>
@@ -1353,7 +1697,7 @@ export function AdminPage() {
                         type="checkbox"
                         checked={formIsBestSeller}
                         onChange={(e) => setFormIsBestSeller(e.target.checked)}
-                        className="accent-brand-burgundy"
+                        className="accent-brand-purple"
                       />
                       <span>Mark as Best Seller</span>
                     </label>
@@ -1362,7 +1706,7 @@ export function AdminPage() {
                         type="checkbox"
                         checked={formIsTrending}
                         onChange={(e) => setFormIsTrending(e.target.checked)}
-                        className="accent-brand-burgundy"
+                        className="accent-brand-purple"
                       />
                       <span>Mark as Trending</span>
                     </label>
@@ -1372,7 +1716,7 @@ export function AdminPage() {
                     <button
                       type="submit"
                       disabled={savingProduct}
-                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors disabled:opacity-60"
+                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] transition-colors disabled:opacity-60"
                     >
                       {savingProduct
                         ? 'Saving...'
@@ -1383,7 +1727,7 @@ export function AdminPage() {
                     <button
                       type="button"
                       onClick={() => setActiveTab('products')}
-                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-brand-ivory border border-brand-burgundy/40 text-xs font-medium text-brand-burgundy hover:bg-brand-stone/50 transition-colors"
+                      className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-brand-ivory border border-brand-purple/40 text-xs font-medium text-brand-purple hover:bg-brand-stone/50 transition-colors"
                     >
                       Cancel
                     </button>
@@ -1415,7 +1759,7 @@ export function AdminPage() {
                       type="button"
                       onClick={() => void refreshAdminCatalog()}
                       disabled={loadingCatalog}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-brand-ivory border border-brand-burgundy/40 text-xs text-brand-charcoal hover:border-brand-burgundy hover:text-brand-burgundy transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-brand-ivory border border-brand-purple/40 text-xs text-brand-charcoal hover:border-brand-purple hover:text-brand-purple transition-colors"
                     >
                       <RefreshCw
                         className={`w-3.5 h-3.5 ${loadingCatalog ? 'animate-spin' : ''}`}
@@ -1426,7 +1770,7 @@ export function AdminPage() {
                 </div>
 
                 {categoriesError && (
-                  <div className="p-4 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
+                  <div className="p-4 bg-brand-purple/8 border border-brand-purple/40 text-xs text-brand-purple">
                     <strong>Category Fetch Issue:</strong> {categoriesError}
                   </div>
                 )}
@@ -1440,7 +1784,7 @@ export function AdminPage() {
                       <div key={cat.id} className="p-4 sm:p-5 border border-brand-gold/35 bg-brand-stone">
                         <div className="flex flex-wrap justify-between items-center gap-2">
                           <h2 className="text-base font-semibold text-brand-charcoal">{cat.name}</h2>
-                          <span className="text-xs text-brand-burgundy font-medium tabular-nums">
+                          <span className="text-xs text-brand-purple font-medium tabular-nums">
                             {count} {count === 1 ? 'product' : 'products'}
                           </span>
                         </div>
@@ -1458,25 +1802,37 @@ export function AdminPage() {
             {/* 6. INVENTORY */}
             {activeTab === 'inventory' && (
               <div className="space-y-6">
-                <div className="border-b border-brand-gold/35 pb-4">
-                  <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
-                    Inventory Control
-                  </h1>
-                  <p className="text-xs text-brand-charcoal/70 mt-1">
-                    Adjust garment stock counts across the catalog.
-                  </p>
+                <div className="border-b border-brand-gold/35 pb-4 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
+                      Inventory Control
+                    </h1>
+                    <p className="text-xs text-brand-charcoal/70 mt-1">
+                      Adjust garment stock counts across the catalog or filter by SKU.
+                    </p>
+                  </div>
+                  <div className="relative w-full sm:w-64">
+                    <Search className="w-3.5 h-3.5 text-brand-charcoal/55 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="search"
+                      value={productSearch}
+                      onChange={(e) => setProductSearch(e.target.value)}
+                      placeholder="Filter SKU or name..."
+                      className="w-full pl-8 pr-3 py-2 bg-brand-stone/40 border border-brand-charcoal/20 text-xs focus:border-brand-purple focus:outline-none"
+                    />
+                  </div>
                 </div>
 
                 {/* Mobile Inventory Cards */}
                 <div className="md:hidden space-y-3 tabular-nums">
-                  {managedProducts.map((p) => (
+                  {filteredManagedProducts.map((p) => (
                     <div
                       key={p.id}
                       className="p-3.5 bg-brand-stone border border-brand-gold/35 space-y-2.5 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] text-brand-charcoal/70">{p.sku}</span>
-                        <span className="font-medium text-brand-burgundy">{p.stockStatus}</span>
+                        <span className="font-medium text-brand-purple">{p.stockStatus}</span>
                       </div>
                       <p className="text-sm font-semibold text-brand-charcoal">{p.name}</p>
                       <div className="flex items-center justify-between gap-2 pt-2 border-t border-brand-charcoal/15">
@@ -1501,7 +1857,7 @@ export function AdminPage() {
                               });
                               if (error) setErrorMessage(error);
                             }}
-                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy font-medium text-brand-charcoal transition-colors"
+                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple font-medium text-brand-charcoal transition-colors"
                           >
                             -1
                           </button>
@@ -1517,7 +1873,7 @@ export function AdminPage() {
                               });
                               if (error) setErrorMessage(error);
                             }}
-                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy font-medium text-brand-charcoal transition-colors"
+                            className="min-w-[48px] min-h-[40px] px-3 py-1.5 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple font-medium text-brand-charcoal transition-colors"
                           >
                             +5
                           </button>
@@ -1530,7 +1886,7 @@ export function AdminPage() {
                 {/* Tablet & Desktop Inventory Table */}
                 <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                   <table className="w-full text-left text-xs tabular-nums">
-                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
+                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-purple uppercase">
                       <tr>
                         <th className="py-3 px-4">SKU</th>
                         <th className="py-3 px-4">Product</th>
@@ -1540,7 +1896,7 @@ export function AdminPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-brand-stone">
-                      {managedProducts.map((p) => (
+                      {filteredManagedProducts.map((p) => (
                         <tr key={p.id}>
                           <td className="py-3 px-4 text-brand-charcoal/70">{p.sku}</td>
                           <td className="py-3 px-4 font-medium text-brand-charcoal">{p.name}</td>
@@ -1564,7 +1920,7 @@ export function AdminPage() {
                                 });
                                 if (error) setErrorMessage(error);
                               }}
-                              className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy text-brand-charcoal transition-colors"
+                              className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple text-brand-charcoal transition-colors"
                             >
                               -1
                             </button>
@@ -1580,7 +1936,7 @@ export function AdminPage() {
                                 });
                                 if (error) setErrorMessage(error);
                               }}
-                              className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy text-brand-charcoal transition-colors"
+                              className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple text-brand-charcoal transition-colors"
                             >
                               +5
                             </button>
@@ -1646,7 +2002,7 @@ export function AdminPage() {
                               onChange={(e) =>
                                 setOrderStatusDraft(e.target.value as OrderStatus)
                               }
-                              className="w-full px-3 py-2 min-h-[40px] border border-brand-charcoal/20 bg-brand-ivory text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                              className="w-full px-3 py-2 min-h-[40px] border border-brand-charcoal/20 bg-brand-ivory text-xs text-brand-charcoal focus:border-brand-purple focus:outline-none"
                             >
                               {ORDER_STATUS_OPTIONS.map((st) => (
                                 <option key={st} value={st}>
@@ -1659,28 +2015,28 @@ export function AdminPage() {
                               value={courierDraft}
                               onChange={(e) => setCourierDraft(e.target.value)}
                               placeholder="Courier name"
-                              className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                              className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-purple focus:outline-none"
                             />
                             <input
                               type="text"
                               value={trackingDraft}
                               onChange={(e) => setTrackingDraft(e.target.value)}
                               placeholder="Tracking number"
-                              className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                              className="w-full px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-purple focus:outline-none"
                             />
                             <div className="grid grid-cols-2 gap-2">
                               <button
                                 type="button"
                                 disabled={savingOrder}
                                 onClick={() => void handleSaveOrderUpdate(ord.id)}
-                                className="min-h-[40px] px-3 py-2 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs font-medium transition-colors"
+                                className="min-h-[40px] px-3 py-2 bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs font-medium transition-colors"
                               >
                                 {savingOrder ? 'Saving...' : 'Save'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setEditingOrderId(null)}
-                                className="min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-brand-charcoal hover:border-brand-burgundy text-xs font-medium transition-colors"
+                                className="min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-brand-charcoal hover:border-brand-purple text-xs font-medium transition-colors"
                               >
                                 Cancel
                               </button>
@@ -1698,18 +2054,31 @@ export function AdminPage() {
                                 </p>
                               )}
                             </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingOrderId(ord.id);
-                                setOrderStatusDraft(ord.status);
-                                setCourierDraft(ord.courierName || '');
-                                setTrackingDraft(ord.trackingNumber || '');
-                              }}
-                              className="min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-xs font-medium text-brand-charcoal transition-colors"
-                            >
-                              Update Tracking
-                            </button>
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingOrderId(ord.id);
+                                  setOrderStatusDraft(ord.status);
+                                  setCourierDraft(ord.courierName || '');
+                                  setTrackingDraft(ord.trackingNumber || '');
+                                }}
+                                className="min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple hover:text-brand-purple text-xs font-medium text-brand-charcoal transition-colors"
+                              >
+                                Update Tracking
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setTemplateOrder(ord);
+                                  setTemplateMode('email-text');
+                                }}
+                                className="min-h-[40px] inline-flex items-center gap-1 px-3 py-2 bg-brand-ivory border border-brand-gold text-xs font-medium text-brand-purple"
+                              >
+                                <Mail className="w-3.5 h-3.5" />
+                                <span>Templates</span>
+                              </button>
+                            </div>
                           </div>
                         )}
                       </div>
@@ -1720,7 +2089,7 @@ export function AdminPage() {
                 {/* Tablet & Desktop Orders Table */}
                 <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                   <table className="w-full text-left text-xs tabular-nums">
-                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
+                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-purple uppercase">
                       <tr>
                         <th className="py-3 px-4">Order #</th>
                         <th className="py-3 px-4">Customer</th>
@@ -1759,7 +2128,7 @@ export function AdminPage() {
                                   onChange={(e) =>
                                     setOrderStatusDraft(e.target.value as OrderStatus)
                                   }
-                                  className="w-full px-2 py-1 border border-brand-charcoal/20 bg-brand-ivory text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                                  className="w-full px-2 py-1 border border-brand-charcoal/20 bg-brand-ivory text-xs text-brand-charcoal focus:border-brand-purple focus:outline-none"
                                 >
                                   {ORDER_STATUS_OPTIONS.map((st) => (
                                     <option key={st} value={st}>
@@ -1772,14 +2141,14 @@ export function AdminPage() {
                                   value={courierDraft}
                                   onChange={(e) => setCourierDraft(e.target.value)}
                                   placeholder="Courier name"
-                                  className="w-full px-2 py-1 bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                                  className="w-full px-2 py-1 bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-purple focus:outline-none"
                                 />
                                 <input
                                   type="text"
                                   value={trackingDraft}
                                   onChange={(e) => setTrackingDraft(e.target.value)}
                                   placeholder="Tracking number"
-                                  className="w-full px-2 py-1 bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                                  className="w-full px-2 py-1 bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal focus:border-brand-purple focus:outline-none"
                                 />
                               </div>
                             ) : (
@@ -1802,31 +2171,44 @@ export function AdminPage() {
                                   type="button"
                                   disabled={savingOrder}
                                   onClick={() => void handleSaveOrderUpdate(ord.id)}
-                                  className="px-2.5 py-1 bg-brand-burgundy hover:bg-brand-burgundy-hover text-brand-ivory text-xs transition-colors"
+                                  className="px-2.5 py-1 bg-brand-purple hover:bg-brand-purple-hover text-brand-ivory text-xs transition-colors"
                                 >
                                   {savingOrder ? 'Saving...' : 'Save'}
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setEditingOrderId(null)}
-                                  className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 text-brand-charcoal hover:border-brand-burgundy text-xs transition-colors"
+                                  className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 text-brand-charcoal hover:border-brand-purple text-xs transition-colors"
                                 >
                                   Cancel
                                 </button>
                               </div>
                             ) : (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setEditingOrderId(ord.id);
-                                  setOrderStatusDraft(ord.status);
-                                  setCourierDraft(ord.courierName || '');
-                                  setTrackingDraft(ord.trackingNumber || '');
-                                }}
-                                className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-burgundy hover:text-brand-burgundy text-brand-charcoal text-xs transition-colors"
-                              >
-                                Update Tracking
-                              </button>
+                              <div className="inline-flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingOrderId(ord.id);
+                                    setOrderStatusDraft(ord.status);
+                                    setCourierDraft(ord.courierName || '');
+                                    setTrackingDraft(ord.trackingNumber || '');
+                                  }}
+                                  className="px-2.5 py-1 bg-brand-ivory border border-brand-charcoal/20 hover:border-brand-purple hover:text-brand-purple text-brand-charcoal text-xs transition-colors"
+                                >
+                                  Update Tracking
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setTemplateOrder(ord);
+                                    setTemplateMode('email-text');
+                                  }}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-brand-ivory border border-brand-gold text-brand-purple text-xs hover:bg-brand-stone transition-colors"
+                                >
+                                  <Mail className="w-3 h-3" />
+                                  <span>Templates</span>
+                                </button>
+                              </div>
                             )}
                           </td>
                         </tr>
@@ -1834,6 +2216,253 @@ export function AdminPage() {
                     </tbody>
                   </table>
                 </div>
+
+                {/* Branded Email & Shipping Notification Template Preview Modal */}
+                {templateOrder && (
+                  <div className="p-5 bg-brand-stone border border-brand-gold space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-gold/40 pb-3">
+                      <div>
+                        <p className="text-[11px] uppercase tracking-[0.16em] text-brand-purple font-semibold">
+                          Branded Customer Templates · #{templateOrder.orderNumber}
+                        </p>
+                        <p className="text-xs text-brand-charcoal/75 mt-0.5">
+                          Ready to copy or wire to an outbound email/SMS provider (no email provider is connected yet).
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setTemplateOrder(null)}
+                        className="px-3 py-1.5 bg-brand-ivory border border-brand-charcoal/20 text-xs text-brand-charcoal"
+                      >
+                        Close
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      {[
+                        { id: 'email-text' as const, label: 'Order Confirmation (Text)' },
+                        { id: 'email-html' as const, label: 'Order Confirmation (HTML)' },
+                        { id: 'shipping' as const, label: 'Status / Shipping Update' },
+                      ].map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setTemplateMode(m.id)}
+                          className={`px-3 py-1.5 border ${
+                            templateMode === m.id
+                              ? 'bg-brand-purple text-brand-ivory border-brand-purple'
+                              : 'bg-brand-ivory text-brand-charcoal border-brand-charcoal/20'
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {(() => {
+                      const payload = {
+                        orderNumber: templateOrder.orderNumber,
+                        customerName: templateOrder.customerName,
+                        totalAmount: templateOrder.totalAmount,
+                        orderStatus: templateOrder.status,
+                        courierName: templateOrder.courierName,
+                        trackingNumber: templateOrder.trackingNumber,
+                      };
+                      const content =
+                        templateMode === 'email-html'
+                          ? buildOrderConfirmationEmailHtml(payload)
+                          : templateMode === 'shipping'
+                            ? buildShippingNotificationText(payload)
+                            : buildOrderConfirmationEmailText(payload);
+
+                      return (
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-xs text-brand-charcoal/75">
+                            <span>
+                              Status Message:{' '}
+                              <strong>{ORDER_STATUS_MESSAGES[templateOrder.status]?.label}</strong>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                void navigator.clipboard?.writeText(content);
+                                setStatusMessage('Branded message template copied to clipboard.');
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-purple text-brand-ivory text-[11px] font-semibold uppercase tracking-[0.1em]"
+                            >
+                              <Copy className="w-3 h-3" />
+                              <span>Copy Template</span>
+                            </button>
+                          </div>
+                          <pre className="p-3.5 bg-brand-ivory border border-brand-charcoal/15 text-[11px] text-brand-charcoal whitespace-pre-wrap overflow-x-auto max-h-72">
+                            {content}
+                          </pre>
+                        </div>
+                      );
+                    })()}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 7B. GENUINE CUSTOMER REVIEWS MODERATION */}
+            {activeTab === 'reviews' && (
+              <div className="space-y-6">
+                <div className="border-b border-brand-gold/35 pb-4 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
+                      Customer Reviews ({reviewsList.length})
+                    </h1>
+                    <p className="text-xs text-brand-charcoal/70 mt-1">
+                      {reviewsTablesReady
+                        ? 'Approve or hide submitted customer reviews before they display on product pages and the homepage.'
+                        : 'The product_reviews table has not been created in Supabase yet.'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoadingReviews(true);
+                      fetchAdminProductReviews()
+                        .then(({ reviews: list, tablesReady: ready }) => {
+                          setReviewsList(list);
+                          setReviewsTablesReady(ready);
+                        })
+                        .finally(() => setLoadingReviews(false));
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] bg-brand-ivory border border-brand-purple/40 text-xs text-brand-charcoal hover:border-brand-purple"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${loadingReviews ? 'animate-spin' : ''}`} />
+                    <span>Refresh</span>
+                  </button>
+                </div>
+
+                {!reviewsTablesReady ? (
+                  <div className="p-5 bg-brand-stone border border-brand-gold/40 space-y-3 text-xs text-brand-charcoal/85">
+                    <p className="font-semibold text-brand-purple">
+                      Optional Supabase SQL Migration Required for Genuine Reviews
+                    </p>
+                    <p>
+                      Run this non-destructive SQL snippet in your Supabase SQL Editor to enable genuine customer reviews and extended product fields:
+                    </p>
+                    <pre className="p-3 bg-brand-ivory border border-brand-charcoal/15 overflow-x-auto text-[11px] leading-relaxed">
+{`alter table public.products
+  add column if not exists fit_details text,
+  add column if not exists design_details text,
+  add column if not exists fabric_story text,
+  add column if not exists size_measurements text,
+  add column if not exists size_inventory jsonb;
+
+create table if not exists public.product_reviews (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references public.products(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  reviewer_name text not null,
+  rating integer not null check (rating between 1 and 5),
+  title text default '',
+  comment text not null,
+  is_verified_buyer boolean default false,
+  is_approved boolean default false,
+  created_at timestamptz default now()
+);`}
+                    </pre>
+                  </div>
+                ) : reviewsList.length === 0 ? (
+                  <div className="p-8 bg-brand-stone border border-brand-gold/35 text-center text-xs text-brand-charcoal/75">
+                    No customer reviews have been submitted yet.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {reviewsList.map((rev) => (
+                      <div
+                        key={rev.id}
+                        className="p-4 bg-brand-stone border border-brand-gold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs"
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-semibold text-brand-charcoal">
+                              {rev.reviewerName}
+                            </span>
+                            {rev.isVerifiedBuyer && (
+                              <span className="px-2 py-0.5 bg-brand-ivory border border-brand-gold text-[10px] uppercase text-[#3C6E47] font-semibold">
+                                Verified Buyer
+                              </span>
+                            )}
+                            <span className="inline-flex items-center gap-0.5 text-brand-purple font-medium">
+                              <Star className="w-3.5 h-3.5 fill-brand-gold text-brand-gold" />
+                              {rev.rating}/5
+                            </span>
+                            <span
+                              className={
+                                rev.isApproved
+                                  ? 'text-[#3C6E47] font-semibold'
+                                  : 'text-brand-purple font-semibold'
+                              }
+                            >
+                              {rev.isApproved ? 'Approved' : 'Pending Approval'}
+                            </span>
+                          </div>
+                          {rev.productName && (
+                            <p className="text-[11px] text-brand-charcoal/70">
+                              Product: {rev.productName}
+                            </p>
+                          )}
+                          {rev.title && (
+                            <p className="font-medium text-brand-charcoal">{rev.title}</p>
+                          )}
+                          <p className="text-brand-charcoal/85">{rev.comment}</p>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const { error } = await updateAdminReviewApproval(
+                                rev.id,
+                                !rev.isApproved
+                              );
+                              if (error) {
+                                setErrorMessage(error);
+                              } else {
+                                setReviewsList((prev) =>
+                                  prev.map((item) =>
+                                    item.id === rev.id
+                                      ? { ...item, isApproved: !rev.isApproved }
+                                      : item
+                                  )
+                                );
+                                setStatusMessage(
+                                  !rev.isApproved
+                                    ? 'Review approved and published.'
+                                    : 'Review hidden from public storefront.'
+                                );
+                              }
+                            }}
+                            className="px-3 py-2 bg-brand-ivory border border-brand-purple/40 text-brand-purple hover:bg-brand-purple hover:text-brand-ivory font-medium transition-colors"
+                          >
+                            {rev.isApproved ? 'Hide' : 'Approve'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const { error } = await deleteAdminReview(rev.id);
+                              if (error) {
+                                setErrorMessage(error);
+                              } else {
+                                setReviewsList((prev) =>
+                                  prev.filter((item) => item.id !== rev.id)
+                                );
+                                setStatusMessage('Review deleted.');
+                              }
+                            }}
+                            className="px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-brand-charcoal hover:border-brand-purple hover:text-brand-purple transition-colors"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -1873,7 +2502,7 @@ export function AdminPage() {
                 {/* Tablet & Desktop Customers Table */}
                 <div className="hidden md:block overflow-x-auto border border-brand-gold/35">
                   <table className="w-full text-left text-xs tabular-nums">
-                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-burgundy uppercase">
+                    <thead className="bg-brand-stone border-b border-brand-gold/35 text-brand-purple uppercase">
                       <tr>
                         <th className="py-3 px-4">Name</th>
                         <th className="py-3 px-4">Email</th>
@@ -1965,6 +2594,15 @@ export function AdminPage() {
                     </dd>
                   </div>
                 </dl>
+
+                <div className="p-4 sm:p-5 bg-brand-stone border border-brand-gold/40 space-y-2 text-xs text-brand-charcoal/85">
+                  <p className="font-semibold uppercase tracking-[0.12em] text-brand-purple">
+                    Packaging &amp; Customer Presentation Guidelines
+                  </p>
+                  <p>• {siteConfig.packaging.bagAndTissue}</p>
+                  <p>• {siteConfig.packaging.sealEmblem}</p>
+                  <p>• {siteConfig.packaging.shipperAndNote}</p>
+                </div>
               </div>
             )}
           </div>

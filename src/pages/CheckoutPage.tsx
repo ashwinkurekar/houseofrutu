@@ -242,7 +242,7 @@ export function CheckoutPage() {
           contact: shippingPayload.phone,
         },
         theme: {
-          color: '#54151E',
+          color: '#36013F',
         },
         handler: async (response: {
           razorpay_order_id: string;
@@ -312,7 +312,7 @@ export function CheckoutPage() {
         </p>
         <Link
           to="/shop"
-          className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+          className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
         >
           <span>Shop Collection</span>
           <ArrowRight className="w-4 h-4 text-brand-gold" />
@@ -330,7 +330,7 @@ export function CheckoutPage() {
 
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             {siteConfig.brandName} · Website Checkout
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-1.5">
@@ -344,7 +344,7 @@ export function CheckoutPage() {
         <div className="lg:col-span-7 space-y-6 sm:space-y-8 min-w-0">
           {gatewayStatus && !gatewayStatus.ready && (
             <div className="p-4 bg-brand-stone border border-brand-gold text-xs text-brand-charcoal flex items-start gap-3">
-              <AlertCircle className="w-4 h-4 text-brand-burgundy shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-brand-purple shrink-0 mt-0.5" />
               <div className="space-y-1 min-w-0">
                 <p className="font-semibold text-brand-charcoal">
                   Payment Gateway &amp; Server Verification Pending Setup
@@ -367,13 +367,13 @@ export function CheckoutPage() {
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
                 <Link
                   to="/login?redirect=/checkout"
-                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
                 >
                   Sign In with Email
                 </Link>
                 <Link
                   to="/register?redirect=/checkout"
-                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center border border-brand-burgundy text-brand-burgundy text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                  className="px-6 py-3.5 min-h-[44px] inline-flex items-center justify-center border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
                 >
                   Create New Account
                 </Link>
@@ -383,7 +383,7 @@ export function CheckoutPage() {
             <form id="checkout-form" onSubmit={handlePayNow} noValidate className="space-y-7">
               <div className="p-4 sm:p-5 bg-brand-stone border border-brand-gold/35 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs uppercase tracking-[0.14em] text-brand-burgundy font-medium">
+                  <p className="text-xs uppercase tracking-[0.14em] text-brand-purple font-medium">
                     Signed-In Customer
                   </p>
                   <p className="text-sm font-medium text-brand-charcoal mt-0.5 break-all sm:break-normal">
@@ -395,7 +395,7 @@ export function CheckoutPage() {
 
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-brand-burgundy" />
+                  <MapPin className="w-4 h-4 text-brand-purple" />
                   <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
                     1. Delivery Address
                   </h2>
@@ -418,7 +418,7 @@ export function CheckoutPage() {
                             name="savedAddress"
                             checked={selectedAddressId === addr.id}
                             onChange={() => setSelectedAddressId(addr.id)}
-                            className="mt-1 accent-brand-burgundy"
+                            className="mt-1 accent-brand-purple"
                           />
                           <div className="text-sm">
                             <p className="font-semibold text-brand-charcoal">
@@ -450,7 +450,7 @@ export function CheckoutPage() {
                           name="savedAddress"
                           checked={selectedAddressId === 'new'}
                           onChange={() => setSelectedAddressId('new')}
-                          className="accent-brand-burgundy"
+                          className="accent-brand-purple"
                         />
                         <span>Use a new delivery address</span>
                       </div>
@@ -462,23 +462,23 @@ export function CheckoutPage() {
                   <div className="p-4 sm:p-6 border border-brand-stone bg-brand-stone/35 space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
+                        <label className="block text-xs font-medium text-brand-purple mb-1">
                           Recipient Full Name *
                         </label>
                         <input
                           type="text"
                           value={recipientName}
                           onChange={(e) => setRecipientName(e.target.value)}
-                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm"
                         />
                         {formErrors.recipientName && (
-                          <p className="text-xs text-brand-burgundy mt-1">
+                          <p className="text-xs text-brand-purple mt-1">
                             {formErrors.recipientName}
                           </p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
+                        <label className="block text-xs font-medium text-brand-purple mb-1">
                           Mobile Number *
                         </label>
                         <input
@@ -486,16 +486,16 @@ export function CheckoutPage() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="10-digit mobile number"
-                          className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm tabular-nums"
+                          className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm tabular-nums"
                         />
                         {formErrors.phone && (
-                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.phone}</p>
+                          <p className="text-xs text-brand-purple mt-1">{formErrors.phone}</p>
                         )}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-brand-burgundy mb-1">
+                      <label className="block text-xs font-medium text-brand-purple mb-1">
                         Street Address *
                       </label>
                       <textarea
@@ -503,10 +503,10 @@ export function CheckoutPage() {
                         value={addressLine}
                         onChange={(e) => setAddressLine(e.target.value)}
                         placeholder="Flat / House No., Building, Street, Area"
-                        className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
+                        className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm"
                       />
                       {formErrors.addressLine && (
-                        <p className="text-xs text-brand-burgundy mt-1">
+                        <p className="text-xs text-brand-purple mt-1">
                           {formErrors.addressLine}
                         </p>
                       )}
@@ -514,35 +514,35 @@ export function CheckoutPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
+                        <label className="block text-xs font-medium text-brand-purple mb-1">
                           City *
                         </label>
                         <input
                           type="text"
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
+                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm"
                         />
                         {formErrors.city && (
-                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.city}</p>
+                          <p className="text-xs text-brand-purple mt-1">{formErrors.city}</p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
+                        <label className="block text-xs font-medium text-brand-purple mb-1">
                           State *
                         </label>
                         <input
                           type="text"
                           value={stateName}
                           onChange={(e) => setStateName(e.target.value)}
-                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
+                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm"
                         />
                         {formErrors.state && (
-                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.state}</p>
+                          <p className="text-xs text-brand-purple mt-1">{formErrors.state}</p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-brand-burgundy mb-1">
+                        <label className="block text-xs font-medium text-brand-purple mb-1">
                           PIN Code *
                         </label>
                         <input
@@ -550,10 +550,10 @@ export function CheckoutPage() {
                           maxLength={6}
                           value={pinCode}
                           onChange={(e) => setPinCode(e.target.value)}
-                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm tabular-nums"
+                          className="w-full px-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm tabular-nums"
                         />
                         {formErrors.pinCode && (
-                          <p className="text-xs text-brand-burgundy mt-1">{formErrors.pinCode}</p>
+                          <p className="text-xs text-brand-purple mt-1">{formErrors.pinCode}</p>
                         )}
                       </div>
                     </div>
@@ -563,7 +563,7 @@ export function CheckoutPage() {
                         type="checkbox"
                         checked={saveNewAddress}
                         onChange={(e) => setSaveNewAddress(e.target.checked)}
-                        className="accent-brand-burgundy"
+                        className="accent-brand-purple"
                       />
                       <span>Save this address to my account for future orders</span>
                     </label>
@@ -571,7 +571,7 @@ export function CheckoutPage() {
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-brand-burgundy mb-1">
+                  <label className="block text-xs font-medium text-brand-purple mb-1">
                     Delivery Instructions (Optional)
                   </label>
                   <input
@@ -579,7 +579,7 @@ export function CheckoutPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Gate code, preferred delivery window, etc."
-                    className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
+                    className="w-full px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm"
                   />
                 </div>
               </div>
@@ -640,7 +640,7 @@ export function CheckoutPage() {
           {checkoutError && (
             <div
               role="alert"
-              className="p-3.5 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy"
+              className="p-3.5 bg-brand-purple/8 border border-brand-purple/40 text-xs text-brand-purple"
             >
               {checkoutError}
             </div>
@@ -651,7 +651,7 @@ export function CheckoutPage() {
               type="submit"
               form="checkout-form"
               disabled={submitting}
-              className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-brand-burgundy-hover disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 text-center"
+              className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-brand-purple-hover disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 text-center"
             >
               <CreditCard className="w-4 h-4 shrink-0 text-brand-gold" />
               <span className="leading-snug">
@@ -668,7 +668,7 @@ export function CheckoutPage() {
               <span>Server-verified Razorpay checkout (UPI, Cards, NetBanking)</span>
             </p>
             <p className="flex items-center gap-2">
-              <Lock className="w-3.5 h-3.5 text-brand-burgundy" />
+              <Lock className="w-3.5 h-3.5 text-brand-purple" />
               <span>All payments are verified server-side before order confirmation.</span>
             </p>
             <a
@@ -677,7 +677,7 @@ export function CheckoutPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 pt-2 text-brand-burgundy underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 pt-2 text-brand-purple underline underline-offset-4"
             >
               <MessageCircle className="w-3.5 h-3.5 text-brand-gold" />
               <span>Need help? Chat with Support on WhatsApp</span>

@@ -12,6 +12,68 @@ export const CATEGORY_IMAGES = {
   accessories: '/src/assets/images/product_tote_accessories_1796900055647.jpg',
 } as const;
 
+export interface SignatureCollectionMeta {
+  id: 'farshi-suits' | 'workwear-sarees' | 'cotton-sarees' | 'kurtis-fusion';
+  title: string;
+  subtitleBadge: string;
+  description: string;
+  image: string;
+  to: string;
+  mappedCategories: CategorySlug[];
+  curatorNote: string;
+}
+
+export const SIGNATURE_COLLECTIONS: SignatureCollectionMeta[] = [
+  {
+    id: 'farshi-suits',
+    title: 'Farshi Suits',
+    subtitleBadge: 'Signature Collection',
+    description:
+      'Regal, floor-skimming silhouettes tailored in deep jewel and warm neutral tones for modern celebration dressing.',
+    image: '/src/assets/images/collection_farshi_suits_1797271233205.jpg',
+    to: '/shop?edit=farshi-suits',
+    mappedCategories: ['kurtis'],
+    curatorNote:
+      'Currently showing tailored kurti & occasion silhouettes from our live catalogue alongside signature Farshi editions.',
+  },
+  {
+    id: 'workwear-sarees',
+    title: 'Workwear Sarees',
+    subtitleBadge: 'Polished Everyday',
+    description:
+      'Structured, breathable drapes crafted to keep you poised through long studio hours and formal evenings.',
+    image: '/src/assets/images/collection_workwear_sarees_1797271234191.jpg',
+    to: '/shop?edit=workwear-sarees',
+    mappedCategories: ['dresses', 'co-ord-sets'],
+    curatorNote:
+      'Curating our polished everyday edits across structured dresses and tailored co-ord sets as dedicated saree SKUs are added.',
+  },
+  {
+    id: 'cotton-sarees',
+    title: 'Cotton Sarees',
+    subtitleBadge: 'Casual & Selected Party Wear',
+    description:
+      'Effortless cotton drapes and subtle festive finishes designed for warm days and intimate gatherings.',
+    image: '/src/assets/images/collection_cotton_sarees_1797271235267.jpg',
+    to: '/shop?edit=cotton-sarees',
+    mappedCategories: ['dresses', 'kurtis'],
+    curatorNote:
+      'Exploring breathable cotton silhouettes across kurtis and dresses while seasonal cotton saree pieces are published in Admin.',
+  },
+  {
+    id: 'kurtis-fusion',
+    title: 'Kurtis / Fusion',
+    subtitleBadge: 'Traditional Meets Contemporary',
+    description:
+      'Clean-lined kurtis and Indo-modern separates balancing classic Indian proportions with contemporary tailoring.',
+    image: '/src/assets/images/collection_kurtis_fusion_1797271234275.jpg',
+    to: '/shop?edit=kurtis-fusion',
+    mappedCategories: ['kurtis', 'co-ord-sets', 'tops'],
+    curatorNote:
+      'Featuring contemporary kurtis, matched co-ord sets, and modern fusion tops from the live catalogue.',
+  },
+];
+
 export const CATEGORY_METADATA: Array<{
   slug: CategorySlug;
   label: string;
@@ -21,9 +83,9 @@ export const CATEGORY_METADATA: Array<{
   {
     slug: 'kurtis',
     label: 'Kurtis',
-    tagline: 'Handloom cottons, block prints, and festive tailoring',
+    tagline: 'Breathable cottons, contemporary prints, and festive tailoring',
     description:
-      'Breathable everyday kurtis and occasion silhouettes crafted in Mulmul, Cambric cotton, and silk-linen blends.',
+      'Everyday kurtis and occasion silhouettes tailored in Mulmul, Cambric cotton, and silk-linen blends.',
   },
   {
     slug: 'dresses',
@@ -35,7 +97,7 @@ export const CATEGORY_METADATA: Array<{
   {
     slug: 'co-ord-sets',
     label: 'Co-ord Sets',
-    tagline: 'Matched two-piece tailoring in natural fibres',
+    tagline: 'Matched two-piece tailoring in breathable weaves',
     description:
       'Thoughtfully proportioned shirt-and-trouser sets and printed resort pairings engineered for zero-effort dressing.',
   },
@@ -44,7 +106,7 @@ export const CATEGORY_METADATA: Array<{
     label: 'Tops',
     tagline: 'Crisp poplins, ribbed knits, and relaxed shirts',
     description:
-      'Versatile wardrobe foundations cut from structured cotton poplin, organic jersey, and soft slub linen.',
+      'Versatile wardrobe foundations cut from structured cotton poplin, fine jersey, and soft slub linen.',
   },
   {
     slug: 'bottoms',
@@ -56,9 +118,9 @@ export const CATEGORY_METADATA: Array<{
   {
     slug: 'accessories',
     label: 'Accessories',
-    tagline: 'Structured carryalls, silk scarves, and leather accents',
+    tagline: 'Structured carryalls, silk scarves, and subtle accents',
     description:
-      'Tactile everyday essentials finished with brass hardware, raw canvas weaves, and hand-rolled borders.',
+      'Tactile everyday essentials finished with brass hardware, structured canvas weaves, and clean borders.',
   },
 ];
 
@@ -80,8 +142,8 @@ export const initialProducts: Product[] = [
     originalPrice: 2199,
     discountPercent: 23,
     description:
-      'Hand-block inspired botanical floral motif printed on breathable 60s cambric cotton. Features a notched mandarin neckline, subtle gathers beneath the yoke, and three-quarter cuffed sleeves with delicate border detailing.',
-    fabric: '100% Pure Cambric Cotton (110 GSM)',
+      'Botanical floral motif printed on breathable 60s cambric cotton. Features a notched mandarin neckline, subtle gathers beneath the yoke, and three-quarter cuffed sleeves with delicate border detailing.',
+    fabric: '100% Cambric Cotton (110 GSM)',
     careInstructions: 'Cold gentle hand wash separately. Line dry in shade.',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     colors: [
@@ -90,8 +152,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 28,
-    rating: 4.8,
-    reviewCount: 42,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: true,
     isTrending: true,
@@ -123,8 +185,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 16,
-    rating: 4.9,
-    reviewCount: 31,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     isTrending: true,
@@ -145,8 +207,8 @@ export const initialProducts: Product[] = [
     originalPrice: 1699,
     discountPercent: 18,
     description:
-      'Minimalist straight-cut kurti crafted in textured slub handloom cotton. Detailed with corozo nut buttons along the placket, side slits for ease of movement, and deep side-seam pockets.',
-    fabric: '100% Handloom Slub Cotton',
+      'Minimalist straight-cut kurti tailored in textured slub cotton. Detailed with buttons along the placket, side slits for ease of movement, and deep side-seam pockets.',
+    fabric: '100% Slub Cotton',
     careInstructions: 'Machine wash cold on gentle cycle.',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     colors: [
@@ -156,8 +218,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 34,
-    rating: 4.7,
-    reviewCount: 58,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: false,
     isBestSeller: true,
     popularityScore: 93,
@@ -187,8 +249,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'Low Stock',
     stockCount: 6,
-    rating: 4.9,
-    reviewCount: 24,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     popularityScore: 84,
@@ -220,8 +282,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 19,
-    rating: 4.9,
-    reviewCount: 47,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: true,
     isTrending: true,
@@ -243,8 +305,8 @@ export const initialProducts: Product[] = [
     originalPrice: 2999,
     discountPercent: 17,
     description:
-      'Sun-drenched wrap-front midi dress cut from featherlight organic cotton voile with an original pressed-wildflower print. Finished with adjustable waist ties, softly puffed sleeves, and breathable lining.',
-    fabric: '100% Organic Cotton Voile',
+      'Sun-drenched wrap-front midi dress cut from featherlight cotton voile with a pressed-wildflower print. Finished with adjustable waist ties, softly puffed sleeves, and breathable lining.',
+    fabric: '100% Cotton Voile',
     careInstructions: 'Hand wash cold with mild detergent.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -253,8 +315,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 22,
-    rating: 4.7,
-    reviewCount: 36,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     popularityScore: 87,
@@ -284,8 +346,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 25,
-    rating: 4.8,
-    reviewCount: 29,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: false,
     isBestSeller: true,
     popularityScore: 91,
@@ -308,7 +370,7 @@ export const initialProducts: Product[] = [
     discountPercent: 18,
     description:
       'Signature two-piece tailored set comprising a relaxed notched-collar linen shirt with a chest patch pocket and matching high-rise wide-leg trousers. Softly stonewashed for an understated, lived-in drape.',
-    fabric: '100% Organic Stonewashed Linen',
+    fabric: '100% Stonewashed Linen',
     careInstructions: 'Gentle cold wash or dry clean. Warm iron while damp.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -317,8 +379,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 21,
-    rating: 4.9,
-    reviewCount: 64,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: true,
     isTrending: true,
@@ -350,8 +412,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 15,
-    rating: 4.7,
-    reviewCount: 33,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     isTrending: true,
@@ -382,8 +444,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'Low Stock',
     stockCount: 7,
-    rating: 4.8,
-    reviewCount: 19,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     popularityScore: 82,
@@ -415,8 +477,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 38,
-    rating: 4.8,
-    reviewCount: 71,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: false,
     isBestSeller: true,
     popularityScore: 95,
@@ -438,8 +500,8 @@ export const initialProducts: Product[] = [
     originalPrice: 1499,
     discountPercent: 20,
     description:
-      'Second-skin sculpted knit top in fine 2x2 organic cotton-modal rib. Cut with a refined mock neckline and full-length sleeves for effortless layering under blazers or pairing with high-rise trousers.',
-    fabric: '94% Organic Cotton-Modal, 6% Elastane',
+      'Second-skin sculpted knit top in fine 2x2 cotton-modal rib. Cut with a refined mock neckline and full-length sleeves for effortless layering under blazers or pairing with high-rise trousers.',
+    fabric: '94% Cotton-Modal, 6% Elastane',
     careInstructions: 'Machine wash cold inside laundry bag. Dry flat.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: [
@@ -448,8 +510,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 42,
-    rating: 4.7,
-    reviewCount: 53,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: false,
     isBestSeller: true,
     popularityScore: 90,
@@ -479,8 +541,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 27,
-    rating: 4.8,
-    reviewCount: 39,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     popularityScore: 85,
@@ -512,8 +574,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 30,
-    rating: 4.9,
-    reviewCount: 61,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: false,
     isBestSeller: true,
     isTrending: true,
@@ -544,8 +606,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 36,
-    rating: 4.7,
-    reviewCount: 44,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: false,
     isBestSeller: true,
     popularityScore: 88,
@@ -575,8 +637,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 45,
-    rating: 4.8,
-    reviewCount: 52,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     popularityScore: 90,
@@ -608,8 +670,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 18,
-    rating: 4.9,
-    reviewCount: 38,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: true,
     isTrending: true,
@@ -624,15 +686,15 @@ export const initialProducts: Product[] = [
     id: 'prod-a02',
     sku: 'TF-ACC-602',
     slug: 'handwoven-mul-botanical-scarf',
-    name: 'Handwoven Mul Botanical Scarf',
+    name: 'Botanical Mul Cotton Scarf',
     category: 'accessories',
     categoryLabel: 'Accessories',
     price: 999,
     originalPrice: 1299,
     discountPercent: 23,
     description:
-      'Featherlight handwoven cotton-silk stole printed with muted botanical motifs and finished with hand-knotted fringe edges. Generously proportioned for year-round draping.',
-    fabric: '70% Handwoven Mul Cotton, 30% Silk',
+      'Featherlight cotton-silk stole printed with muted botanical motifs and finished with knotted fringe edges. Generously proportioned for year-round draping.',
+    fabric: '70% Mul Cotton, 30% Silk',
     careInstructions: 'Cold hand wash separately.',
     sizes: ['One Size'],
     colors: [
@@ -641,8 +703,8 @@ export const initialProducts: Product[] = [
     ],
     stockStatus: 'In Stock',
     stockCount: 32,
-    rating: 4.7,
-    reviewCount: 21,
+    rating: 0,
+    reviewCount: 0,
     isNewArrival: true,
     isBestSeller: false,
     popularityScore: 81,

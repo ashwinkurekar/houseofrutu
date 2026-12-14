@@ -215,13 +215,13 @@ export function AuthCallbackPage() {
     <div className="bg-brand-ivory py-16 sm:py-24 px-4">
       <PageMeta title={`Account Verification — ${siteConfig.brandName}`} />
       <div className="max-w-md mx-auto border border-brand-gold/45 bg-brand-stone p-8 sm:p-10 text-center space-y-5">
-        <div className="w-12 h-12 mx-auto bg-brand-burgundy text-brand-ivory border border-brand-gold/60 flex items-center justify-center">
+        <div className="w-12 h-12 mx-auto bg-brand-purple text-brand-ivory border border-brand-gold/60 flex items-center justify-center">
           {status === 'verifying' && <Loader2 className="w-5 h-5 animate-spin text-brand-gold" />}
           {status === 'success' && <CheckCircle2 className="w-6 h-6 text-brand-gold" />}
           {status === 'error' && <AlertCircle className="w-6 h-6 text-brand-gold" />}
         </div>
 
-        <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+        <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
           {siteConfig.brandName} · Account Security
         </p>
 
@@ -233,19 +233,19 @@ export function AuthCallbackPage() {
           <p className="text-sm text-brand-charcoal/80">{message}</p>
         ) : (
           <div className="space-y-5">
-            <p className="p-3.5 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
+            <p className="p-3.5 bg-brand-purple/8 border border-brand-purple/40 text-xs text-brand-purple">
               {errorDetail}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 to="/login"
-                className="px-6 py-3 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                className="px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 to="/forgot-password"
-                className="px-6 py-3 border border-brand-burgundy text-brand-burgundy text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                className="px-6 py-3 border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
               >
                 Reset Password
               </Link>

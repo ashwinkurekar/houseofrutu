@@ -71,10 +71,33 @@ export interface Product {
   imageFocalPosition?: string;
   /** Whether product is visible on storefront (mirrors products.is_active) */
   isActive?: boolean;
+  /** Optional fit & silhouette notes supplied via Admin */
+  fitDetails?: string;
+  /** Optional embroidery & design details supplied via Admin */
+  designDetails?: string;
+  /** Optional fabric story supplied via Admin */
+  fabricStory?: string;
+  /** Optional product-specific size measurements supplied via Admin */
+  sizeMeasurements?: string;
+  /** Optional per-size inventory quantities (e.g., { XS: 4, S: 8 }) */
+  sizeInventory?: Record<string, number>;
   /** Bespoke studio SVG garment illustration type for rich, distinct product visuals */
   silhouette: GarmentSilhouette;
   patternType?: 'floral' | 'geometric' | 'solid' | 'striped' | 'embroidered';
   accentHex?: string;
+}
+
+export interface ProductReviewRecord {
+  id: string;
+  productId: string;
+  userId: string;
+  reviewerName: string;
+  rating: number;
+  title: string;
+  comment: string;
+  isVerifiedBuyer: boolean;
+  isApproved: boolean;
+  createdAt: string;
 }
 
 export interface CartItem {

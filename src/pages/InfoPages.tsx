@@ -23,8 +23,8 @@ const FAQ_ITEMS = [
     a: `Our silhouettes are cut for comfortable movement in natural cotton and linen. If you prefer a more relaxed drape—especially in straight kurtis or tailored trousers—we recommend sizing up. You can also check our Size Guide or message our support team on WhatsApp (${siteConfig.whatsapp.displayNumber}) for garment-specific measurements.`,
   },
   {
-    q: 'Can I exchange a garment for another size?',
-    a: 'Yes, unworn garments with original tags intact are eligible for size exchange under our Return & Exchange Policy (editable sample terms below).',
+    q: 'Can I exchange a garment for another size or request a refund?',
+    a: `Unworn garments with original tags intact are eligible under our Returns & Refund Policy (${siteConfig.policies.returnWindowPlaceholder}). Review full details on our Returns & Refund Policy page.`,
   },
   {
     q: 'Where can I track my order status?',
@@ -44,7 +44,7 @@ export function FaqPage() {
 
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             Client Care · {siteConfig.brandName}
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
@@ -67,7 +67,7 @@ export function FaqPage() {
                 >
                   <span className="text-base font-medium text-brand-charcoal">{item.q}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-brand-burgundy shrink-0 transition-transform ${
+                    className={`w-4 h-4 text-brand-purple shrink-0 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -93,7 +93,7 @@ export function FaqPage() {
             href={buildSupportWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center px-5 py-3 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 hover:bg-brand-burgundy-hover transition-colors"
+            className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center px-5 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 hover:bg-brand-purple-hover transition-colors"
           >
             Chat on WhatsApp
           </a>
@@ -113,7 +113,7 @@ export function SizeGuidePage() {
 
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             Fit &amp; Measurements · {siteConfig.brandName}
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
@@ -132,7 +132,7 @@ export function SizeGuidePage() {
           </h2>
           <div className="overflow-x-auto border border-brand-gold/40">
             <table className="w-full text-left text-xs sm:text-sm tabular-nums">
-              <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-burgundy">
+              <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-purple">
                 <tr>
                   <th className="py-3 px-3 sm:px-5">Size</th>
                   <th className="py-3 px-3 sm:px-5">Bust</th>
@@ -151,7 +151,7 @@ export function SizeGuidePage() {
                   ['XXL', '42"', '36"', '45"', '16.0"'],
                 ].map(([sz, bust, waist, hip, sh]) => (
                   <tr key={sz}>
-                    <td className="py-3 px-3 sm:px-5 font-semibold text-brand-burgundy">{sz}</td>
+                    <td className="py-3 px-3 sm:px-5 font-semibold text-brand-purple">{sz}</td>
                     <td className="py-3 px-3 sm:px-5">{bust}</td>
                     <td className="py-3 px-3 sm:px-5">{waist}</td>
                     <td className="py-3 px-3 sm:px-5">{hip}</td>
@@ -169,7 +169,7 @@ export function SizeGuidePage() {
           </h2>
           <div className="overflow-x-auto border border-brand-gold/40">
             <table className="w-full text-left text-xs sm:text-sm tabular-nums">
-              <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-burgundy">
+              <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-purple">
                 <tr>
                   <th className="py-3 px-3 sm:px-5">Size</th>
                   <th className="py-3 px-3 sm:px-5">Waist</th>
@@ -188,7 +188,7 @@ export function SizeGuidePage() {
                   ['XXL', '36"', '45"', '28.5"', '41.0"'],
                 ].map(([sz, w, h, ins, out]) => (
                   <tr key={sz}>
-                    <td className="py-3 px-3 sm:px-5 font-semibold text-brand-burgundy">{sz}</td>
+                    <td className="py-3 px-3 sm:px-5 font-semibold text-brand-purple">{sz}</td>
                     <td className="py-3 px-3 sm:px-5">{w}</td>
                     <td className="py-3 px-3 sm:px-5">{h}</td>
                     <td className="py-3 px-3 sm:px-5">{ins}</td>
@@ -202,19 +202,19 @@ export function SizeGuidePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-brand-stone border border-brand-gold/40">
           <div>
-            <h3 className="text-sm font-semibold text-brand-burgundy">1. Bust</h3>
+            <h3 className="text-sm font-semibold text-brand-purple">1. Bust</h3>
             <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Measure horizontally across the fullest part of your chest with arms relaxed at your sides.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-brand-burgundy">2. Waist</h3>
+            <h3 className="text-sm font-semibold text-brand-purple">2. Waist</h3>
             <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Measure around the narrowest part of your natural waistline, keeping the tape comfortable.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-brand-burgundy">3. Hip</h3>
+            <h3 className="text-sm font-semibold text-brand-purple">3. Hip</h3>
             <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Stand with feet together and measure around the fullest part of your hips.
             </p>
@@ -240,7 +240,7 @@ function PolicyLayout({
 
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             Store Policies · {siteConfig.brandName}
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
@@ -252,7 +252,7 @@ function PolicyLayout({
 
       <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         <div className="p-4 bg-brand-stone border border-brand-gold/40 text-xs text-brand-charcoal/80">
-          <strong className="text-brand-burgundy">Draft Policy Notice:</strong> {siteConfig.legalNotice}
+          <strong className="text-brand-purple">Draft Policy Notice:</strong> {siteConfig.legalNotice}
         </div>
 
         {sections.map((sec) => (
@@ -267,7 +267,7 @@ function PolicyLayout({
         <div className="pt-6 border-t border-brand-stone text-xs text-brand-charcoal/70 flex flex-wrap gap-4">
           <span>Questions? Contact {siteConfig.contact.supportEmail}</span>
           <span>·</span>
-          <Link to="/contact" className="underline text-brand-burgundy">
+          <Link to="/contact" className="underline text-brand-purple">
             Contact Support
           </Link>
         </div>
@@ -306,24 +306,55 @@ export function ShippingPolicyPage() {
 export function ReturnPolicyPage() {
   return (
     <PolicyLayout
-      title="Return & Exchange Policy"
-      subtitle={`Sample size exchange and return guidelines for ${siteConfig.brandName}.`}
+      title="Returns & Refund Policy"
+      subtitle={`Editable return, size exchange, and refund policy template for ${siteConfig.brandName}.`}
       sections={[
         {
           heading: '01. Eligibility Window',
-          body: 'We offer size exchanges or store credit within 7 days of delivery for unworn, unwashed garments with all original tags and packaging intact.',
+          body: `Return or size-exchange requests are accepted within ${siteConfig.policies.returnWindowPlaceholder} for unworn, unwashed garments with all original tags, seals, and packaging intact.`,
         },
         {
           heading: '02. Non-Returnable Items',
-          body: 'Custom-altered pieces, accessories marked final sale, and garments showing signs of wear, fragrance, or washing are not eligible for return or exchange.',
+          body: 'Custom-altered pieces, items marked final sale, and garments showing signs of wear, fragrance, or washing are not eligible for return or exchange.',
         },
         {
-          heading: '03. How to Request an Exchange',
-          body: `Message our customer support desk on WhatsApp at ${siteConfig.whatsapp.displayNumber} or email ${siteConfig.contact.supportEmail} with your website order number and reason for exchange within 7 days of receiving your parcel.`,
+          heading: '03. Refund Processing',
+          body: `Once a returned parcel passes studio quality inspection, approved refunds are initiated to the original payment method within ${siteConfig.policies.refundTimelinePlaceholder}.`,
         },
         {
-          heading: '04. Damaged or Incorrect Parcels',
-          body: 'If you receive a defective or incorrect item, please share a clear photo within 48 hours of delivery so we can arrange a prompt replacement.',
+          heading: '04. How to Request a Return or Exchange',
+          body: `Message our customer support desk on WhatsApp at ${siteConfig.whatsapp.displayNumber} or email ${siteConfig.contact.supportEmail} with your website order number and reason for return or size exchange.`,
+        },
+        {
+          heading: '05. Damaged or Incorrect Parcels',
+          body: 'If you receive a defective or incorrect item, please share a clear photo with our support team promptly upon delivery so we can arrange a replacement.',
+        },
+      ]}
+    />
+  );
+}
+
+export function CancellationPolicyPage() {
+  return (
+    <PolicyLayout
+      title="Cancellation Policy"
+      subtitle={`Editable order cancellation and pre-dispatch refund terms for ${siteConfig.brandName}.`}
+      sections={[
+        {
+          heading: '01. Pre-Dispatch Cancellations',
+          body: `Orders may be cancelled prior to studio dispatch (${siteConfig.policies.cancellationWindowPlaceholder}). Once a parcel has been packed and handed over to the courier partner, cancellation is no longer available and standard return terms apply after delivery.`,
+        },
+        {
+          heading: '02. How to Request a Cancellation',
+          body: `Contact our client care desk immediately with your order number on WhatsApp (${siteConfig.whatsapp.displayNumber}) or email ${siteConfig.contact.supportEmail} with the subject "Cancel Order #[Order Number]".`,
+        },
+        {
+          heading: '03. Refunds for Cancelled Orders',
+          body: `For eligible pre-dispatch cancellations where online payment was captured, refunds are processed back to the original payment method within ${siteConfig.policies.refundTimelinePlaceholder}.`,
+        },
+        {
+          heading: '04. Studio-Initiated Cancellations',
+          body: 'In the rare event an item becomes unavailable during final quality inspection, we will notify you promptly and issue a full refund or offer an alternative piece.',
         },
       ]}
     />
@@ -337,20 +368,20 @@ export function PrivacyPolicyPage() {
       subtitle={`How ${siteConfig.brandName} handles personal contact details, addresses, and payment verification data.`}
       sections={[
         {
-          heading: '01. Account & Profile Storage',
+          heading: '01. Data Controller & Entity Details',
+          body: `This Privacy Policy governs website orders and account records managed by ${siteConfig.policies.legalEntityPlaceholder}, operating from ${siteConfig.contact.studioAddressLine1}, ${siteConfig.contact.studioAddressLine2}.`,
+        },
+        {
+          heading: '02. Account & Profile Storage',
           body: 'Customer accounts, saved delivery addresses, cart items, and order records are secured using Supabase Authentication and Row Level Security so only you (and authorized store administrators for fulfillment) can view your data.',
         },
         {
-          heading: '02. Payment Security',
+          heading: '03. Payment Security',
           body: 'Online payments are processed through Razorpay. We never store your card, UPI, or banking credentials on our servers—only verified transaction IDs and payment statuses are recorded.',
         },
         {
-          heading: '03. Purpose of Information',
+          heading: '04. Purpose of Information',
           body: 'Contact and shipping details shared during checkout are used strictly to verify payment, dispatch your order, and provide customer support.',
-        },
-        {
-          heading: '04. Owner Review Notice',
-          body: `Before launching publicly, the ${siteConfig.brandName} owner must update this Privacy Policy with final legal entity details, cookie disclosures, and data retention practices.`,
         },
       ]}
     />
@@ -365,7 +396,7 @@ export function TermsPolicyPage() {
       sections={[
         {
           heading: '01. Acceptance of Terms',
-          body: `By accessing and browsing ${siteConfig.brandName}, you agree to these sample terms of use. The store owner must review and finalize these terms prior to commercial launch.`,
+          body: `By accessing and browsing ${siteConfig.brandName} (operated by ${siteConfig.policies.legalEntityPlaceholder}), you agree to these editable terms of use. Jurisdiction placeholder: ${siteConfig.policies.jurisdictionPlaceholder}.`,
         },
         {
           heading: '02. Website Orders & Payment Verification',
@@ -373,7 +404,7 @@ export function TermsPolicyPage() {
         },
         {
           heading: '03. Product Descriptions & Colour Accuracy',
-          body: 'Natural dyed textiles and hand-block prints may show subtle artisanal variations. Screen calibration can also slightly affect shade perception.',
+          body: 'Woven textiles and dye lots may exhibit subtle batch variations. Device screen calibration can also slightly affect colour perception.',
         },
         {
           heading: '04. Pricing & Availability',

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { ProductCard } from '@/src/components/ProductCard';
 import { formatINR, siteConfig } from '@/src/config/siteConfig';
 import { useCatalog } from '@/src/context/AdminDemoContext';
-import { CATEGORY_METADATA } from '@/src/data/products';
+import { CATEGORY_METADATA, SIGNATURE_COLLECTIONS } from '@/src/data/products';
 import { CategorySlug } from '@/src/types/store';
 
 export type SortOption = 'newest' | 'popular' | 'price-asc' | 'price-desc';
@@ -69,14 +69,34 @@ export function CatalogExplorer({
     setSortBy(sortParam ?? defaultSort);
   }, [searchParams, defaultSort]);
 
+  const activeSignatureEdit = useMemo(() => {
+    const editSlug = searchParams.get('edit');
+    return editSlug
+      ? SIGNATURE_COLLECTIONS.find((c) => c.id === editSlug) ?? null
+      : null;
+  }, [searchParams]);
+
   const baseProducts = useMemo(() => {
     return products.filter((p) => {
       if (fixedCategory && p.category !== fixedCategory) return false;
+      if (
+        !fixedCategory &&
+        activeSignatureEdit &&
+        !activeSignatureEdit.mappedCategories.includes(p.category)
+      ) {
+        return false;
+      }
       if (onlyNewArrivals && !p.isNewArrival) return false;
       if (onlyBestSellers && !p.isBestSeller) return false;
       return true;
     });
-  }, [products, fixedCategory, onlyNewArrivals, onlyBestSellers]);
+  }, [
+    products,
+    fixedCategory,
+    activeSignatureEdit,
+    onlyNewArrivals,
+    onlyBestSellers,
+  ]);
 
   const availableColors = useMemo(() => {
     const map = new Map<string, string>();
@@ -151,6 +171,7 @@ export function CatalogExplorer({
 
   const hasActiveFilters =
     Boolean(searchTerm.trim()) ||
+    Boolean(activeSignatureEdit) ||
     (!fixedCategory && selectedCategory !== 'all') ||
     selectedPriceRange !== 'all' ||
     selectedSize !== 'all' ||
@@ -172,7 +193,7 @@ export function CatalogExplorer({
       <div>
         <label
           htmlFor="catalog-search"
-          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5"
+          className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-purple mb-2.5"
         >
           Search Collection
         </label>
@@ -184,7 +205,7 @@ export function CatalogExplorer({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Name, fabric, SKU..."
-            className="w-full pl-9 pr-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none"
+            className="w-full pl-9 pr-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none"
           />
         </div>
       </div>
@@ -192,7 +213,7 @@ export function CatalogExplorer({
       {/* Category Filter */}
       {!fixedCategory && (
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-purple mb-2.5">
             Category
           </p>
           <div className="space-y-1.5">
@@ -201,7 +222,7 @@ export function CatalogExplorer({
               onClick={() => setSelectedCategory('all')}
               className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                 selectedCategory === 'all'
-                  ? 'bg-brand-burgundy text-brand-ivory font-medium border-l-2 border-brand-gold'
+                  ? 'bg-brand-purple text-brand-ivory font-medium border-l-2 border-brand-gold'
                   : 'text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
@@ -214,7 +235,7 @@ export function CatalogExplorer({
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                   selectedCategory === cat.slug
-                    ? 'bg-brand-burgundy text-brand-ivory font-medium border-l-2 border-brand-gold'
+                    ? 'bg-brand-purple text-brand-ivory font-medium border-l-2 border-brand-gold'
                     : 'text-brand-charcoal/80 hover:bg-brand-stone'
                 }`}
               >
@@ -227,7 +248,7 @@ export function CatalogExplorer({
 
       {/* Price Range Filter */}
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-purple mb-2.5">
           Price Range
         </p>
         <div className="space-y-1.5">
@@ -238,7 +259,7 @@ export function CatalogExplorer({
               onClick={() => setSelectedPriceRange(range.id)}
               className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                 selectedPriceRange === range.id
-                  ? 'bg-brand-burgundy text-brand-ivory font-medium border-l-2 border-brand-gold'
+                  ? 'bg-brand-purple text-brand-ivory font-medium border-l-2 border-brand-gold'
                   : 'text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
@@ -250,7 +271,7 @@ export function CatalogExplorer({
 
       {/* Size Filter */}
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-purple mb-2.5">
           Size
         </p>
         <div className="flex flex-wrap gap-2">
@@ -259,8 +280,8 @@ export function CatalogExplorer({
             onClick={() => setSelectedSize('all')}
             className={`px-3 py-1.5 text-xs border transition-colors ${
               selectedSize === 'all'
-                ? 'border-brand-burgundy bg-brand-burgundy text-brand-ivory ring-1 ring-brand-gold/50'
-                : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-burgundy'
+                ? 'border-brand-purple bg-brand-purple text-brand-ivory ring-1 ring-brand-gold/50'
+                : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-purple'
             }`}
           >
             All
@@ -272,8 +293,8 @@ export function CatalogExplorer({
               onClick={() => setSelectedSize(sz)}
               className={`px-3 py-1.5 text-xs border transition-colors ${
                 selectedSize === sz
-                  ? 'border-brand-burgundy bg-brand-burgundy text-brand-ivory ring-1 ring-brand-gold/50'
-                  : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-burgundy'
+                  ? 'border-brand-purple bg-brand-purple text-brand-ivory ring-1 ring-brand-gold/50'
+                  : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-purple'
               }`}
             >
               {sz}
@@ -284,7 +305,7 @@ export function CatalogExplorer({
 
       {/* Colour Filter */}
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-purple mb-2.5">
           Colour
         </p>
         <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -293,7 +314,7 @@ export function CatalogExplorer({
             onClick={() => setSelectedColor('all')}
             className={`w-full text-left px-3 py-1.5 text-xs border transition-colors ${
               selectedColor === 'all'
-                ? 'border-brand-burgundy bg-brand-burgundy text-brand-ivory'
+                ? 'border-brand-purple bg-brand-purple text-brand-ivory'
                 : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
             }`}
           >
@@ -306,7 +327,7 @@ export function CatalogExplorer({
               onClick={() => setSelectedColor(col.name)}
               className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-xs transition-colors ${
                 selectedColor === col.name
-                  ? 'bg-brand-burgundy text-brand-ivory font-medium'
+                  ? 'bg-brand-purple text-brand-ivory font-medium'
                   : 'text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
@@ -324,7 +345,7 @@ export function CatalogExplorer({
         <button
           type="button"
           onClick={handleClearFilters}
-          className="w-full py-2.5 border border-brand-burgundy text-xs font-medium uppercase tracking-[0.12em] text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+          className="w-full py-2.5 border border-brand-purple text-xs font-medium uppercase tracking-[0.12em] text-brand-purple hover:bg-brand-purple hover:text-brand-ivory transition-colors"
         >
           Clear All Filters
         </button>
@@ -337,15 +358,21 @@ export function CatalogExplorer({
       {/* Editorial Collection Header */}
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
-            {siteConfig.brandName} · Collection
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
+            {siteConfig.brandName} ·{' '}
+            {activeSignatureEdit ? activeSignatureEdit.subtitleBadge : 'Collection'}
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2 text-balance">
-            {title}
+            {activeSignatureEdit ? activeSignatureEdit.title : title}
           </h1>
           <p className="text-sm sm:text-base text-brand-charcoal/80 mt-3 max-w-2xl leading-relaxed">
-            {subtitle}
+            {activeSignatureEdit ? activeSignatureEdit.description : subtitle}
           </p>
+          {activeSignatureEdit && (
+            <p className="text-xs text-brand-purple/85 mt-3 max-w-2xl">
+              {activeSignatureEdit.curatorNote}
+            </p>
+          )}
         </div>
       </section>
 
@@ -358,7 +385,7 @@ export function CatalogExplorer({
               onClick={() => setMobileFiltersOpen(true)}
               className="lg:hidden inline-flex items-center gap-2 px-4 py-2 min-h-[40px] bg-brand-stone/60 border border-brand-gold/50 text-xs font-medium text-brand-charcoal"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-brand-burgundy" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-brand-purple" />
               <span>Filters</span>
             </button>
 
@@ -371,7 +398,7 @@ export function CatalogExplorer({
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="text-xs text-brand-burgundy underline underline-offset-4 hover:text-brand-charcoal"
+                className="text-xs text-brand-purple underline underline-offset-4 hover:text-brand-charcoal"
               >
                 Clear filters
               </button>
@@ -386,7 +413,7 @@ export function CatalogExplorer({
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="flex-1 sm:flex-none px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/25 focus:border-brand-burgundy text-xs sm:text-sm text-brand-charcoal focus:outline-none"
+              className="flex-1 sm:flex-none px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/25 focus:border-brand-purple text-xs sm:text-sm text-brand-charcoal focus:outline-none"
             >
               <option value="newest">Newest Arrivals</option>
               <option value="popular">Popularity</option>
@@ -415,7 +442,7 @@ export function CatalogExplorer({
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="mt-6 px-6 py-3 bg-brand-burgundy text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                  className="mt-6 px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
                 >
                   Clear All Filters
                 </button>
@@ -441,14 +468,14 @@ export function CatalogExplorer({
           />
           <aside className="relative w-[88vw] max-w-[320px] bg-brand-ivory text-brand-charcoal border-r border-brand-gold/40 h-full overflow-y-auto p-5 sm:p-6 z-10 shadow-2xl">
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-brand-stone">
-              <span className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-burgundy">
+              <span className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-purple">
                 Filter Products
               </span>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="w-10 h-10 flex items-center justify-center text-brand-burgundy -mr-1"
+                className="w-10 h-10 flex items-center justify-center text-brand-purple -mr-1"
               >
                 <X className="w-5 h-5" />
               </button>

@@ -16,14 +16,14 @@ export function AboutPage() {
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           <div className="lg:col-span-6">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-brand-burgundy font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-brand-purple font-semibold">
               Our Brand Story · {siteConfig.tagline}
             </p>
             <h1 className="font-editorial text-3xl sm:text-5xl lg:text-6xl font-medium text-brand-charcoal mt-3 leading-[1.08] text-balance">
               Introducing {siteConfig.brandName}
             </h1>
             <p className="text-base text-brand-charcoal/80 mt-5 leading-relaxed">
-              {siteConfig.brandName} was founded as a calm alternative to fast, disposable fashion. We design contemporary Indian and everyday silhouettes—kurtis, fluid dresses, stonewashed linen co-ord sets, and tailored separates—crafted to move gracefully through real days.
+              {siteConfig.brandName} is a contemporary Indian womenswear label defined by poised proportions and quiet luxury. Across Farshi suits, workwear sarees, cotton sarees, and kurtis / fusion separates, every silhouette is tailored to move gracefully through modern days and celebration evenings.
             </p>
             <p className="text-xs text-brand-charcoal/65 mt-4">
               Editable brand copy — tailor these studio notes to match your founder story before launch.
@@ -45,26 +45,26 @@ export function AboutPage() {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
           <div className="space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
               01 · Brand Philosophy
             </p>
             <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
               Your Style, Your Story.
             </h2>
             <p className="text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
-              We believe clothing should support the rhythm of your life rather than overpower it. At {siteConfig.brandName}, every silhouette begins with climate-appropriate natural textiles—60s cambric cotton, washed European flax linen, Chanderi cotton-silk, and organic modal knits—balanced with quiet, enduring proportions.
+              We believe clothing should support the rhythm of your life rather than overpower it. At {siteConfig.brandName}, every silhouette begins with climate-appropriate textiles—60s cambric cotton, washed flax linen, Chanderi cotton-silk, and modal knits—balanced with quiet, enduring proportions.
             </p>
           </div>
 
           <div className="space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
               02 · Our Mission
             </p>
             <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
               Thoughtful Small-Batch Craft
             </h2>
             <p className="text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
-              Instead of overproducing seasonal excess, {siteConfig.brandName} releases focused, wearable capsules in considered colourways. Each garment goes through fit trials across Indian body proportions—with functional side pockets, reinforced French seams, and soft breathable linings.
+              Instead of overproducing seasonal excess, {siteConfig.brandName} releases focused, wearable capsules in considered colourways. Each garment goes through fit trials across Indian body proportions—with functional side pockets, reinforced seams, and soft breathable linings.
             </p>
           </div>
         </div>
@@ -77,7 +77,7 @@ export function AboutPage() {
             <div className="aspect-[3/4] overflow-hidden bg-brand-ivory border border-brand-gold/35">
               <img
                 src={CATEGORY_IMAGES.kurtis}
-                alt="Hand-block printed cotton kurti craftsmanship"
+                alt="Printed cotton kurti tailoring"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top"
               />
@@ -93,7 +93,7 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-7 lg:pl-8 space-y-6">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-semibold">
               03 · Commitment to Quality
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-medium text-brand-charcoal">
@@ -124,7 +124,7 @@ export function AboutPage() {
                 },
               ].map((item) => (
                 <li key={item.title} className="flex items-start gap-3.5">
-                  <span className="w-6 h-6 bg-brand-burgundy text-brand-ivory border border-brand-gold/50 flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 bg-brand-purple text-brand-ivory border border-brand-gold/50 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5 text-brand-gold" />
                   </span>
                   <div>
@@ -138,14 +138,14 @@ export function AboutPage() {
             <div className="pt-4 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Link
                 to="/shop"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
               >
                 <span>Explore Collection</span>
                 <ArrowRight className="w-4 h-4 shrink-0 text-brand-gold" />
               </Link>
               <Link
                 to="/contact"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-brand-burgundy text-brand-burgundy text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
               >
                 <span>Visit &amp; Contact Studio</span>
               </Link>

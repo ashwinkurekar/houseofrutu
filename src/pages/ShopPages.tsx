@@ -28,7 +28,7 @@ export function NewArrivalsPage() {
       />
       <CatalogExplorer
         title="New Arrivals"
-        subtitle="Fresh seasonal releases across hand-block kurtis, tailored dresses, and stonewashed linen co-ord sets."
+        subtitle="Fresh seasonal releases across tailored kurtis, fluid dresses, and stonewashed linen co-ord sets."
         onlyNewArrivals
         defaultSort="newest"
       />

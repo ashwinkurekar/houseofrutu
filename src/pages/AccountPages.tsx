@@ -22,6 +22,7 @@ import {
   fetchCustomerOrders,
   saveCustomerAddress,
 } from '@/src/services/storefrontService';
+import { ORDER_STATUS_MESSAGES } from '@/src/services/brandTemplates';
 import { buildSupportWhatsAppUrl } from '@/src/services/whatsappService';
 import { OrderRecord, SavedAddress } from '@/src/types/store';
 
@@ -70,7 +71,7 @@ export function LoginPage() {
       <PageMeta title={`Sign In — ${siteConfig.brandName}`} />
       <div className="max-w-md mx-auto bg-brand-stone/45 border border-brand-gold/40 p-5 sm:p-10 space-y-6">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             {siteConfig.brandName}
           </p>
           <h1 className="font-editorial text-3xl font-medium text-brand-charcoal mt-1">
@@ -86,7 +87,7 @@ export function LoginPage() {
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-brand-burgundy mb-1">
+            <label className="block text-xs font-medium text-brand-purple mb-1">
               Email Address
             </label>
             <input
@@ -94,16 +95,16 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm focus:outline-none"
             />
           </div>
 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-              <label className="text-xs font-medium text-brand-burgundy">Password</label>
+              <label className="text-xs font-medium text-brand-purple">Password</label>
               <Link
                 to="/forgot-password"
-                className="text-xs text-brand-charcoal/70 hover:text-brand-burgundy underline underline-offset-4"
+                className="text-xs text-brand-charcoal/70 hover:text-brand-purple underline underline-offset-4"
               >
                 Forgot password?
               </Link>
@@ -113,12 +114,12 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm focus:outline-none"
             />
           </div>
 
           {errorMsg && (
-            <p className="p-3 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
+            <p className="p-3 bg-brand-purple/8 border border-brand-purple/40 text-xs text-brand-purple">
               {errorMsg}
             </p>
           )}
@@ -126,7 +127,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[46px] py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover disabled:opacity-60 transition-colors"
+            className="w-full min-h-[46px] py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover disabled:opacity-60 transition-colors"
           >
             {submitting ? 'Signing In...' : 'Sign In'}
           </button>
@@ -136,7 +137,7 @@ export function LoginPage() {
           <span>New to {siteConfig.brandName}?</span>
           <Link
             to={`/register${redirectTo !== '/account' ? `?redirect=${encodeURIComponent(redirectTo)}` : ''}`}
-            className="font-semibold text-brand-burgundy underline underline-offset-4"
+            className="font-semibold text-brand-purple underline underline-offset-4"
           >
             Create an Account
           </Link>
@@ -200,7 +201,7 @@ export function RegisterPage() {
       <PageMeta title={`Create Account — ${siteConfig.brandName}`} />
       <div className="max-w-md mx-auto bg-brand-stone/45 border border-brand-gold/40 p-5 sm:p-10 space-y-6">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             {siteConfig.brandName}
           </p>
           <h1 className="font-editorial text-3xl font-medium text-brand-charcoal mt-1">
@@ -210,7 +211,7 @@ export function RegisterPage() {
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-brand-burgundy mb-1">
+            <label className="block text-xs font-medium text-brand-purple mb-1">
               Full Name
             </label>
             <input
@@ -218,12 +219,12 @@ export function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your full name"
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-brand-burgundy mb-1">
+            <label className="block text-xs font-medium text-brand-purple mb-1">
               Email Address
             </label>
             <input
@@ -231,12 +232,12 @@ export function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-brand-burgundy mb-1">
+            <label className="block text-xs font-medium text-brand-purple mb-1">
               Password (minimum 6 characters)
             </label>
             <input
@@ -244,12 +245,12 @@ export function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a secure password"
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm focus:outline-none"
             />
           </div>
 
           {errorMsg && (
-            <p className="p-3 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
+            <p className="p-3 bg-brand-purple/8 border border-brand-purple/40 text-xs text-brand-purple">
               {errorMsg}
             </p>
           )}
@@ -262,7 +263,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[46px] py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover disabled:opacity-60 transition-colors"
+            className="w-full min-h-[46px] py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover disabled:opacity-60 transition-colors"
           >
             {submitting ? 'Creating Account...' : 'Create Account'}
           </button>
@@ -270,7 +271,7 @@ export function RegisterPage() {
 
         <div className="pt-4 border-t border-brand-stone flex flex-wrap items-center justify-between gap-2 text-xs text-brand-charcoal/80">
           <span>Already have an account?</span>
-          <Link to="/login" className="font-semibold text-brand-burgundy underline underline-offset-4">
+          <Link to="/login" className="font-semibold text-brand-purple underline underline-offset-4">
             Sign In
           </Link>
         </div>
@@ -315,7 +316,7 @@ export function ForgotPasswordPage() {
       <PageMeta title={`Reset Password — ${siteConfig.brandName}`} />
       <div className="max-w-md mx-auto bg-brand-stone/45 border border-brand-gold/40 p-5 sm:p-10 space-y-6">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             {siteConfig.brandName}
           </p>
           <h1 className="font-editorial text-3xl font-medium text-brand-charcoal mt-1">
@@ -328,7 +329,7 @@ export function ForgotPasswordPage() {
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-brand-burgundy mb-1">
+            <label className="block text-xs font-medium text-brand-purple mb-1">
               Registered Email Address
             </label>
             <input
@@ -336,12 +337,12 @@ export function ForgotPasswordPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy text-sm focus:outline-none"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm focus:outline-none"
             />
           </div>
 
           {errorMsg && (
-            <p className="p-3 bg-brand-burgundy/8 border border-brand-burgundy/40 text-xs text-brand-burgundy">
+            <p className="p-3 bg-brand-purple/8 border border-brand-purple/40 text-xs text-brand-purple">
               {errorMsg}
             </p>
           )}
@@ -354,14 +355,14 @@ export function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-[46px] py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover disabled:opacity-60 transition-colors"
+            className="w-full min-h-[46px] py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover disabled:opacity-60 transition-colors"
           >
             {submitting ? 'Sending Link...' : 'Send Reset Link'}
           </button>
         </form>
 
         <div className="pt-4 border-t border-brand-stone text-xs">
-          <Link to="/login" className="font-semibold text-brand-burgundy underline underline-offset-4">
+          <Link to="/login" className="font-semibold text-brand-purple underline underline-offset-4">
             Back to Sign In
           </Link>
         </div>
@@ -408,32 +409,32 @@ export function ResetPasswordPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-brand-burgundy mb-1">
+            <label className="block text-xs font-medium text-brand-purple mb-1">
               New Password
             </label>
             <input
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-brand-burgundy mb-1">
+            <label className="block text-xs font-medium text-brand-purple mb-1">
               Confirm Password
             </label>
             <input
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-burgundy focus:outline-none text-sm"
+              className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm"
             />
           </div>
-          {errorMsg && <p className="text-xs text-brand-burgundy">{errorMsg}</p>}
+          {errorMsg && <p className="text-xs text-brand-purple">{errorMsg}</p>}
           {doneMsg && <p className="text-xs text-[#3C6E47]">{doneMsg}</p>}
           <button
             type="submit"
-            className="w-full min-h-[46px] py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+            className="w-full min-h-[46px] py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
           >
             Update Password
           </button>
@@ -561,7 +562,7 @@ export function MyAccountPage() {
         <section className="bg-brand-stone border-b border-brand-gold/30">
           <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
                 Customer Portal · {siteConfig.brandName}
               </p>
               <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-1.5">
@@ -571,13 +572,13 @@ export function MyAccountPage() {
             <div className="flex items-center gap-3">
               <Link
                 to="/login"
-                className="px-5 py-2.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-burgundy-hover transition-colors"
+                className="px-5 py-2.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="px-5 py-2.5 border border-brand-burgundy text-brand-burgundy bg-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                className="px-5 py-2.5 border border-brand-purple text-brand-purple bg-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple hover:text-brand-ivory transition-colors"
               >
                 Register
               </Link>
@@ -588,32 +589,32 @@ export function MyAccountPage() {
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link
             to="/cart"
-            className="p-6 bg-brand-stone border border-brand-gold/40 hover:border-brand-burgundy transition-colors space-y-2 block"
+            className="p-6 bg-brand-stone border border-brand-gold/40 hover:border-brand-purple transition-colors space-y-2 block"
           >
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
               <ShoppingBag className="w-4 h-4 text-brand-gold" />
               <span>Shopping Bag</span>
             </div>
             <p className="text-lg font-medium text-brand-charcoal tabular-nums">
               {itemCount} {itemCount === 1 ? 'Item' : 'Items'} · {formatINR(estimatedTotal)}
             </p>
-            <p className="text-xs text-brand-burgundy underline underline-offset-4">
+            <p className="text-xs text-brand-purple underline underline-offset-4">
               Review Cart &amp; Proceed to Checkout
             </p>
           </Link>
 
           <Link
             to="/wishlist"
-            className="p-6 bg-brand-stone border border-brand-gold/40 hover:border-brand-burgundy transition-colors space-y-2 block"
+            className="p-6 bg-brand-stone border border-brand-gold/40 hover:border-brand-purple transition-colors space-y-2 block"
           >
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
               <Heart className="w-4 h-4 text-brand-gold" />
               <span>Saved Wishlist</span>
             </div>
             <p className="text-lg font-medium text-brand-charcoal tabular-nums">
               {wishlistCount} {wishlistCount === 1 ? 'Piece' : 'Pieces'} Saved
             </p>
-            <p className="text-xs text-brand-burgundy underline underline-offset-4">
+            <p className="text-xs text-brand-purple underline underline-offset-4">
               Open Wishlist
             </p>
           </Link>
@@ -629,7 +630,7 @@ export function MyAccountPage() {
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
               Welcome Back · {siteConfig.brandName}
             </p>
             <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-1.5">
@@ -642,7 +643,7 @@ export function MyAccountPage() {
             {isAdmin && (
               <Link
                 to="/admin"
-                className="px-4 py-2.5 min-h-[40px] inline-flex items-center justify-center border border-brand-burgundy text-brand-burgundy text-xs font-semibold uppercase tracking-[0.12em] bg-brand-ivory hover:bg-brand-burgundy hover:text-brand-ivory transition-colors"
+                className="px-4 py-2.5 min-h-[40px] inline-flex items-center justify-center border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.12em] bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
               >
                 Admin Dashboard
               </Link>
@@ -650,7 +651,7 @@ export function MyAccountPage() {
             <button
               type="button"
               onClick={() => void signOut()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-burgundy-hover transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover transition-colors"
             >
               <LogOut className="w-3.5 h-3.5 text-brand-gold" />
               <span>Sign Out</span>
@@ -675,8 +676,8 @@ export function MyAccountPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] flex-1 sm:flex-none text-xs font-medium border transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-brand-burgundy text-brand-ivory border-brand-burgundy ring-1 ring-brand-gold/50'
-                    : 'bg-brand-stone/50 text-brand-charcoal/80 border-brand-stone hover:border-brand-burgundy'
+                    ? 'bg-brand-purple text-brand-ivory border-brand-purple ring-1 ring-brand-gold/50'
+                    : 'bg-brand-stone/50 text-brand-charcoal/80 border-brand-stone hover:border-brand-purple'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -703,7 +704,7 @@ export function MyAccountPage() {
                 </p>
                 <Link
                   to="/shop"
-                  className="inline-block mt-2 px-6 py-3 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                  className="inline-block mt-2 px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
                 >
                   Explore Storefront
                 </Link>
@@ -725,11 +726,21 @@ export function MyAccountPage() {
                         {formatINR(ord.totalAmount)}
                       </p>
                       <p className="text-brand-charcoal/80">
-                        Status: <strong className="capitalize text-brand-burgundy">{ord.orderStatus.replace('_', ' ')}</strong> · Payment:{' '}
-                        <strong className="capitalize">{ord.paymentStatus}</strong>
+                        Status:{' '}
+                        <strong className="text-brand-purple">
+                          {ORDER_STATUS_MESSAGES[ord.orderStatus]?.label ||
+                            ord.orderStatus.replace('_', ' ')}
+                        </strong>{' '}
+                        · Payment: <strong className="capitalize">{ord.paymentStatus}</strong>
                       </p>
                     </div>
                   </div>
+
+                  {ORDER_STATUS_MESSAGES[ord.orderStatus]?.note && (
+                    <p className="text-xs text-brand-charcoal/80 bg-brand-ivory/80 border border-brand-gold/30 p-3">
+                      {ORDER_STATUS_MESSAGES[ord.orderStatus].note}
+                    </p>
+                  )}
 
                   {ord.trackingNumber && (
                     <div className="p-3 bg-brand-stone text-xs text-brand-charcoal break-all sm:break-normal border border-brand-gold/30">
@@ -775,7 +786,7 @@ export function MyAccountPage() {
               <button
                 type="button"
                 onClick={() => setShowAddAddress((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-brand-burgundy text-brand-ivory text-xs font-medium hover:bg-brand-burgundy-hover transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] bg-brand-purple text-brand-ivory text-xs font-medium hover:bg-brand-purple-hover transition-colors"
               >
                 <Plus className="w-3.5 h-3.5 text-brand-gold" />
                 <span>Add Address</span>
@@ -793,21 +804,21 @@ export function MyAccountPage() {
                     value={addrLabel}
                     onChange={(e) => setAddrLabel(e.target.value)}
                     placeholder="Label (Home/Work)"
-                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
                   />
                   <input
                     type="text"
                     value={addrName}
                     onChange={(e) => setAddrName(e.target.value)}
                     placeholder="Recipient Name"
-                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
                   />
                   <input
                     type="tel"
                     value={addrPhone}
                     onChange={(e) => setAddrPhone(e.target.value)}
                     placeholder="Mobile Number"
-                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
                   />
                 </div>
                 <input
@@ -815,7 +826,7 @@ export function MyAccountPage() {
                   value={addrLine1}
                   onChange={(e) => setAddrLine1(e.target.value)}
                   placeholder="Street Address, Flat/House No."
-                  className="w-full min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                  className="w-full min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <input
@@ -823,14 +834,14 @@ export function MyAccountPage() {
                     value={addrCity}
                     onChange={(e) => setAddrCity(e.target.value)}
                     placeholder="City"
-                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
                   />
                   <input
                     type="text"
                     value={addrState}
                     onChange={(e) => setAddrState(e.target.value)}
                     placeholder="State"
-                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
                   />
                   <input
                     type="text"
@@ -838,13 +849,13 @@ export function MyAccountPage() {
                     value={addrPin}
                     onChange={(e) => setAddrPin(e.target.value)}
                     placeholder="6-digit PIN"
-                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm tabular-nums focus:border-brand-burgundy focus:outline-none"
+                    className="min-h-[42px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-sm tabular-nums focus:border-brand-purple focus:outline-none"
                   />
                 </div>
-                {addrError && <p className="text-xs text-brand-burgundy">{addrError}</p>}
+                {addrError && <p className="text-xs text-brand-purple">{addrError}</p>}
                 <button
                   type="submit"
-                  className="min-h-[42px] px-5 py-2.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-burgundy-hover transition-colors"
+                  className="min-h-[42px] px-5 py-2.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover transition-colors"
                 >
                   Save Address
                 </button>
@@ -870,7 +881,7 @@ export function MyAccountPage() {
                     type="button"
                     onClick={() => void handleRemoveAddress(addr.id)}
                     aria-label="Delete address"
-                    className="w-9 h-9 flex items-center justify-center text-brand-charcoal/55 hover:text-brand-burgundy shrink-0"
+                    className="w-9 h-9 flex items-center justify-center text-brand-charcoal/55 hover:text-brand-purple shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -890,18 +901,18 @@ export function MyAccountPage() {
               Profile Information
             </h2>
             <div>
-              <label className="block text-xs font-medium text-brand-burgundy mb-1">
+              <label className="block text-xs font-medium text-brand-purple mb-1">
                 Full Name
               </label>
               <input
                 type="text"
                 value={fullNameInput}
                 onChange={(e) => setFullNameInput(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-brand-burgundy mb-1">
+              <label className="block text-xs font-medium text-brand-purple mb-1">
                 Mobile Phone
               </label>
               <input
@@ -909,15 +920,15 @@ export function MyAccountPage() {
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
                 placeholder="+91 ..."
-                className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-burgundy focus:outline-none"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-brand-ivory border border-brand-charcoal/20 text-sm focus:border-brand-purple focus:outline-none"
               />
             </div>
             {profileStatus && (
-              <p className="text-xs font-medium text-brand-burgundy">{profileStatus}</p>
+              <p className="text-xs font-medium text-brand-purple">{profileStatus}</p>
             )}
             <button
               type="submit"
-              className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
             >
               Save Profile
             </button>
@@ -940,7 +951,7 @@ export function MyAccountPage() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 hover:bg-brand-burgundy-hover transition-colors"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 hover:bg-brand-purple-hover transition-colors"
           >
             <MessageCircle className="w-4 h-4 shrink-0 text-brand-gold" />
             <span>WhatsApp Support</span>

@@ -8,9 +8,55 @@ import {
   OrderStatus,
   Product,
   ProductColorOption,
+  ProductReviewRecord,
   SavedAddress,
   StockStatus,
 } from '@/src/types/store';
+
+const EXTENDED_SPECS_CACHE_KEY = 'houseofrutu_extended_product_specs_v1';
+
+interface ExtendedProductSpecs {
+  fitDetails?: string;
+  designDetails?: string;
+  fabricStory?: string;
+  sizeMeasurements?: string;
+  sizeInventory?: Record<string, number>;
+}
+
+function readExtendedSpecsCache(): Record<string, ExtendedProductSpecs> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(EXTENDED_SPECS_CACHE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, ExtendedProductSpecs>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeExtendedSpecsCache(key: string, specs: ExtendedProductSpecs): void {
+  if (typeof window === 'undefined' || !key) return;
+  try {
+    const all = readExtendedSpecsCache();
+    all[key] = specs;
+    window.localStorage.setItem(EXTENDED_SPECS_CACHE_KEY, JSON.stringify(all));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function parseSizeInventory(raw: unknown): Record<string, number> | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const result: Record<string, number> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const num = Number(v);
+    if (k.trim() && Number.isFinite(num) && num >= 0) {
+      result[k.trim()] = Math.round(num);
+    }
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
+}
 
 export function isMissingRelationError(
   err: { code?: string; message?: string } | null
@@ -107,9 +153,17 @@ function mapProductRow(row: Record<string, unknown>): Product {
   const rawFocal = row.image_focal_position
     ? String(row.image_focal_position).trim()
     : '';
+  const idStr = String(row.id);
+  const cachedSpecs = readExtendedSpecsCache()[idStr];
+
+  const dbFitDetails = row.fit_details ? String(row.fit_details).trim() : '';
+  const dbDesignDetails = row.design_details ? String(row.design_details).trim() : '';
+  const dbFabricStory = row.fabric_story ? String(row.fabric_story).trim() : '';
+  const dbSizeMeasurements = row.size_measurements ? String(row.size_measurements).trim() : '';
+  const dbSizeInventory = parseSizeInventory(row.size_inventory);
 
   return {
-    id: String(row.id),
+    id: idStr,
     sku: String(row.sku ?? ''),
     slug: String(row.slug ?? ''),
     name: String(row.name ?? ''),
@@ -120,15 +174,13 @@ function mapProductRow(row: Record<string, unknown>): Product {
     originalPrice: normalizedOriginal,
     discountPercent: computedDiscount > 0 ? computedDiscount : undefined,
     description: String(row.description ?? ''),
-    fabric: String(row.fabric ?? '100% Natural Breathable Weave'),
-    careInstructions: String(
-      row.care_instructions ?? 'Cold gentle hand wash separately.'
-    ),
+    fabric: String(row.fabric ?? ''),
+    careInstructions: String(row.care_instructions ?? ''),
     sizes: rawSizes,
     colors: rawColors,
     stockStatus,
     stockCount,
-    rating: Math.min(5, Math.max(0, Number(row.rating ?? 4.8))),
+    rating: Math.min(5, Math.max(0, Number(row.rating ?? 0))),
     reviewCount: Math.max(0, Number(row.review_count ?? 0)),
     isNewArrival: Boolean(row.is_new_arrival),
     isBestSeller: Boolean(row.is_best_seller),
@@ -142,6 +194,11 @@ function mapProductRow(row: Record<string, unknown>): Product {
     primaryImage,
     imageUrls,
     imageFocalPosition: rawFocal || 'object-center',
+    fitDetails: dbFitDetails || cachedSpecs?.fitDetails || undefined,
+    designDetails: dbDesignDetails || cachedSpecs?.designDetails || undefined,
+    fabricStory: dbFabricStory || cachedSpecs?.fabricStory || undefined,
+    sizeMeasurements: dbSizeMeasurements || cachedSpecs?.sizeMeasurements || undefined,
+    sizeInventory: dbSizeInventory ?? cachedSpecs?.sizeInventory,
     silhouette:
       (row.silhouette as Product['silhouette']) ||
       (category === 'dresses'
@@ -156,7 +213,7 @@ function mapProductRow(row: Record<string, unknown>): Product {
                 ? 'accessory-scarf'
                 : 'kurti-straight'),
     patternType: (row.pattern_type as Product['patternType']) || 'solid',
-    accentHex: row.accent_hex ? String(row.accent_hex) : rawColors[0]?.hex || '#8C5A3C',
+    accentHex: row.accent_hex ? String(row.accent_hex) : rawColors[0]?.hex || '#36013F',
   };
 }
 
@@ -379,6 +436,16 @@ export async function upsertAdminProductInSupabase(
     accent_hex: product.accentHex ?? product.colors[0]?.hex ?? '#8C5A3C',
   };
 
+  const extendedSpecs: ExtendedProductSpecs = {
+    fitDetails: product.fitDetails?.trim() || undefined,
+    designDetails: product.designDetails?.trim() || undefined,
+    fabricStory: product.fabricStory?.trim() || undefined,
+    sizeMeasurements: product.sizeMeasurements?.trim() || undefined,
+    sizeInventory: product.sizeInventory,
+  };
+
+  let savedRow: Record<string, unknown> | null = null;
+
   if (isNew) {
     const { data, error } = await client
       .from('products')
@@ -392,26 +459,58 @@ export async function upsertAdminProductInSupabase(
       }
       return { error: error.message };
     }
-    return { product: mapProductRow(data as Record<string, unknown>) };
-  }
+    savedRow = data as Record<string, unknown>;
+  } else {
+    const { data, error } = await client
+      .from('products')
+      .update({
+        ...payload,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', product.id)
+      .select('*, categories(slug, name)')
+      .single();
 
-  const { data, error } = await client
-    .from('products')
-    .update({
-      ...payload,
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', product.id)
-    .select('*, categories(slug, name)')
-    .single();
-
-  if (error) {
-    if (isMissingRelationError(error)) {
-      return { missingTables: true, error: 'Products table not created yet.' };
+    if (error) {
+      if (isMissingRelationError(error)) {
+        return { missingTables: true, error: 'Products table not created yet.' };
+      }
+      return { error: error.message };
     }
-    return { error: error.message };
+    savedRow = data as Record<string, unknown>;
   }
-  return { product: mapProductRow(data as Record<string, unknown>) };
+
+  const savedId = String(savedRow.id);
+  writeExtendedSpecsCache(savedId, extendedSpecs);
+
+  // Attempt persisting optional extended atelier fields when those columns exist in Supabase
+  const hasExtendedData = Boolean(
+    extendedSpecs.fitDetails ||
+      extendedSpecs.designDetails ||
+      extendedSpecs.fabricStory ||
+      extendedSpecs.sizeMeasurements ||
+      extendedSpecs.sizeInventory
+  );
+  if (hasExtendedData) {
+    const { data: extData, error: extErr } = await client
+      .from('products')
+      .update({
+        fit_details: extendedSpecs.fitDetails ?? null,
+        design_details: extendedSpecs.designDetails ?? null,
+        fabric_story: extendedSpecs.fabricStory ?? null,
+        size_measurements: extendedSpecs.sizeMeasurements ?? null,
+        size_inventory: extendedSpecs.sizeInventory ?? null,
+      })
+      .eq('id', savedId)
+      .select('*, categories(slug, name)')
+      .single();
+
+    if (!extErr && extData) {
+      savedRow = extData as Record<string, unknown>;
+    }
+  }
+
+  return { product: mapProductRow(savedRow) };
 }
 
 export async function deleteAdminProductInSupabase(
@@ -774,3 +873,187 @@ export async function uploadProductImageToStorage(
   const { data } = client.storage.from('product-images').getPublicUrl(filePath);
   return { publicUrl: data.publicUrl };
 }
+
+function mapReviewRow(row: Record<string, unknown>): ProductReviewRecord {
+  return {
+    id: String(row.id),
+    productId: String(row.product_id),
+    userId: String(row.user_id),
+    reviewerName: String(row.reviewer_name || 'Verified Customer'),
+    rating: Math.min(5, Math.max(1, Number(row.rating ?? 5))),
+    title: String(row.title ?? ''),
+    comment: String(row.comment ?? ''),
+    isVerifiedBuyer: Boolean(row.is_verified_buyer),
+    isApproved: row.is_approved === undefined ? true : Boolean(row.is_approved),
+    createdAt: String(row.created_at ?? new Date().toISOString()).slice(0, 10),
+  };
+}
+
+export async function fetchProductReviews(productId: string): Promise<{
+  reviews: ProductReviewRecord[];
+  tablesReady: boolean;
+}> {
+  const client = await ensureSupabaseClient();
+  if (!client) return { reviews: [], tablesReady: false };
+
+  const { data, error } = await client
+    .from('product_reviews')
+    .select('*')
+    .eq('product_id', productId)
+    .eq('is_approved', true)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    if (isMissingRelationError(error)) {
+      return { reviews: [], tablesReady: false };
+    }
+    return { reviews: [], tablesReady: false };
+  }
+
+  return {
+    tablesReady: true,
+    reviews: (data ?? []).map((row) => mapReviewRow(row as Record<string, unknown>)),
+  };
+}
+
+export async function fetchRecentApprovedReviews(limit = 3): Promise<{
+  reviews: Array<ProductReviewRecord & { productName?: string }>;
+  tablesReady: boolean;
+}> {
+  const client = await ensureSupabaseClient();
+  if (!client) return { reviews: [], tablesReady: false };
+
+  const { data, error } = await client
+    .from('product_reviews')
+    .select('*, products(name)')
+    .eq('is_approved', true)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    return { reviews: [], tablesReady: false };
+  }
+
+  return {
+    tablesReady: true,
+    reviews: (data ?? []).map((row) => {
+      const rec = row as Record<string, unknown>;
+      const prodRel = rec.products as { name?: string } | null;
+      return {
+        ...mapReviewRow(rec),
+        productName: prodRel?.name ? String(prodRel.name) : undefined,
+      };
+    }),
+  };
+}
+
+export async function fetchAdminProductReviews(): Promise<{
+  reviews: Array<ProductReviewRecord & { productName?: string }>;
+  tablesReady: boolean;
+}> {
+  const client = await ensureSupabaseClient();
+  if (!client) return { reviews: [], tablesReady: false };
+
+  const { data, error } = await client
+    .from('product_reviews')
+    .select('*, products(name)')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    return { reviews: [], tablesReady: false };
+  }
+
+  return {
+    tablesReady: true,
+    reviews: (data ?? []).map((row) => {
+      const rec = row as Record<string, unknown>;
+      const prodRel = rec.products as { name?: string } | null;
+      return {
+        ...mapReviewRow(rec),
+        productName: prodRel?.name ? String(prodRel.name) : undefined,
+      };
+    }),
+  };
+}
+
+export async function submitProductReview(input: {
+  productId: string;
+  userId: string;
+  reviewerName: string;
+  rating: number;
+  title: string;
+  comment: string;
+}): Promise<{ review?: ProductReviewRecord; error?: string; missingTable?: boolean }> {
+  const client = await ensureSupabaseClient();
+  if (!client) return { error: 'Supabase is not configured.' };
+
+  // Check if the authenticated customer actually purchased this item
+  let isVerifiedBuyer = false;
+  try {
+    const { data: userOrders } = await client
+      .from('orders')
+      .select('id, payment_status, order_items(product_id)')
+      .eq('user_id', input.userId)
+      .eq('payment_status', 'paid');
+
+    if (Array.isArray(userOrders)) {
+      isVerifiedBuyer = userOrders.some((ord) => {
+        const items = (ord as { order_items?: Array<{ product_id?: string }> }).order_items;
+        return Array.isArray(items) && items.some((it) => it.product_id === input.productId);
+      });
+    }
+  } catch {
+    isVerifiedBuyer = false;
+  }
+
+  const { data, error } = await client
+    .from('product_reviews')
+    .insert({
+      product_id: input.productId,
+      user_id: input.userId,
+      reviewer_name: input.reviewerName.trim(),
+      rating: Math.min(5, Math.max(1, Math.round(input.rating))),
+      title: input.title.trim(),
+      comment: input.comment.trim(),
+      is_verified_buyer: isVerifiedBuyer,
+      is_approved: false,
+    })
+    .select('*')
+    .single();
+
+  if (error) {
+    if (isMissingRelationError(error)) {
+      return {
+        missingTable: true,
+        error:
+          'Customer reviews table (product_reviews) has not been created in Supabase yet.',
+      };
+    }
+    return { error: error.message };
+  }
+
+  return { review: mapReviewRow(data as Record<string, unknown>) };
+}
+
+export async function updateAdminReviewApproval(
+  reviewId: string,
+  isApproved: boolean
+): Promise<{ error?: string }> {
+  const client = await ensureSupabaseClient();
+  if (!client) return { error: 'Supabase is not configured.' };
+  const { error } = await client
+    .from('product_reviews')
+    .update({ is_approved: isApproved })
+    .eq('id', reviewId);
+  return error ? { error: error.message } : {};
+}
+
+export async function deleteAdminReview(
+  reviewId: string
+): Promise<{ error?: string }> {
+  const client = await ensureSupabaseClient();
+  if (!client) return { error: 'Supabase is not configured.' };
+  const { error } = await client.from('product_reviews').delete().eq('id', reviewId);
+  return error ? { error: error.message } : {};
+}
+

@@ -15,13 +15,13 @@ export function Footer() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h3 className="text-sm font-medium text-brand-charcoal">Order Support</h3>
-                  <p className="text-xs text-brand-burgundy mt-1">{siteConfig.contact.businessHours}</p>
+                  <p className="text-xs text-brand-purple mt-1">{siteConfig.contact.businessHours}</p>
                 </div>
                 <a
                   href={buildSupportWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand-ivory border border-brand-gold/50 hover:border-brand-burgundy text-xs font-medium text-brand-burgundy transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand-ivory border border-brand-gold/50 hover:border-brand-purple text-xs font-medium text-brand-purple transition-colors whitespace-nowrap shrink-0"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-brand-gold" />
                   <span>Chat</span>
@@ -31,10 +31,10 @@ export function Footer() {
 
             <div>
               <h3 className="text-sm font-medium text-brand-charcoal">Contact Support</h3>
-              <p className="text-xs text-brand-burgundy mt-1">{siteConfig.contact.responseWindow}</p>
+              <p className="text-xs text-brand-purple mt-1">{siteConfig.contact.responseWindow}</p>
               <a
                 href={`mailto:${siteConfig.contact.supportEmail}`}
-                className="inline-block max-w-full break-all sm:break-normal mt-2.5 px-3.5 py-2 bg-brand-ivory border border-brand-gold/50 hover:border-brand-burgundy text-xs text-brand-charcoal/80 hover:text-brand-burgundy transition-colors"
+                className="inline-block max-w-full break-all sm:break-normal mt-2.5 px-3.5 py-2 bg-brand-ivory border border-brand-gold/50 hover:border-brand-purple text-xs text-brand-charcoal/80 hover:text-brand-purple transition-colors"
               >
                 {siteConfig.contact.supportEmail}
               </a>
@@ -48,27 +48,27 @@ export function Footer() {
                 <h3 className="text-sm font-medium text-brand-charcoal">Return / Exchange Request</h3>
                 <Link
                   to="/return-policy"
-                  className="text-xs text-brand-burgundy hover:underline mt-1 inline-block"
+                  className="text-xs text-brand-purple hover:underline mt-1 inline-block"
                 >
-                  Return &amp; Exchange Policy
+                  Returns &amp; Refund Policy
                 </Link>
               </div>
               <Link
                 to="/contact"
-                className="px-3.5 py-2 bg-brand-ivory border border-brand-gold/50 hover:border-brand-burgundy text-xs font-medium text-brand-burgundy transition-colors whitespace-nowrap shrink-0"
+                className="px-3.5 py-2 bg-brand-ivory border border-brand-gold/50 hover:border-brand-purple text-xs font-medium text-brand-purple transition-colors whitespace-nowrap shrink-0"
               >
                 Submit Request
               </Link>
             </div>
 
             <div className="flex flex-col gap-2 text-sm text-brand-charcoal/80">
-              <Link to="/size-guide" className="hover:text-brand-burgundy transition-colors">
+              <Link to="/size-guide" className="hover:text-brand-purple transition-colors">
                 Size Guide &amp; Fit Notes
               </Link>
-              <Link to="/faq" className="hover:text-brand-burgundy transition-colors">
+              <Link to="/faq" className="hover:text-brand-purple transition-colors">
                 FAQ&apos;s
               </Link>
-              <Link to="/about" className="hover:text-brand-burgundy transition-colors">
+              <Link to="/about" className="hover:text-brand-purple transition-colors">
                 About {siteConfig.brandName}
               </Link>
             </div>
@@ -76,47 +76,47 @@ export function Footer() {
 
           {/* Col 3: Collections */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple mb-4">
               Shop Collections
             </h3>
             <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-brand-charcoal/80">
               <li>
-                <Link to="/new-arrivals" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/new-arrivals" className="hover:text-brand-purple transition-colors">
                   New Arrivals
                 </Link>
               </li>
               <li>
-                <Link to="/best-sellers" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/best-sellers" className="hover:text-brand-purple transition-colors">
                   Best Sellers
                 </Link>
               </li>
               <li>
-                <Link to="/category/kurtis" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/category/kurtis" className="hover:text-brand-purple transition-colors">
                   Kurtis
                 </Link>
               </li>
               <li>
-                <Link to="/category/dresses" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/category/dresses" className="hover:text-brand-purple transition-colors">
                   Dresses
                 </Link>
               </li>
               <li>
-                <Link to="/category/co-ord-sets" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/category/co-ord-sets" className="hover:text-brand-purple transition-colors">
                   Co-ord Sets
                 </Link>
               </li>
               <li>
-                <Link to="/category/tops" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/category/tops" className="hover:text-brand-purple transition-colors">
                   Tops
                 </Link>
               </li>
               <li>
-                <Link to="/category/bottoms" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/category/bottoms" className="hover:text-brand-purple transition-colors">
                   Bottoms
                 </Link>
               </li>
               <li>
-                <Link to="/category/accessories" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/category/accessories" className="hover:text-brand-purple transition-colors">
                   Accessories
                 </Link>
               </li>
@@ -125,33 +125,38 @@ export function Footer() {
 
           {/* Col 4: Help and Support */}
           <div className="lg:text-right">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy mb-4">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple mb-4">
               <HelpCircle className="w-3.5 h-3.5 text-brand-gold" />
               <span>Help and Support</span>
             </div>
             <ul className="space-y-2.5 text-sm text-brand-charcoal/80">
               <li>
-                <Link to="/privacy-policy" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/privacy-policy" className="hover:text-brand-purple transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/terms" className="hover:text-brand-purple transition-colors">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/return-policy" className="hover:text-brand-burgundy transition-colors">
-                  Return &amp; Exchange Policy
+                <Link to="/return-policy" className="hover:text-brand-purple transition-colors">
+                  Returns &amp; Refund Policy
                 </Link>
               </li>
               <li>
-                <Link to="/shipping-policy" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/cancellation-policy" className="hover:text-brand-purple transition-colors">
+                  Cancellation Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/shipping-policy" className="hover:text-brand-purple transition-colors">
                   Shipping Policy
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-brand-burgundy transition-colors">
+                <Link to="/contact" className="hover:text-brand-purple transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -168,7 +173,7 @@ export function Footer() {
                 href={buildSupportWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-burgundy underline underline-offset-2 font-medium"
+                className="text-brand-purple underline underline-offset-2 font-medium"
               >
                 {siteConfig.whatsapp.displayNumber}
               </a>
@@ -179,16 +184,16 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link to="/account" className="hover:text-brand-burgundy transition-colors">
+            <Link to="/account" className="hover:text-brand-purple transition-colors">
               Account
             </Link>
-            <Link to="/wishlist" className="hover:text-brand-burgundy transition-colors">
+            <Link to="/wishlist" className="hover:text-brand-purple transition-colors">
               Wishlist
             </Link>
-            <Link to="/cart" className="hover:text-brand-burgundy transition-colors">
+            <Link to="/cart" className="hover:text-brand-purple transition-colors">
               Cart
             </Link>
-            <Link to="/admin" className="hover:text-brand-burgundy transition-colors font-medium text-brand-burgundy">
+            <Link to="/admin" className="hover:text-brand-purple transition-colors font-medium text-brand-purple">
               Admin Demo
             </Link>
           </div>

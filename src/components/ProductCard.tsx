@@ -18,7 +18,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-stone">
         <Link
           to={`/product/${product.slug}`}
-          className="block w-full h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-burgundy"
+          className="block w-full h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple"
           aria-label={`View ${product.name}`}
         >
           <ProductVisual
@@ -38,17 +38,17 @@ export function ProductCard({ product }: ProductCardProps) {
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-          className="absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-brand-ivory/95 hover:bg-brand-ivory text-brand-charcoal transition-colors border border-brand-gold/45 hover:border-brand-burgundy"
+          className="absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-brand-ivory/95 hover:bg-brand-ivory text-brand-charcoal transition-colors border border-brand-gold/45 hover:border-brand-purple"
         >
           <Heart
             className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors ${
-              wishlisted ? 'fill-brand-burgundy text-brand-burgundy' : 'text-brand-charcoal'
+              wishlisted ? 'fill-brand-purple text-brand-purple' : 'text-brand-charcoal'
             }`}
           />
         </button>
 
         {product.stockStatus === 'Low Stock' && (
-          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 bg-brand-ivory/95 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium tracking-wide text-brand-burgundy border border-brand-gold/50">
+          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 bg-brand-ivory/95 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium tracking-wide text-brand-purple border border-brand-gold/50">
             Low Stock
           </div>
         )}
@@ -65,7 +65,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <Link
           to={`/product/${product.slug}`}
-          className="text-[13px] sm:text-[15px] font-medium text-brand-charcoal hover:text-brand-burgundy transition-colors line-clamp-2 sm:line-clamp-1 leading-snug"
+          className="text-[13px] sm:text-[15px] font-medium text-brand-charcoal hover:text-brand-purple transition-colors line-clamp-2 sm:line-clamp-1 leading-snug"
         >
           {product.name}
         </Link>
@@ -80,7 +80,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 {formatINR(product.originalPrice)}
               </span>
               {product.discountPercent && (
-                <span className="text-brand-burgundy text-[11px] sm:text-[12px] font-medium whitespace-nowrap">
+                <span className="text-brand-purple text-[11px] sm:text-[12px] font-medium whitespace-nowrap">
                   {product.discountPercent}% off
                 </span>
               )}

@@ -38,7 +38,7 @@ export function CartDrawer() {
       >
         <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-brand-stone flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
-            <ShoppingBag className="w-4 h-4 text-brand-burgundy shrink-0" />
+            <ShoppingBag className="w-4 h-4 text-brand-purple shrink-0" />
             <h2 className="text-base font-medium text-brand-charcoal font-sans truncate">
               Your Shopping Bag{' '}
               <span className="text-brand-charcoal/65 tabular-nums">({itemCount})</span>
@@ -48,7 +48,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeDrawer}
             aria-label="Close shopping bag"
-            className="w-10 h-10 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-burgundy shrink-0"
+            className="w-10 h-10 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -57,7 +57,7 @@ export function CartDrawer() {
         {items.length > 0 && (
           <div className="px-4 sm:px-6 py-2.5 bg-brand-stone border-b border-brand-charcoal/15 text-xs text-brand-charcoal/80">
             {remainingForFreeShipping === 0 ? (
-              <span className="font-medium text-brand-burgundy">
+              <span className="font-medium text-brand-purple">
                 Your order qualifies for complimentary standard shipping across India.
               </span>
             ) : (
@@ -77,7 +77,7 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
               <div className="w-14 h-14 bg-brand-stone border border-brand-gold/40 flex items-center justify-center mb-4">
-                <ShoppingBag className="w-6 h-6 text-brand-burgundy" />
+                <ShoppingBag className="w-6 h-6 text-brand-purple" />
               </div>
               <p className="font-editorial text-2xl text-brand-charcoal">Your bag is empty</p>
               <p className="text-sm text-brand-charcoal/70 mt-2 max-w-[260px]">
@@ -86,7 +86,7 @@ export function CartDrawer() {
               <Link
                 to="/shop"
                 onClick={closeDrawer}
-                className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-brand-burgundy text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
               >
                 <span>Continue Shopping</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -118,7 +118,7 @@ export function CartDrawer() {
                       <Link
                         to={`/product/${item.slug}`}
                         onClick={closeDrawer}
-                        className="text-sm font-medium text-brand-charcoal hover:text-brand-burgundy hover:underline truncate"
+                        className="text-sm font-medium text-brand-charcoal hover:text-brand-purple hover:underline truncate"
                       >
                         {item.name}
                       </Link>
@@ -126,7 +126,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => removeFromCart(item.cartItemId)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-brand-charcoal/55 hover:text-brand-burgundy p-2 -mr-1 shrink-0"
+                        className="text-brand-charcoal/55 hover:text-brand-purple p-2 -mr-1 shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -194,14 +194,14 @@ export function CartDrawer() {
               <Link
                 to="/checkout"
                 onClick={closeDrawer}
-                className="w-full py-3.5 bg-brand-burgundy text-brand-ivory text-center text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+                className="w-full py-3.5 bg-brand-purple text-brand-ivory text-center text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
               >
                 Proceed to Checkout
               </Link>
               <Link
                 to="/cart"
                 onClick={closeDrawer}
-                className="w-full py-2.5 bg-brand-ivory border border-brand-burgundy/50 hover:border-brand-burgundy text-brand-burgundy text-center text-xs font-medium transition-colors"
+                className="w-full py-2.5 bg-brand-ivory border border-brand-purple/50 hover:border-brand-purple text-brand-purple text-center text-xs font-medium transition-colors"
               >
                 View Full Shopping Bag
               </Link>

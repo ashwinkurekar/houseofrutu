@@ -107,40 +107,40 @@ const MEGA_MENU_COLUMNS = [
     to: '/category/accessories',
     links: [
       { label: 'Everyday Tote Bags', to: '/product/minimal-everyday-tote-bag' },
-      { label: 'Handwoven Mul Scarves', to: '/product/handwoven-mul-botanical-scarf' },
+      { label: 'Botanical Mul Scarves', to: '/product/handwoven-mul-botanical-scarf' },
       { label: 'All Accessories', to: '/category/accessories' },
     ],
   },
   {
-    title: 'Collections',
+    title: 'Signature Edits',
     to: '/shop',
     links: [
-      { label: 'Workwear Tailoring', to: '/category/bottoms' },
-      { label: 'Summer Cotton Edit', to: '/category/dresses' },
-      { label: 'Handloom Capsule', to: '/category/kurtis' },
-      { label: 'Shop All', to: '/shop' },
+      { label: 'Farshi Suits', to: '/shop?edit=farshi-suits' },
+      { label: 'Workwear Sarees', to: '/shop?edit=workwear-sarees' },
+      { label: 'Cotton Sarees', to: '/shop?edit=cotton-sarees' },
+      { label: 'Kurtis / Fusion', to: '/shop?edit=kurtis-fusion' },
     ],
   },
 ];
 
 const MEGA_MENU_FEATURES = [
   {
-    title: 'Hand-Block Cotton Kurtis',
-    subtitle: 'Breathable 60s cambric & Chanderi edits',
-    image: CATEGORY_IMAGES.kurtis,
-    to: '/category/kurtis',
+    title: 'Farshi Suits — Signature Collection',
+    subtitle: 'Poised celebration silhouettes & modern dressing',
+    image: '/src/assets/images/collection_farshi_suits_1797271233205.jpg',
+    to: '/shop?edit=farshi-suits',
   },
   {
-    title: 'Stonewashed Linen Co-ord Sets',
-    subtitle: 'Two-piece tailoring for warm days',
-    image: CATEGORY_IMAGES['co-ord-sets'],
-    to: '/category/co-ord-sets',
+    title: 'Workwear & Cotton Sarees',
+    subtitle: 'Polished everyday & casual festive drapes',
+    image: '/src/assets/images/collection_workwear_sarees_1797271234191.jpg',
+    to: '/shop?edit=workwear-sarees',
   },
   {
-    title: 'Architectural Dresses & Carryalls',
-    subtitle: 'Effortless silhouettes & raw canvas totes',
-    image: CATEGORY_IMAGES.dresses,
-    to: '/category/dresses',
+    title: 'Kurtis / Fusion',
+    subtitle: 'Traditional sensibility meets contemporary tailoring',
+    image: '/src/assets/images/collection_kurtis_fusion_1797271234275.jpg',
+    to: '/shop?edit=kurtis-fusion',
   },
 ];
 
@@ -268,7 +268,7 @@ export function Header() {
             onMouseEnter={handleMenuMouseEnter}
             aria-expanded={isMegaMenuOpen || isMobileDrawerOpen}
             aria-label={isMegaMenuOpen || isMobileDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center gap-2 w-9 h-9 min-[400px]:w-auto min-[400px]:h-auto min-[400px]:px-3.5 min-[400px]:py-2 bg-brand-burgundy text-brand-ivory border border-brand-gold/40 text-xs font-medium tracking-wide rounded-full hover:bg-brand-burgundy-hover transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 w-9 h-9 min-[400px]:w-auto min-[400px]:h-auto min-[400px]:px-3.5 min-[400px]:py-2 bg-brand-purple text-brand-ivory border border-brand-gold/40 text-xs font-medium tracking-wide rounded-full hover:bg-brand-purple-hover transition-colors whitespace-nowrap shrink-0"
           >
             {isMegaMenuOpen || isMobileDrawerOpen ? (
               <X className="w-4 h-4 min-[400px]:w-3.5 min-[400px]:h-3.5" />
@@ -280,7 +280,8 @@ export function Header() {
 
           <Link
             to="/"
-            className="font-editorial text-[14px] min-[360px]:text-[16px] min-[400px]:text-lg sm:text-2xl font-semibold tracking-[0.03em] sm:tracking-[0.06em] text-brand-burgundy whitespace-nowrap shrink-0 uppercase"
+            aria-label={`${siteConfig.brandName} — ${siteConfig.tagline}`}
+            className="font-editorial text-[14px] min-[360px]:text-[16px] min-[400px]:text-lg sm:text-2xl font-semibold tracking-[0.03em] sm:tracking-[0.06em] text-brand-purple whitespace-nowrap shrink-0 uppercase"
           >
             {siteConfig.brandName}
           </Link>
@@ -299,8 +300,8 @@ export function Header() {
                 to={item.to}
                 className={`whitespace-nowrap shrink-0 py-1 border-b transition-colors ${
                   isActive
-                    ? 'text-brand-burgundy font-semibold border-brand-gold'
-                    : 'border-transparent hover:text-brand-burgundy hover:border-brand-gold/60'
+                    ? 'text-brand-purple font-semibold border-brand-gold'
+                    : 'border-transparent hover:text-brand-purple hover:border-brand-gold/60'
                 }`}
               >
                 {item.label}
@@ -319,7 +320,7 @@ export function Header() {
               setIsMobileDrawerOpen(false);
             }}
             aria-label="Search products"
-            className="w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-burgundy hover:bg-brand-stone/70 transition-colors"
+            className="w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
           >
             <Search className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
           </button>
@@ -327,11 +328,11 @@ export function Header() {
           <Link
             to="/wishlist"
             aria-label={`Wishlist (${wishlistCount} saved items)`}
-            className="relative w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-burgundy hover:bg-brand-stone/70 transition-colors"
+            className="relative w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
           >
             <Heart className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
             {wishlistCount > 0 && (
-              <span className="absolute top-1.5 right-0.5 sm:right-1 min-w-[15px] h-4 px-1 bg-brand-burgundy text-brand-ivory text-[10px] font-semibold flex items-center justify-center tabular-nums">
+              <span className="absolute top-1.5 right-0.5 sm:right-1 min-w-[15px] h-4 px-1 bg-brand-purple text-brand-ivory text-[10px] font-semibold flex items-center justify-center tabular-nums">
                 {wishlistCount}
               </span>
             )}
@@ -340,7 +341,7 @@ export function Header() {
           <Link
             to="/account"
             aria-label="Customer account"
-            className="w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-burgundy hover:bg-brand-stone/70 transition-colors"
+            className="w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
           >
             <User className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
           </Link>
@@ -354,9 +355,9 @@ export function Header() {
               openDrawer();
             }}
             aria-label={`Shopping cart with ${itemCount} items`}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 border border-brand-gold/60 hover:border-brand-burgundy bg-brand-stone/40 hover:bg-brand-stone text-brand-charcoal text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 border border-brand-gold/60 hover:border-brand-purple bg-brand-stone/40 hover:bg-brand-stone text-brand-charcoal text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
           >
-            <ShoppingBag className="w-4 h-4 shrink-0 text-brand-burgundy" />
+            <ShoppingBag className="w-4 h-4 shrink-0 text-brand-purple" />
             <span className="hidden sm:inline">Cart</span>
             <span className="text-brand-charcoal/25 hidden sm:inline">|</span>
             <span className="tabular-nums font-semibold">{itemCount}</span>
@@ -377,7 +378,7 @@ export function Header() {
                 <div key={col.title} className="space-y-3">
                   <Link
                     to={col.to}
-                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-burgundy hover:text-brand-charcoal"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-purple hover:text-brand-charcoal"
                   >
                     {col.title}
                   </Link>
@@ -386,7 +387,7 @@ export function Header() {
                       <li key={link.label}>
                         <Link
                           to={link.to}
-                          className="text-[13px] text-brand-charcoal/80 hover:text-brand-burgundy transition-colors block"
+                          className="text-[13px] text-brand-charcoal/80 hover:text-brand-purple transition-colors block"
                         >
                           {link.label}
                         </Link>
@@ -430,8 +431,8 @@ export function Header() {
       {isSearchOpen && (
         <div className="absolute left-0 right-0 top-16 bg-brand-ivory border-b border-brand-stone shadow-[0_20px_40px_-15px_rgba(41,35,33,0.16)] z-50 max-h-[80vh] overflow-y-auto">
           <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-5 sm:py-6">
-            <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 sm:gap-3 border-b border-brand-burgundy pb-2">
-              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-brand-burgundy shrink-0" />
+            <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 sm:gap-3 border-b border-brand-purple pb-2">
+              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-brand-purple shrink-0" />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -442,7 +443,7 @@ export function Header() {
               />
               <button
                 type="submit"
-                className="px-3 sm:px-4 py-2 bg-brand-burgundy text-brand-ivory text-xs font-medium whitespace-nowrap shrink-0 hover:bg-brand-burgundy-hover transition-colors"
+                className="px-3 sm:px-4 py-2 bg-brand-purple text-brand-ivory text-xs font-medium whitespace-nowrap shrink-0 hover:bg-brand-purple-hover transition-colors"
               >
                 Search
               </button>
@@ -450,7 +451,7 @@ export function Header() {
                 type="button"
                 onClick={() => setIsSearchOpen(false)}
                 aria-label="Close search"
-                className="w-9 h-9 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-burgundy shrink-0"
+                className="w-9 h-9 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -464,7 +465,7 @@ export function Header() {
                       <span>Quick matches for &ldquo;{searchQuery.trim()}&rdquo;</span>
                       <Link
                         to={`/shop?q=${encodeURIComponent(searchQuery.trim())}`}
-                        className="font-medium text-brand-burgundy underline underline-offset-4"
+                        className="font-medium text-brand-purple underline underline-offset-4"
                       >
                         View all results
                       </Link>
@@ -488,7 +489,7 @@ export function Header() {
                           <div className="min-w-0">
                             <p className="text-xs text-brand-charcoal/65">{p.categoryLabel}</p>
                             <p className="text-sm font-medium text-brand-charcoal truncate">{p.name}</p>
-                            <p className="text-xs font-semibold tabular-nums text-brand-burgundy mt-0.5">
+                            <p className="text-xs font-semibold tabular-nums text-brand-purple mt-0.5">
                               {formatINR(p.price)}
                             </p>
                           </div>
@@ -531,7 +532,7 @@ export function Header() {
                   <Link
                     to="/"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className="font-editorial text-lg min-[360px]:text-xl font-semibold tracking-[0.06em] text-brand-burgundy uppercase"
+                    className="font-editorial text-lg min-[360px]:text-xl font-semibold tracking-[0.06em] text-brand-purple uppercase"
                   >
                     {siteConfig.brandName}
                   </Link>
@@ -539,7 +540,7 @@ export function Header() {
                     type="button"
                     onClick={() => setIsMobileDrawerOpen(false)}
                     aria-label="Close mobile menu"
-                    className="w-11 h-11 -mr-2 flex items-center justify-center text-brand-burgundy hover:bg-brand-stone transition-colors shrink-0"
+                    className="w-11 h-11 -mr-2 flex items-center justify-center text-brand-purple hover:bg-brand-stone transition-colors shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -554,6 +555,10 @@ export function Header() {
                     { label: 'New Arrivals', to: '/new-arrivals' },
                     { label: 'Best Sellers', to: '/best-sellers' },
                     { label: 'Shop All', to: '/shop' },
+                    { label: 'Farshi Suits', to: '/shop?edit=farshi-suits' },
+                    { label: 'Workwear Sarees', to: '/shop?edit=workwear-sarees' },
+                    { label: 'Cotton Sarees', to: '/shop?edit=cotton-sarees' },
+                    { label: 'Kurtis / Fusion', to: '/shop?edit=kurtis-fusion' },
                     { label: 'Kurtis', to: '/category/kurtis' },
                     { label: 'Dresses', to: '/category/dresses' },
                     { label: 'Co-ord Sets', to: '/category/co-ord-sets' },
@@ -565,7 +570,7 @@ export function Header() {
                       key={link.to}
                       to={link.to}
                       onClick={() => setIsMobileDrawerOpen(false)}
-                      className="flex items-center justify-between py-3.5 text-sm font-medium text-brand-charcoal hover:text-brand-burgundy transition-colors"
+                      className="flex items-center justify-between py-3.5 text-sm font-medium text-brand-charcoal hover:text-brand-purple transition-colors"
                     >
                       <span>{link.label}</span>
                       <ChevronRight className="w-4 h-4 text-brand-gold shrink-0" />
@@ -577,42 +582,42 @@ export function Header() {
                   <Link
                     to="/wishlist"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-burgundy"
+                    className="block py-2 hover:text-brand-purple"
                   >
                     Wishlist ({wishlistCount})
                   </Link>
                   <Link
                     to="/cart"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-burgundy"
+                    className="block py-2 hover:text-brand-purple"
                   >
                     Shopping Cart ({itemCount})
                   </Link>
                   <Link
                     to="/account"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-burgundy"
+                    className="block py-2 hover:text-brand-purple"
                   >
                     My Account
                   </Link>
                   <Link
                     to="/size-guide"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-burgundy"
+                    className="block py-2 hover:text-brand-purple"
                   >
                     Size Guide
                   </Link>
                   <Link
                     to="/about"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-burgundy"
+                    className="block py-2 hover:text-brand-purple"
                   >
                     About Us
                   </Link>
                   <Link
                     to="/contact"
                     onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-burgundy"
+                    className="block py-2 hover:text-brand-purple"
                   >
                     Contact Us
                   </Link>
@@ -620,7 +625,7 @@ export function Header() {
               </div>
 
               <div className="pt-6 mt-4 border-t border-brand-stone text-xs text-brand-charcoal/70">
-                <p className="font-medium text-brand-burgundy">WhatsApp Customer Support</p>
+                <p className="font-medium text-brand-purple">WhatsApp Customer Support</p>
                 <p className="mt-1">{siteConfig.whatsapp.displayNumber}</p>
               </div>
             </aside>

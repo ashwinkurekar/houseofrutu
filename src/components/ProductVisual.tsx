@@ -18,7 +18,7 @@ interface ProductVisualProps {
 
 function darkenHex(hex: string, amount = 0.22): string {
   const clean = hex.replace('#', '');
-  if (clean.length !== 6) return '#54151E';
+  if (clean.length !== 6) return '#36013F';
   const num = parseInt(clean, 16);
   const r = Math.max(0, Math.round(((num >> 16) & 255) * (1 - amount)));
   const g = Math.max(0, Math.round(((num >> 8) & 255) * (1 - amount)));
@@ -109,7 +109,7 @@ function GarmentPlateSVG({
           )}
         </svg>
 
-        <div className="relative z-10 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-brand-burgundy font-medium">
+        <div className="relative z-10 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-brand-purple font-medium">
           <span>Textile Swatch</span>
           <span>Atelier Archive</span>
         </div>
@@ -158,7 +158,7 @@ function GarmentPlateSVG({
             <line x1="10" y1="0" x2="10" y2="12" stroke={shadeColor} strokeOpacity="0.2" strokeWidth="0.6" />
           </pattern>
           <filter id={`shadow-${uid}`} x="-15%" y="-10%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#54151E" floodOpacity="0.12" />
+            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#36013F" floodOpacity="0.12" />
           </filter>
         </defs>
 
@@ -378,7 +378,7 @@ function GarmentPlateSVG({
           fillOpacity="0.65"
           fontSize="9.5"
           letterSpacing="2.2"
-          fontFamily="Plus Jakarta Sans, sans-serif"
+          fontFamily="Manrope, sans-serif"
         >
           HOUSE OF RUTU ATELIER PLATE
         </text>

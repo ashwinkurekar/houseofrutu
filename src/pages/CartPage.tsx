@@ -43,7 +43,7 @@ export function CartPage() {
 
       <section className="bg-brand-stone border-b border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy font-medium">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
             {siteConfig.brandName} · Shopping Bag
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-1.5">
@@ -59,7 +59,7 @@ export function CartPage() {
         {items.length === 0 ? (
           <div className="max-w-lg mx-auto py-14 sm:py-16 px-6 sm:px-8 bg-brand-stone border border-brand-gold/40 text-center">
             <div className="w-16 h-16 bg-brand-ivory border border-brand-gold/40 mx-auto flex items-center justify-center mb-5">
-              <ShoppingBag className="w-6 h-6 text-brand-burgundy" />
+              <ShoppingBag className="w-6 h-6 text-brand-purple" />
             </div>
             <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
               Your shopping cart is empty
@@ -69,7 +69,7 @@ export function CartPage() {
             </p>
             <Link
               to="/shop"
-              className="mt-7 inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors"
+              className="mt-7 inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
             >
               <span>Continue Shopping</span>
               <ArrowRight className="w-4 h-4 text-brand-gold" />
@@ -86,7 +86,7 @@ export function CartPage() {
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="text-xs text-brand-burgundy hover:text-brand-charcoal underline underline-offset-4 py-1"
+                  className="text-xs text-brand-purple hover:text-brand-charcoal underline underline-offset-4 py-1"
                 >
                   Clear Cart
                 </button>
@@ -121,7 +121,7 @@ export function CartPage() {
                             </p>
                             <Link
                               to={`/product/${item.slug}`}
-                              className="text-sm sm:text-base font-medium text-brand-charcoal hover:text-brand-burgundy hover:underline mt-0.5 block leading-snug"
+                              className="text-sm sm:text-base font-medium text-brand-charcoal hover:text-brand-purple hover:underline mt-0.5 block leading-snug"
                             >
                               {item.name}
                             </Link>
@@ -138,7 +138,7 @@ export function CartPage() {
                               type="button"
                               onClick={() => removeFromCart(item.cartItemId)}
                               aria-label={`Remove ${item.name} from cart`}
-                              className="mt-1 inline-flex items-center gap-1 text-xs text-brand-charcoal/60 hover:text-brand-burgundy py-1"
+                              className="mt-1 inline-flex items-center gap-1 text-xs text-brand-charcoal/60 hover:text-brand-purple py-1"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>Remove</span>
@@ -159,7 +159,7 @@ export function CartPage() {
                                   item.selectedColor
                                 )
                               }
-                              className="px-2 sm:px-2.5 py-1.5 min-h-[36px] border border-brand-charcoal/20 text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                              className="px-2 sm:px-2.5 py-1.5 min-h-[36px] border border-brand-charcoal/20 text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-purple focus:outline-none"
                             >
                               {availableSizes.map((sz) => (
                                 <option key={sz} value={sz}>
@@ -179,7 +179,7 @@ export function CartPage() {
                                   item.selectedColor;
                                 updateVariant(item.cartItemId, item.selectedSize, chosen);
                               }}
-                              className="px-2 sm:px-2.5 py-1.5 min-h-[36px] max-w-[140px] sm:max-w-none border border-brand-charcoal/20 text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-burgundy focus:outline-none"
+                              className="px-2 sm:px-2.5 py-1.5 min-h-[36px] max-w-[140px] sm:max-w-none border border-brand-charcoal/20 text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-purple focus:outline-none"
                             >
                               {availableColors.map((col) => (
                                 <option key={col.name} value={col.name}>
@@ -224,7 +224,7 @@ export function CartPage() {
               <div className="pt-4">
                 <Link
                   to="/shop"
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-burgundy underline underline-offset-4"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple underline underline-offset-4"
                 >
                   <span>Continue Shopping</span>
                   <ArrowRight className="w-3.5 h-3.5 text-brand-gold" />
@@ -269,7 +269,7 @@ export function CartPage() {
               <div className="space-y-3">
                 <Link
                   to="/checkout"
-                  className="w-full min-h-[48px] py-3.5 sm:py-4 px-5 bg-brand-burgundy text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-burgundy-hover transition-colors inline-flex items-center justify-center gap-2 text-center"
+                  className="w-full min-h-[48px] py-3.5 sm:py-4 px-5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors inline-flex items-center justify-center gap-2 text-center"
                 >
                   <Lock className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
                   <span>Proceed to Checkout</span>
@@ -277,7 +277,7 @@ export function CartPage() {
 
                 <Link
                   to="/shop"
-                  className="w-full min-h-[42px] py-3 px-5 bg-brand-ivory border border-brand-burgundy/50 hover:border-brand-burgundy text-brand-burgundy text-xs font-medium flex items-center justify-center transition-colors"
+                  className="w-full min-h-[42px] py-3 px-5 bg-brand-ivory border border-brand-purple/50 hover:border-brand-purple text-brand-purple text-xs font-medium flex items-center justify-center transition-colors"
                 >
                   Continue Shopping
                 </Link>
@@ -291,7 +291,7 @@ export function CartPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-brand-burgundy font-medium underline underline-offset-4"
+                  className="inline-flex items-center gap-1.5 text-brand-purple font-medium underline underline-offset-4"
                 >
                   <MessageCircle className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
                   <span>Ask Customer Support on WhatsApp</span>
