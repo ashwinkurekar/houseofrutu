@@ -57,8 +57,8 @@ export function CartPage() {
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {items.length === 0 ? (
-          <div className="max-w-lg mx-auto py-14 sm:py-16 px-6 sm:px-8 bg-brand-stone border border-brand-gold/40 text-center">
-            <div className="w-16 h-16 bg-brand-ivory border border-brand-gold/40 mx-auto flex items-center justify-center mb-5">
+          <div className="max-w-lg mx-auto py-14 sm:py-16 px-6 sm:px-8 bg-brand-stone border border-brand-gold/40 rounded-[24px] text-center">
+            <div className="w-16 h-16 bg-brand-ivory border border-brand-gold/40 rounded-full mx-auto flex items-center justify-center mb-5">
               <ShoppingBag className="w-6 h-6 text-brand-purple" />
             </div>
             <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
@@ -69,7 +69,7 @@ export function CartPage() {
             </p>
             <Link
               to="/shop"
-              className="mt-7 inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+              className="mt-7 inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full hover:bg-brand-purple-hover transition-colors"
             >
               <span>Continue Shopping</span>
               <ArrowRight className="w-4 h-4 text-brand-gold" />
@@ -102,7 +102,7 @@ export function CartPage() {
                     <div key={item.cartItemId} className="py-5 sm:py-6 flex gap-3.5 sm:gap-5">
                       <Link
                         to={`/product/${item.slug}`}
-                        className="w-20 min-[400px]:w-24 sm:w-28 aspect-[3/4] shrink-0 bg-brand-stone overflow-hidden self-start"
+                        className="w-20 min-[400px]:w-24 sm:w-28 aspect-[3/4] shrink-0 bg-brand-stone rounded-[14px] overflow-hidden self-start"
                       >
                         <ProductVisual
                           name={item.name}
@@ -159,7 +159,7 @@ export function CartPage() {
                                   item.selectedColor
                                 )
                               }
-                              className="px-2 sm:px-2.5 py-1.5 min-h-[36px] border border-brand-charcoal/20 text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-purple focus:outline-none"
+                              className="px-3 py-1.5 min-h-[36px] border border-brand-charcoal/20 rounded-full text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-purple focus:outline-none"
                             >
                               {availableSizes.map((sz) => (
                                 <option key={sz} value={sz}>
@@ -179,7 +179,7 @@ export function CartPage() {
                                   item.selectedColor;
                                 updateVariant(item.cartItemId, item.selectedSize, chosen);
                               }}
-                              className="px-2 sm:px-2.5 py-1.5 min-h-[36px] max-w-[140px] sm:max-w-none border border-brand-charcoal/20 text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-purple focus:outline-none"
+                              className="px-3 py-1.5 min-h-[36px] max-w-[140px] sm:max-w-none border border-brand-charcoal/20 rounded-full text-xs bg-brand-ivory text-brand-charcoal focus:border-brand-purple focus:outline-none"
                             >
                               {availableColors.map((col) => (
                                 <option key={col.name} value={col.name}>
@@ -189,14 +189,14 @@ export function CartPage() {
                             </select>
                           </div>
 
-                          <div className="inline-flex items-center border border-brand-charcoal/20 bg-brand-stone/40 ml-auto sm:ml-0">
+                          <div className="inline-flex items-center border border-brand-charcoal/20 rounded-full bg-brand-stone/40 overflow-hidden ml-auto sm:ml-0">
                             <button
                               type="button"
                               onClick={() =>
                                 updateQuantity(item.cartItemId, item.quantity - 1)
                               }
                               aria-label="Decrease quantity"
-                              className="w-9 h-9 flex items-center justify-center hover:bg-brand-stone"
+                              className="w-9 h-9 flex items-center justify-center hover:bg-brand-stone rounded-l-full"
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
@@ -209,7 +209,7 @@ export function CartPage() {
                                 updateQuantity(item.cartItemId, item.quantity + 1)
                               }
                               aria-label="Increase quantity"
-                              className="w-9 h-9 flex items-center justify-center hover:bg-brand-stone"
+                              className="w-9 h-9 flex items-center justify-center hover:bg-brand-stone rounded-r-full"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
@@ -233,7 +233,7 @@ export function CartPage() {
             </div>
 
             {/* Right: Order Summary & Website Checkout CTA */}
-            <div className="lg:col-span-4 bg-brand-stone border border-brand-gold/40 p-5 sm:p-8 space-y-6 lg:sticky lg:top-24 min-w-0">
+            <div className="lg:col-span-4 bg-brand-stone border border-brand-gold/40 rounded-[24px] p-5 sm:p-8 space-y-6 lg:sticky lg:top-24 min-w-0">
               <div>
                 <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
                   Order Summary
@@ -269,7 +269,7 @@ export function CartPage() {
               <div className="space-y-3">
                 <Link
                   to="/checkout"
-                  className="w-full min-h-[48px] py-3.5 sm:py-4 px-5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors inline-flex items-center justify-center gap-2 text-center"
+                  className="w-full min-h-[48px] py-3.5 sm:py-4 px-5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full hover:bg-brand-purple-hover transition-colors inline-flex items-center justify-center gap-2 text-center"
                 >
                   <Lock className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
                   <span>Proceed to Checkout</span>
@@ -277,7 +277,7 @@ export function CartPage() {
 
                 <Link
                   to="/shop"
-                  className="w-full min-h-[42px] py-3 px-5 bg-brand-ivory border border-brand-purple/50 hover:border-brand-purple text-brand-purple text-xs font-medium flex items-center justify-center transition-colors"
+                  className="w-full min-h-[42px] py-3 px-5 bg-brand-ivory border border-brand-purple/50 hover:border-brand-purple text-brand-purple text-xs font-medium rounded-full flex items-center justify-center transition-colors"
                 >
                   Continue Shopping
                 </Link>

@@ -45,8 +45,8 @@ export function WishlistPage() {
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         {savedProducts.length === 0 ? (
-          <div className="max-w-lg mx-auto py-14 sm:py-16 px-6 sm:px-8 bg-brand-stone border border-brand-gold/40 text-center">
-            <div className="w-16 h-16 bg-brand-ivory border border-brand-gold/40 mx-auto flex items-center justify-center mb-5">
+          <div className="max-w-lg mx-auto py-14 sm:py-16 px-6 sm:px-8 bg-brand-stone border border-brand-gold/40 rounded-[24px] text-center">
+            <div className="w-16 h-16 bg-brand-ivory border border-brand-gold/40 rounded-full mx-auto flex items-center justify-center mb-5">
               <Heart className="w-6 h-6 text-brand-purple" />
             </div>
             <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
@@ -57,7 +57,7 @@ export function WishlistPage() {
             </p>
             <Link
               to="/shop"
-              className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+              className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full hover:bg-brand-purple-hover transition-colors"
             >
               <span>Explore Shop All</span>
               <ArrowRight className="w-4 h-4 text-brand-gold" />
@@ -68,11 +68,11 @@ export function WishlistPage() {
             {savedProducts.map((product) => (
               <div
                 key={product.id}
-                className="flex flex-col border border-brand-gold/35 bg-brand-stone min-w-0"
+                className="flex flex-col border border-brand-gold/35 bg-brand-stone rounded-[20px] p-2 sm:p-2.5 min-w-0"
               >
                 <Link
                   to={`/product/${product.slug}`}
-                  className="aspect-[3/4] w-full overflow-hidden bg-brand-stone block"
+                  className="aspect-[3/4] w-full overflow-hidden rounded-[14px] bg-brand-stone block"
                 >
                   <ProductVisual
                     name={product.name}
@@ -84,7 +84,7 @@ export function WishlistPage() {
                   />
                 </Link>
 
-                <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
+                <div className="px-1.5 pt-3 pb-1.5 sm:px-2 sm:pt-3.5 sm:pb-2 flex-1 flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
                   <div className="min-w-0">
                     <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-brand-charcoal/65 truncate">
                       {product.categoryLabel}
@@ -111,7 +111,7 @@ export function WishlistPage() {
                           1
                         )
                       }
-                      className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 bg-brand-purple text-brand-ivory text-[11px] sm:text-xs font-medium hover:bg-brand-purple-hover transition-colors whitespace-nowrap"
+                      className="flex-1 min-h-[40px] inline-flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 bg-brand-purple text-brand-ivory text-[11px] sm:text-xs font-medium rounded-full hover:bg-brand-purple-hover transition-colors whitespace-nowrap"
                     >
                       <ShoppingBag className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
                       <span className="sm:hidden">Add</span>
@@ -121,7 +121,7 @@ export function WishlistPage() {
                       type="button"
                       onClick={() => removeFromWishlist(product.id)}
                       aria-label={`Remove ${product.name} from wishlist`}
-                      className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-brand-charcoal/20 bg-brand-ivory text-brand-charcoal/70 hover:text-brand-purple hover:border-brand-purple shrink-0"
+                      className="w-10 h-10 flex items-center justify-center border border-brand-charcoal/20 rounded-full bg-brand-ivory text-brand-charcoal/70 hover:text-brand-purple hover:border-brand-purple shrink-0"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

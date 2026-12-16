@@ -21,14 +21,14 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-xs text-brand-ivory/85">
-            <span className="px-3 py-1.5 border border-brand-gold/45 bg-brand-ivory/5 text-brand-gold font-medium tracking-wide">
+            <span className="px-3.5 py-1.5 rounded-full border border-brand-gold/45 bg-brand-ivory/5 text-brand-gold font-medium tracking-wide">
               Instagram · {siteConfig.social.instagramLabel}
             </span>
             <a
               href={buildSupportWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-brand-gold text-brand-charcoal hover:bg-brand-ivory font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-gold text-brand-charcoal hover:bg-brand-ivory font-semibold transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>WhatsApp Concierge</span>
@@ -37,9 +37,9 @@ export function Footer() {
         </div>
 
         {/* 4-Column Support, Collections & Policy Architecture */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-brand-gold/25">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 pb-10 sm:pb-12 border-b border-brand-gold/25">
           {/* Col 1: Order & Contact Support */}
-          <div className="space-y-6">
+          <div className="p-5 sm:p-6 rounded-[20px] bg-brand-ivory/[0.04] border border-brand-gold/25 space-y-6">
             <div>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -54,7 +54,7 @@ export function Footer() {
                   href={buildSupportWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-brand-charcoal text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-brand-charcoal text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-brand-gold" />
                   <span>Chat</span>
@@ -69,7 +69,7 @@ export function Footer() {
               <p className="text-xs text-brand-ivory/80 mt-1.5">{siteConfig.contact.responseWindow}</p>
               <a
                 href={`mailto:${siteConfig.contact.supportEmail}`}
-                className="inline-block max-w-full break-all sm:break-normal mt-2.5 px-3.5 py-2 bg-brand-ivory/10 border border-brand-gold/55 hover:border-brand-gold hover:bg-brand-ivory hover:text-brand-purple text-xs text-brand-ivory font-medium transition-colors"
+                className="inline-block max-w-full break-all sm:break-normal mt-2.5 px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:border-brand-gold hover:bg-brand-ivory hover:text-brand-purple text-xs text-brand-ivory font-medium transition-colors"
               >
                 {siteConfig.contact.supportEmail}
               </a>
@@ -77,7 +77,7 @@ export function Footer() {
           </div>
 
           {/* Col 2: Returns, Exchanges & Care */}
-          <div className="space-y-5">
+          <div className="p-5 sm:p-6 rounded-[20px] bg-brand-ivory/[0.04] border border-brand-gold/25 space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
@@ -92,7 +92,7 @@ export function Footer() {
               </div>
               <Link
                 to="/contact"
-                className="px-3.5 py-2 bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-brand-charcoal text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-brand-charcoal text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
               >
                 Submit Request
               </Link>
@@ -112,7 +112,7 @@ export function Footer() {
           </div>
 
           {/* Col 3: Collections */}
-          <div>
+          <div className="p-5 sm:p-6 rounded-[20px] bg-brand-ivory/[0.04] border border-brand-gold/25">
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold mb-4">
               Shop Collections
             </h3>
@@ -161,12 +161,12 @@ export function Footer() {
           </div>
 
           {/* Col 4: Help and Support */}
-          <div className="lg:text-right">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold mb-4">
-              <HelpCircle className="w-3.5 h-3.5 text-brand-gold" />
+          <div className="p-5 sm:p-6 rounded-[20px] bg-brand-ivory/[0.04] border border-brand-gold/25 text-left">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold mb-4">
+              <HelpCircle className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
               <span>Help and Support</span>
-            </div>
-            <ul className="space-y-2.5 text-sm text-brand-ivory/85">
+            </h3>
+            <ul className="space-y-2.5 text-sm text-brand-ivory/85 text-left">
               <li>
                 <Link to="/privacy-policy" className="hover:text-brand-gold transition-colors">
                   Privacy Policy

@@ -82,7 +82,7 @@ export function FaqPage() {
           })}
         </div>
 
-        <div className="mt-10 p-5 sm:p-6 bg-brand-stone border border-brand-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-10 p-5 sm:p-6 bg-brand-stone border border-brand-gold/40 rounded-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-sm font-semibold text-brand-charcoal">Still need assistance?</p>
             <p className="text-xs text-brand-charcoal/75 mt-0.5 leading-relaxed">
@@ -100,7 +100,7 @@ export function FaqPage() {
             href={buildSupportWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center px-5 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 hover:bg-brand-purple-hover transition-colors"
+            className="w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] rounded-full whitespace-nowrap shrink-0 hover:bg-brand-purple-hover transition-colors"
           >
             Chat on WhatsApp
           </a>
@@ -137,7 +137,7 @@ export function SizeGuidePage() {
           <h2 className="font-editorial text-2xl font-medium text-brand-charcoal mb-4">
             Kurtis, Dresses, Tops &amp; Co-ord Sets (Body Measurements in Inches)
           </h2>
-          <div className="overflow-x-auto border border-brand-gold/40">
+          <div className="overflow-x-auto border border-brand-gold/40 rounded-[20px]">
             <table className="w-full text-left text-xs sm:text-sm tabular-nums">
               <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-purple">
                 <tr>
@@ -174,7 +174,7 @@ export function SizeGuidePage() {
           <h2 className="font-editorial text-2xl font-medium text-brand-charcoal mb-4">
             Bottoms: Wide-Leg Trousers, Straight Pants &amp; Palazzos
           </h2>
-          <div className="overflow-x-auto border border-brand-gold/40">
+          <div className="overflow-x-auto border border-brand-gold/40 rounded-[20px]">
             <table className="w-full text-left text-xs sm:text-sm tabular-nums">
               <thead className="bg-brand-stone border-b border-brand-gold/30 text-xs uppercase tracking-wider text-brand-purple">
                 <tr>
@@ -207,7 +207,7 @@ export function SizeGuidePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-brand-stone border border-brand-gold/40">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-brand-stone border border-brand-gold/40 rounded-[20px]">
           <div>
             <h3 className="text-sm font-semibold text-brand-purple">1. Bust</h3>
             <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
@@ -258,7 +258,7 @@ function PolicyLayout({
       </section>
 
       <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div className="p-4 bg-brand-stone border border-brand-gold/40 text-xs text-brand-charcoal/80">
+        <div className="p-4 bg-brand-stone border border-brand-gold/40 rounded-[18px] text-xs text-brand-charcoal/80">
           <strong className="text-brand-purple">Draft Policy Notice:</strong> {siteConfig.legalNotice}
         </div>
 

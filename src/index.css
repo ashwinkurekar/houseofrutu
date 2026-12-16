@@ -18,6 +18,10 @@
   --brand-ivory: #F4EBDD;
   --brand-charcoal: #292321;
   --brand-stone: #E9DFD1;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 9999px;
 }
 
 @layer base {

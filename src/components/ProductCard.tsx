@@ -14,8 +14,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const wishlisted = isWishlisted(product.id);
 
   return (
-    <article className="group flex flex-col min-w-0 bg-brand-stone/45 border border-brand-gold/30 hover:border-brand-gold/75 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(50,26,61,0.22)]">
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-stone">
+    <article className="group flex flex-col min-w-0 p-2 sm:p-2.5 rounded-[20px] bg-brand-stone/45 border border-brand-gold/30 hover:border-brand-gold/75 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(50,26,61,0.22)]">
+      <div className="relative aspect-[3/4] w-full rounded-[14px] overflow-hidden bg-brand-stone">
         <Link
           to={`/product/${product.slug}`}
           className="block w-full h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-purple"
@@ -38,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {product.originalPrice &&
           product.originalPrice > product.price &&
           Boolean(product.discountPercent) && (
-            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-brand-gold text-brand-charcoal px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.1em] shadow-xs">
+            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full bg-brand-gold text-brand-charcoal px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.1em] shadow-xs">
               {product.discountPercent}% OFF
             </div>
           )}
@@ -57,13 +57,13 @@ export function ProductCard({ product }: ProductCardProps) {
         </button>
 
         {product.stockStatus === 'Low Stock' && (
-          <div className="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 bg-brand-ivory/95 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium tracking-wide text-brand-purple border border-brand-gold/55">
+          <div className="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 rounded-full bg-brand-ivory/95 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-medium tracking-wide text-brand-purple border border-brand-gold/55">
             Low Stock
           </div>
         )}
       </div>
 
-      <div className="p-3 sm:p-4 flex flex-col gap-1.5 min-w-0 flex-1 justify-between">
+      <div className="px-1.5 sm:px-2 pt-3 pb-1.5 flex flex-col gap-1.5 min-w-0 flex-1 justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-brand-charcoal/65">
             <span className="truncate">{product.categoryLabel}</span>

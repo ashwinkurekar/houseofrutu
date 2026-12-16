@@ -16,8 +16,8 @@ export function OrderConfirmationPage() {
   return (
     <div className="bg-brand-ivory py-12 sm:py-24 px-4">
       <PageMeta title={`Order Confirmed — ${siteConfig.brandName}`} />
-      <div className="max-w-xl mx-auto p-6 sm:p-12 bg-brand-stone border border-brand-gold/50 text-center space-y-5">
-        <div className="w-14 h-14 mx-auto bg-brand-purple text-brand-ivory border border-brand-gold flex items-center justify-center">
+      <div className="max-w-xl mx-auto p-6 sm:p-12 bg-brand-stone border border-brand-gold/50 rounded-[28px] text-center space-y-5">
+        <div className="w-14 h-14 mx-auto bg-brand-purple text-brand-ivory border border-brand-gold rounded-full flex items-center justify-center">
           <CheckCircle2 className="w-7 h-7 text-brand-gold" />
         </div>
         <p className="text-[11px] uppercase tracking-[0.2em] text-[#3C6E47] font-semibold">
@@ -30,7 +30,7 @@ export function OrderConfirmationPage() {
           Your payment has been verified and your order is recorded in your {siteConfig.brandName} account.
         </p>
 
-        <div className="p-4 sm:p-5 bg-brand-ivory border border-brand-gold/40 text-left text-xs space-y-2.5 tabular-nums">
+        <div className="p-4 sm:p-5 bg-brand-ivory border border-brand-gold/40 rounded-[18px] text-left text-xs space-y-2.5 tabular-nums">
           <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
             <span className="text-brand-charcoal/70">Order Number</span>
             <span className="font-semibold text-brand-charcoal break-all">
@@ -54,7 +54,7 @@ export function OrderConfirmationPage() {
         </div>
 
         {/* Branded Thank-You Card Presentation */}
-        <div className="p-4 sm:p-5 bg-brand-ivory border border-brand-gold text-center space-y-1.5">
+        <div className="p-4 sm:p-5 bg-brand-ivory border border-brand-gold rounded-[18px] text-center space-y-1.5">
           <p className="text-[10px] uppercase tracking-[0.18em] text-brand-purple font-semibold">
             {siteConfig.brandName} · {siteConfig.tagline}
           </p>
@@ -69,14 +69,14 @@ export function OrderConfirmationPage() {
         <div className="pt-3 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
           <Link
             to="/account"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full hover:bg-brand-purple-hover transition-colors"
           >
             <span>View Order History</span>
             <ArrowRight className="w-4 h-4 shrink-0 text-brand-gold" />
           </Link>
           <Link
             to="/shop"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] rounded-full bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
           >
             Continue Shopping
           </Link>

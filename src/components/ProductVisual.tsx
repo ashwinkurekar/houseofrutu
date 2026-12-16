@@ -114,7 +114,7 @@ function GarmentPlateSVG({
           <span>Atelier Archive</span>
         </div>
 
-        <div className="relative z-10 bg-brand-ivory/95 backdrop-blur-xs border border-brand-gold/40 p-3.5 text-left">
+        <div className="relative z-10 bg-brand-ivory/95 backdrop-blur-xs border border-brand-gold/40 rounded-[12px] p-3.5 text-left">
           <p className="text-[11px] uppercase tracking-[0.14em] text-brand-charcoal/70">
             {colorName || 'Natural Dye Finish'}
           </p>

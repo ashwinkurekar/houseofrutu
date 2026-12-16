@@ -172,7 +172,7 @@ export function ProductDetailPage() {
         </p>
         <Link
           to="/shop"
-          className="mt-8 inline-block px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+          className="mt-8 inline-block px-8 py-3.5 rounded-full bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
         >
           Explore Shop All
         </Link>
@@ -333,7 +333,7 @@ export function ProductDetailPage() {
                     setInlineZoomed(false);
                   }}
                   aria-label={`View ${slide.label}`}
-                  className={`aspect-[3/4] overflow-hidden border transition-colors ${
+                  className={`aspect-[3/4] rounded-[12px] overflow-hidden border transition-colors ${
                     activeSlideIndex === idx
                       ? 'border-brand-gold ring-1 ring-brand-gold'
                       : 'border-brand-stone hover:border-brand-gold/60'
@@ -354,7 +354,7 @@ export function ProductDetailPage() {
               ))}
             </div>
 
-            <div className="order-1 sm:order-2 relative aspect-[3/4] w-full overflow-hidden bg-brand-stone border border-brand-gold/30">
+            <div className="order-1 sm:order-2 relative aspect-[3/4] w-full rounded-[20px] overflow-hidden bg-brand-stone border border-brand-gold/30">
               <div
                 onClick={() => {
                   if (activeSlide?.mode !== 'fabric') {
@@ -403,7 +403,7 @@ export function ProductDetailPage() {
                     type="button"
                     onClick={() => setInlineZoomed((z) => !z)}
                     aria-label={inlineZoomed ? 'Zoom out image' : 'Zoom in image'}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-brand-ivory/95 border border-brand-gold/50 text-[11px] font-medium text-brand-charcoal hover:border-brand-purple hover:text-brand-purple shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-ivory/95 border border-brand-gold/50 text-[11px] font-medium text-brand-charcoal hover:border-brand-purple hover:text-brand-purple shadow-xs"
                   >
                     {inlineZoomed ? (
                       <>
@@ -422,7 +422,7 @@ export function ProductDetailPage() {
                   type="button"
                   onClick={() => setLightboxOpen(true)}
                   aria-label="Open fullscreen product gallery"
-                  className="inline-flex items-center justify-center w-9 h-9 bg-brand-ivory/95 border border-brand-gold/50 text-brand-charcoal hover:border-brand-purple hover:text-brand-purple shadow-xs"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-ivory/95 border border-brand-gold/50 text-brand-charcoal hover:border-brand-purple hover:text-brand-purple shadow-xs"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                 </button>
@@ -495,7 +495,7 @@ export function ProductDetailPage() {
                       MRP {formatINR(product.originalPrice)}
                     </span>
                     {product.discountPercent && (
-                      <span className="px-2 py-0.5 bg-brand-gold text-brand-charcoal text-[11px] font-semibold uppercase tracking-[0.08em]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-charcoal text-[11px] font-semibold uppercase tracking-[0.08em]">
                         Save {product.discountPercent}%
                       </span>
                     )}
@@ -535,7 +535,7 @@ export function ProductDetailPage() {
                         setSelectedColor(col);
                         setValidationError('');
                       }}
-                      className={`inline-flex items-center gap-2.5 px-3.5 py-2 min-h-[42px] border text-xs transition-colors ${
+                      className={`inline-flex items-center gap-2.5 px-4 py-2 min-h-[42px] rounded-full border text-xs transition-colors ${
                         active
                           ? 'border-brand-gold ring-1 ring-brand-gold bg-brand-stone font-semibold text-brand-charcoal'
                           : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-purple'
@@ -583,7 +583,7 @@ export function ProductDetailPage() {
                         setSelectedSize(size);
                         setValidationError('');
                       }}
-                      className={`min-w-[46px] min-h-[42px] px-3.5 sm:px-4 py-2 border text-xs font-medium transition-colors ${
+                      className={`min-w-[48px] min-h-[42px] px-4 py-2 rounded-full border text-xs font-medium transition-colors ${
                         active
                           ? 'border-brand-purple bg-brand-purple text-brand-ivory ring-1 ring-brand-gold/50'
                           : sizeOut
@@ -609,12 +609,12 @@ export function ProductDetailPage() {
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple">
                 Quantity
               </span>
-              <div className="inline-flex items-center border border-brand-charcoal/20 bg-brand-stone/35">
+              <div className="inline-flex items-center rounded-full border border-brand-charcoal/20 bg-brand-stone/35 overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="w-10 h-10 flex items-center justify-center hover:bg-brand-stone"
+                  className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-brand-stone transition-colors"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -629,7 +629,7 @@ export function ProductDetailPage() {
                     )
                   }
                   aria-label="Increase quantity"
-                  className="w-10 h-10 flex items-center justify-center hover:bg-brand-stone"
+                  className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-brand-stone transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -640,7 +640,7 @@ export function ProductDetailPage() {
             {validationError && (
               <div
                 role="alert"
-                className="p-3.5 bg-brand-purple/8 border border-brand-purple/40 text-xs font-medium text-brand-purple"
+                className="p-3.5 rounded-[14px] bg-brand-purple/8 border border-brand-purple/40 text-xs font-medium text-brand-purple"
               >
                 {validationError}
               </div>
@@ -652,7 +652,7 @@ export function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 py-3.5 sm:py-4 px-4 sm:px-6 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+                  className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 py-3.5 sm:py-4 px-5 sm:px-6 rounded-full bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
                 >
                   {addedFeedback ? (
                     <>
@@ -671,7 +671,7 @@ export function ProductDetailPage() {
                   type="button"
                   onClick={() => toggleWishlist(product.id)}
                   aria-label={wishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
-                  className={`min-w-[48px] min-h-[48px] px-3.5 sm:px-4 border flex items-center justify-center gap-2 text-xs font-medium transition-colors shrink-0 ${
+                  className={`min-w-[48px] min-h-[48px] px-4 rounded-full border flex items-center justify-center gap-2 text-xs font-medium transition-colors shrink-0 ${
                     wishlisted
                       ? 'border-brand-gold bg-brand-stone text-brand-purple'
                       : 'border-brand-charcoal/25 text-brand-charcoal hover:border-brand-purple'
@@ -691,7 +691,7 @@ export function ProductDetailPage() {
               <button
                 type="button"
                 onClick={handleBuyNowCheckout}
-                className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 border border-brand-purple bg-brand-stone/60 hover:bg-brand-purple hover:text-brand-ivory text-brand-purple text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors text-center"
+                className="w-full min-h-[48px] py-3.5 sm:py-4 px-5 sm:px-6 rounded-full border border-brand-purple bg-brand-stone/60 hover:bg-brand-purple hover:text-brand-ivory text-brand-purple text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors text-center"
               >
                 Buy Now — Proceed to Checkout
               </button>
@@ -700,7 +700,7 @@ export function ProductDetailPage() {
                 href={enquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-3 px-4 border border-brand-gold/50 hover:border-brand-purple bg-brand-ivory text-brand-charcoal hover:text-brand-purple text-xs font-medium transition-colors text-center"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full border border-brand-gold/50 hover:border-brand-purple bg-brand-ivory text-brand-charcoal hover:text-brand-purple text-xs font-medium transition-colors text-center"
               >
                 <MessageCircle className="w-4 h-4 shrink-0 text-brand-purple" />
                 <span className="leading-snug">
@@ -791,7 +791,7 @@ export function ProductDetailPage() {
             {loadingReviews ? (
               <p className="text-xs text-brand-charcoal/70">Loading reviews...</p>
             ) : reviews.length === 0 ? (
-              <div className="p-6 bg-brand-stone/60 border border-brand-gold/35 space-y-1.5">
+              <div className="p-6 rounded-[20px] bg-brand-stone/60 border border-brand-gold/35 space-y-1.5">
                 <p className="text-sm font-medium text-brand-charcoal">
                   No verified customer reviews yet for {product.name}
                 </p>
@@ -804,7 +804,7 @@ export function ProductDetailPage() {
                 {reviews.map((rev) => (
                   <article
                     key={rev.id}
-                    className="p-5 bg-brand-stone/50 border border-brand-gold/30 space-y-2"
+                    className="p-5 rounded-[20px] bg-brand-stone/50 border border-brand-gold/30 space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1">
@@ -841,7 +841,7 @@ export function ProductDetailPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="p-5 sm:p-7 bg-brand-stone/65 border border-brand-gold/40 space-y-4">
+            <div className="p-5 sm:p-7 rounded-[24px] bg-brand-stone/65 border border-brand-gold/40 space-y-4">
               <h3 className="font-editorial text-2xl font-medium text-brand-charcoal">
                 Write a Review
               </h3>
@@ -852,7 +852,7 @@ export function ProductDetailPage() {
                   </p>
                   <Link
                     to={`/login?redirect=${encodeURIComponent(`/product/${product.slug}`)}`}
-                    className="inline-flex items-center justify-center px-5 py-2.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover transition-colors"
+                    className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover transition-colors"
                   >
                     Sign In to Review
                   </Link>
@@ -860,7 +860,7 @@ export function ProductDetailPage() {
               ) : (
                 <form onSubmit={handleReviewSubmit} className="space-y-3.5">
                   {!reviewsTablesReady && (
-                    <p className="p-3 bg-brand-ivory border border-brand-gold/40 text-[11px] text-brand-charcoal/80">
+                    <p className="p-3 rounded-[14px] bg-brand-ivory border border-brand-gold/40 text-[11px] text-brand-charcoal/80">
                       Note: The <code>product_reviews</code> table is not active in Supabase yet. Admin setup details are available in the Admin Dashboard.
                     </p>
                   )}
@@ -876,7 +876,7 @@ export function ProductDetailPage() {
                           type="button"
                           onClick={() => setReviewRating(star)}
                           aria-label={`Rate ${star} out of 5`}
-                          className="p-1"
+                          className="p-1.5 rounded-full hover:bg-brand-ivory transition-colors"
                         >
                           <Star
                             className={`w-5 h-5 ${
@@ -899,7 +899,7 @@ export function ProductDetailPage() {
                       value={reviewTitle}
                       onChange={(e) => setReviewTitle(e.target.value)}
                       placeholder="e.g., True to size and breathable"
-                      className="w-full min-h-[40px] px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs focus:border-brand-purple focus:outline-none"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-[16px] bg-brand-ivory border border-brand-charcoal/20 text-xs focus:border-brand-purple focus:outline-none"
                     />
                   </div>
 
@@ -912,7 +912,7 @@ export function ProductDetailPage() {
                       value={reviewComment}
                       onChange={(e) => setReviewComment(e.target.value)}
                       placeholder="Share details about the drape, comfort, or sizing..."
-                      className="w-full px-3 py-2 bg-brand-ivory border border-brand-charcoal/20 text-xs focus:border-brand-purple focus:outline-none"
+                      className="w-full px-4 py-2.5 rounded-[16px] bg-brand-ivory border border-brand-charcoal/20 text-xs focus:border-brand-purple focus:outline-none"
                     />
                   </div>
 
@@ -926,7 +926,7 @@ export function ProductDetailPage() {
                   <button
                     type="submit"
                     disabled={submittingReview}
-                    className="w-full sm:w-auto px-6 py-2.5 min-h-[40px] bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover disabled:opacity-60 transition-colors"
+                    className="w-full sm:w-auto px-7 py-2.5 min-h-[42px] rounded-full bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] hover:bg-brand-purple-hover disabled:opacity-60 transition-colors"
                   >
                     {submittingReview ? 'Submitting...' : 'Submit Review'}
                   </button>
@@ -977,7 +977,7 @@ export function ProductDetailPage() {
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label="Close gallery"
-            className="absolute top-4 right-4 w-10 h-10 bg-brand-ivory text-brand-purple border border-brand-gold flex items-center justify-center z-10"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-brand-ivory text-brand-purple border border-brand-gold flex items-center justify-center z-10"
           >
             <X className="w-5 h-5" />
           </button>
@@ -992,7 +992,7 @@ export function ProductDetailPage() {
                   )
                 }
                 aria-label="Previous image"
-                className="absolute left-3 sm:left-6 w-10 h-10 bg-brand-ivory/95 text-brand-purple border border-brand-gold flex items-center justify-center z-10"
+                className="absolute left-3 sm:left-6 w-10 h-10 rounded-full bg-brand-ivory/95 text-brand-purple border border-brand-gold flex items-center justify-center z-10"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -1002,14 +1002,14 @@ export function ProductDetailPage() {
                   setActiveSlideIndex((idx) => (idx + 1) % gallerySlides.length)
                 }
                 aria-label="Next image"
-                className="absolute right-3 sm:right-6 w-10 h-10 bg-brand-ivory/95 text-brand-purple border border-brand-gold flex items-center justify-center z-10"
+                className="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-brand-ivory/95 text-brand-purple border border-brand-gold flex items-center justify-center z-10"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
             </>
           )}
 
-          <div className="w-full max-w-lg aspect-[3/4] bg-brand-ivory border border-brand-gold/50 overflow-hidden shadow-2xl">
+          <div className="w-full max-w-lg aspect-[3/4] rounded-[24px] bg-brand-ivory border border-brand-gold/50 overflow-hidden shadow-2xl">
             <ProductVisual
               name={product.name}
               primaryImage={activeSlide?.imageUrl}
@@ -1028,7 +1028,7 @@ export function ProductDetailPage() {
       {/* Quick Size Guide Modal */}
       {sizeGuideOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-brand-charcoal/55">
-          <div className="bg-brand-ivory text-brand-charcoal max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 border border-brand-gold/50 shadow-2xl">
+          <div className="bg-brand-ivory text-brand-charcoal max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 rounded-[24px] border border-brand-gold/50 shadow-2xl">
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-brand-stone">
               <h2 className="font-editorial text-xl sm:text-2xl font-medium text-brand-charcoal">
                 {siteConfig.brandName} — Size Guide (Inches)
@@ -1037,7 +1037,7 @@ export function ProductDetailPage() {
                 type="button"
                 onClick={() => setSizeGuideOpen(false)}
                 aria-label="Close size guide"
-                className="w-10 h-10 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple shrink-0 -mr-1"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple hover:bg-brand-stone/60 transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1078,7 +1078,7 @@ export function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setSizeGuideOpen(false)}
-                className="px-4 py-2 bg-brand-purple text-brand-ivory font-medium hover:bg-brand-purple-hover transition-colors"
+                className="px-5 py-2 rounded-full bg-brand-purple text-brand-ivory font-medium hover:bg-brand-purple-hover transition-colors"
               >
                 Close
               </button>

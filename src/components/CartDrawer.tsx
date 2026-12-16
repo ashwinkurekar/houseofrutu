@@ -34,7 +34,7 @@ export function CartDrawer() {
 
       <aside
         aria-label="Shopping cart drawer"
-        className="relative w-[92vw] sm:w-full max-w-[440px] bg-brand-ivory text-brand-charcoal h-full flex flex-col justify-between shadow-2xl z-10 border-l border-brand-gold/40"
+        className="relative w-[92vw] sm:w-full max-w-[440px] bg-brand-ivory text-brand-charcoal h-full flex flex-col justify-between shadow-2xl z-10 border-l border-brand-gold/40 rounded-l-[24px] overflow-hidden"
       >
         <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-brand-stone flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -48,7 +48,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeDrawer}
             aria-label="Close shopping bag"
-            className="w-10 h-10 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple shrink-0"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple hover:bg-brand-stone/70 transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -76,7 +76,7 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-5">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <div className="w-14 h-14 bg-brand-stone border border-brand-gold/40 flex items-center justify-center mb-4">
+              <div className="w-14 h-14 rounded-full bg-brand-stone border border-brand-gold/40 flex items-center justify-center mb-4">
                 <ShoppingBag className="w-6 h-6 text-brand-purple" />
               </div>
               <p className="font-editorial text-2xl text-brand-charcoal">Your bag is empty</p>
@@ -86,7 +86,7 @@ export function CartDrawer() {
               <Link
                 to="/shop"
                 onClick={closeDrawer}
-                className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+                className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-purple text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
               >
                 <span>Continue Shopping</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -101,7 +101,7 @@ export function CartDrawer() {
                 <Link
                   to={`/product/${item.slug}`}
                   onClick={closeDrawer}
-                  className="w-20 aspect-[3/4] shrink-0 bg-brand-stone overflow-hidden"
+                  className="w-20 aspect-[3/4] shrink-0 rounded-[12px] bg-brand-stone overflow-hidden"
                 >
                   <ProductVisual
                     name={item.name}
@@ -126,7 +126,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => removeFromCart(item.cartItemId)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-brand-charcoal/55 hover:text-brand-purple p-2 -mr-1 shrink-0"
+                        className="w-8 h-8 rounded-full flex items-center justify-center text-brand-charcoal/55 hover:text-brand-purple hover:bg-brand-stone/60 -mr-1 shrink-0 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -137,12 +137,12 @@ export function CartDrawer() {
                   </div>
 
                   <div className="flex items-center justify-between pt-3 gap-2">
-                    <div className="inline-flex items-center border border-brand-charcoal/20 bg-brand-stone/35">
+                    <div className="inline-flex items-center rounded-full border border-brand-charcoal/20 bg-brand-stone/35 overflow-hidden">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
                         aria-label="Decrease quantity"
-                        className="w-9 h-9 flex items-center justify-center text-brand-charcoal hover:bg-brand-stone"
+                        className="w-9 h-9 rounded-full flex items-center justify-center text-brand-charcoal hover:bg-brand-stone transition-colors"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -153,7 +153,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
                         aria-label="Increase quantity"
-                        className="w-9 h-9 flex items-center justify-center text-brand-charcoal hover:bg-brand-stone"
+                        className="w-9 h-9 rounded-full flex items-center justify-center text-brand-charcoal hover:bg-brand-stone transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -194,14 +194,14 @@ export function CartDrawer() {
               <Link
                 to="/checkout"
                 onClick={closeDrawer}
-                className="w-full py-3.5 bg-brand-purple text-brand-ivory text-center text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+                className="w-full py-3.5 rounded-full bg-brand-purple text-brand-ivory text-center text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
               >
                 Proceed to Checkout
               </Link>
               <Link
                 to="/cart"
                 onClick={closeDrawer}
-                className="w-full py-2.5 bg-brand-ivory border border-brand-purple/50 hover:border-brand-purple text-brand-purple text-center text-xs font-medium transition-colors"
+                className="w-full py-2.5 rounded-full bg-brand-ivory border border-brand-purple/50 hover:border-brand-purple text-brand-purple text-center text-xs font-medium transition-colors"
               >
                 View Full Shopping Bag
               </Link>

@@ -75,7 +75,7 @@ export function HomePage() {
       />
 
       {/* A. LUXURY EDITORIAL HERO BANNER */}
-      <section className="relative w-full min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] flex items-end overflow-hidden bg-brand-stone">
+      <section className="relative w-full min-h-[460px] sm:min-h-[560px] lg:min-h-[650px] flex items-end overflow-hidden bg-brand-stone rounded-b-[24px] sm:rounded-b-[30px]">
         <img
           src={HERO_CAMPAIGN_IMAGE}
           alt={`${siteConfig.brandName} — ${siteConfig.tagline}`}
@@ -86,7 +86,7 @@ export function HomePage() {
         {/* Subtle antique-gold inset editorial hairline on tablet/desktop */}
         <div
           aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute inset-4 lg:inset-6 border border-brand-gold/40"
+          className="hidden sm:block pointer-events-none absolute inset-4 lg:inset-6 rounded-[20px] border border-brand-gold/40"
         />
 
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20 text-brand-ivory">
@@ -108,14 +108,14 @@ export function HomePage() {
           <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               to="/shop"
-              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
+              className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
             >
               <span>Shop Now</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/shop?edit=farshi-suits"
-              className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 border border-brand-gold/80 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.15em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.45)]"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-full border border-brand-gold/80 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.15em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.45)]"
             >
               <span>Explore Farshi Suits</span>
             </Link>
@@ -153,7 +153,7 @@ export function HomePage() {
               return (
                 <div
                   key={benefit.title}
-                  className="flex items-start gap-3 p-2.5 sm:p-3 bg-brand-ivory/65 border border-brand-gold/25"
+                  className="flex items-start gap-3 p-3 sm:p-3.5 rounded-[16px] bg-brand-ivory/75 border border-brand-gold/30"
                 >
                   <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-purple text-brand-gold border border-brand-gold/55 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
@@ -248,10 +248,13 @@ export function HomePage() {
             {SIGNATURE_COLLECTIONS.map((col) => (
               <article
                 key={col.id}
-                className="group bg-brand-ivory border border-brand-gold/40 hover:border-brand-purple flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-16px_rgba(50,26,61,0.24)]"
+                className="group bg-brand-ivory border border-brand-gold/40 hover:border-brand-purple rounded-[20px] p-2.5 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-16px_rgba(50,26,61,0.24)]"
               >
                 <div>
-                  <Link to={col.to} className="block aspect-[3/4] w-full overflow-hidden bg-brand-stone">
+                  <Link
+                    to={col.to}
+                    className="block aspect-[3/4] w-full rounded-[14px] overflow-hidden bg-brand-stone"
+                  >
                     <img
                       src={col.image}
                       alt={`${col.title} — ${col.subtitleBadge} at ${siteConfig.brandName}`}
@@ -259,7 +262,7 @@ export function HomePage() {
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </Link>
-                  <div className="p-4 sm:p-5">
+                  <div className="px-2 sm:px-3 pt-4 pb-2">
                     <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-brand-purple font-semibold">
                       {col.subtitleBadge}
                     </p>
@@ -271,10 +274,10 @@ export function HomePage() {
                     </p>
                   </div>
                 </div>
-                <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1">
+                <div className="px-2 sm:px-3 pb-2.5 pt-1">
                   <Link
                     to={col.to}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple border-b border-brand-gold pb-0.5 hover:text-brand-purple-hover"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-brand-gold/50 bg-brand-stone/45 text-xs font-semibold uppercase tracking-[0.14em] text-brand-purple hover:bg-brand-purple hover:text-brand-ivory transition-colors"
                   >
                     <span>Shop Now</span>
                     <ArrowRight className="w-3.5 h-3.5 text-brand-gold transition-transform group-hover:translate-x-1" />
@@ -315,11 +318,11 @@ export function HomePage() {
 
       {/* F. PREMIUM VELVET PURPLE PROMOTIONAL BANNER */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 lg:pb-20">
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 bg-brand-purple text-brand-ivory border border-brand-gold/70 items-stretch overflow-hidden">
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 bg-brand-purple text-brand-ivory border border-brand-gold/70 rounded-[28px] items-stretch overflow-hidden">
           <div className="lg:col-span-6 p-6 sm:p-12 lg:p-16 flex flex-col justify-center relative">
             <div
               aria-hidden="true"
-              className="hidden sm:block pointer-events-none absolute inset-3 border border-brand-gold/25"
+              className="hidden sm:block pointer-events-none absolute inset-3.5 rounded-[20px] border border-brand-gold/25"
             />
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2">
@@ -337,13 +340,13 @@ export function HomePage() {
               <div className="mt-7 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
                 <Link
                   to="/shop?edit=kurtis-fusion"
-                  className="px-6 py-3.5 bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
+                  className="px-6 py-3.5 rounded-full bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
                 >
                   Shop Kurtis / Fusion
                 </Link>
                 <Link
                   to="/new-arrivals"
-                  className="px-6 py-3.5 border border-brand-gold/75 text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
+                  className="px-6 py-3.5 rounded-full border border-brand-gold/75 text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
                 >
                   View New Arrivals
                 </Link>
@@ -432,7 +435,7 @@ export function HomePage() {
           </div>
 
           {loadingReviews ? (
-            <div className="p-8 bg-brand-stone/60 border border-brand-gold/30 text-center text-xs text-brand-charcoal/70">
+            <div className="p-8 rounded-[20px] bg-brand-stone/60 border border-brand-gold/30 text-center text-xs text-brand-charcoal/70">
               Loading verified customer reviews...
             </div>
           ) : recentReviews.length > 0 ? (
@@ -440,7 +443,7 @@ export function HomePage() {
               {recentReviews.map((review) => (
                 <blockquote
                   key={review.id}
-                  className="p-6 sm:p-7 bg-brand-stone border border-brand-gold/40 flex flex-col justify-between"
+                  className="p-6 sm:p-7 rounded-[20px] bg-brand-stone border border-brand-gold/40 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-1 mb-3">
@@ -485,7 +488,7 @@ export function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="p-8 sm:p-10 bg-brand-stone/60 border border-brand-gold/35 text-center space-y-2">
+            <div className="p-8 sm:p-10 rounded-[24px] bg-brand-stone/60 border border-brand-gold/35 text-center space-y-2">
               <p className="font-editorial text-2xl text-brand-charcoal">
                 No verified customer reviews published yet
               </p>
@@ -500,10 +503,10 @@ export function HomePage() {
       {/* I. NEWSLETTER & FIRST-ORDER WELCOME OFFER SECTION */}
       <section className="bg-brand-stone/75 border-t border-brand-gold/35">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="relative max-w-3xl mx-auto p-6 sm:p-12 bg-brand-purple text-brand-ivory border border-brand-gold/70 text-center shadow-[0_22px_50px_-24px_rgba(50,26,61,0.45)]">
+          <div className="relative max-w-3xl mx-auto p-6 sm:p-12 rounded-[28px] bg-brand-purple text-brand-ivory border border-brand-gold/70 text-center shadow-[0_22px_50px_-24px_rgba(50,26,61,0.45)] overflow-hidden">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-2 sm:inset-3 border border-brand-gold/30"
+              className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-[20px] border border-brand-gold/30"
             />
             <div className="relative z-10">
               <p className="text-[11px] uppercase tracking-[0.2em] text-brand-gold font-semibold">
@@ -533,11 +536,11 @@ export function HomePage() {
                     if (newsletterError) setNewsletterError('');
                   }}
                   placeholder="Enter your email address"
-                  className="flex-1 min-w-0 min-h-[44px] px-4 py-3 bg-brand-ivory/10 border border-brand-gold/55 text-brand-ivory placeholder:text-brand-ivory/65 text-sm focus:outline-none focus:border-brand-gold"
+                  className="flex-1 min-w-0 min-h-[44px] px-5 py-3 rounded-full bg-brand-ivory/10 border border-brand-gold/55 text-brand-ivory placeholder:text-brand-ivory/65 text-sm focus:outline-none focus:border-brand-gold"
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-7 py-3 bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-7 py-3 rounded-full bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors whitespace-nowrap shrink-0"
                 >
                   Subscribe
                 </button>
@@ -558,7 +561,7 @@ export function HomePage() {
               )}
 
               {newsletterSubmitted && (
-                <div className="mt-4 max-w-lg mx-auto p-3.5 bg-brand-ivory/10 border border-brand-gold/45 text-xs text-brand-ivory flex items-start gap-2.5 text-left">
+                <div className="mt-4 max-w-lg mx-auto p-3.5 rounded-[16px] bg-brand-ivory/10 border border-brand-gold/45 text-xs text-brand-ivory flex items-start gap-2.5 text-left">
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-brand-gold" />
                   <span>
                     Email format validated for <strong>{newsletterEmail.trim()}</strong>. Newsletter storage is currently in frontend preview mode and will be activated once a dedicated mailing integration is connected.

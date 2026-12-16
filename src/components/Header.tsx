@@ -338,7 +338,7 @@ export function Header() {
               setIsMobileDrawerOpen(false);
             }}
             aria-label="Search products"
-            className="w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
           >
             <Search className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
           </button>
@@ -346,11 +346,11 @@ export function Header() {
           <Link
             to="/wishlist"
             aria-label={`Wishlist (${wishlistCount} saved items)`}
-            className="relative w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
+            className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
           >
             <Heart className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
             {wishlistCount > 0 && (
-              <span className="absolute top-1.5 right-0.5 sm:right-1 min-w-[15px] h-4 px-1 bg-brand-purple text-brand-ivory text-[10px] font-semibold flex items-center justify-center tabular-nums">
+              <span className="absolute top-1 right-0.5 sm:right-1 min-w-[16px] h-4 px-1 rounded-full bg-brand-purple text-brand-ivory text-[10px] font-semibold flex items-center justify-center tabular-nums">
                 {wishlistCount}
               </span>
             )}
@@ -359,7 +359,7 @@ export function Header() {
           <Link
             to="/account"
             aria-label="Customer account"
-            className="w-8 h-10 min-[375px]:w-9 sm:w-10 sm:h-10 flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
           >
             <User className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
           </Link>
@@ -373,7 +373,7 @@ export function Header() {
               openDrawer();
             }}
             aria-label={`Shopping cart with ${itemCount} items`}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 border border-brand-gold/60 hover:border-brand-purple bg-brand-stone/40 hover:bg-brand-stone text-brand-charcoal text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-full border border-brand-gold/60 hover:border-brand-purple bg-brand-stone/40 hover:bg-brand-stone text-brand-charcoal text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
           >
             <ShoppingBag className="w-4 h-4 shrink-0 text-brand-purple" />
             <span className="hidden sm:inline">Cart</span>
@@ -388,7 +388,7 @@ export function Header() {
         <div
           onMouseEnter={handleMenuMouseEnter}
           onMouseLeave={handleMenuMouseLeave}
-          className="hidden lg:block absolute left-0 right-0 top-16 bg-brand-ivory border-b border-brand-stone shadow-[0_24px_48px_-12px_rgba(41,35,33,0.16)] z-50"
+          className="hidden lg:block absolute left-0 right-0 top-16 bg-brand-ivory border-b border-brand-stone rounded-b-[24px] overflow-hidden shadow-[0_24px_48px_-12px_rgba(41,35,33,0.16)] z-50"
         >
           <div className="max-w-[1440px] mx-auto px-8 py-8">
             <div className="grid grid-cols-5 xl:grid-cols-9 gap-6 pb-8 border-b border-brand-stone">
@@ -422,7 +422,7 @@ export function Header() {
                 <Link
                   key={feat.title}
                   to={feat.to}
-                  className="group relative h-36 overflow-hidden bg-brand-stone border border-brand-gold/30 flex items-end"
+                  className="group relative h-36 rounded-[18px] overflow-hidden bg-brand-stone border border-brand-gold/30 flex items-end"
                 >
                   <img
                     src={feat.image}
@@ -447,9 +447,12 @@ export function Header() {
 
       {/* Search Overlay */}
       {isSearchOpen && (
-        <div className="absolute left-0 right-0 top-16 bg-brand-ivory border-b border-brand-stone shadow-[0_20px_40px_-15px_rgba(41,35,33,0.16)] z-50 max-h-[80vh] overflow-y-auto">
+        <div className="absolute left-0 right-0 top-16 bg-brand-ivory border-b border-brand-stone rounded-b-[24px] shadow-[0_20px_40px_-15px_rgba(41,35,33,0.16)] z-50 max-h-[80vh] overflow-y-auto">
           <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-5 sm:py-6">
-            <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 sm:gap-3 border-b border-brand-purple pb-2">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center gap-2 sm:gap-3 rounded-full bg-brand-stone/45 border border-brand-purple/40 focus-within:border-brand-purple px-3.5 sm:px-5 py-1.5"
+            >
               <Search className="w-4 h-4 sm:w-5 sm:h-5 text-brand-purple shrink-0" />
               <input
                 ref={searchInputRef}
@@ -457,11 +460,11 @@ export function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search kurtis, linen co-ords, dresses..."
-                className="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none py-1.5"
               />
               <button
                 type="submit"
-                className="px-3 sm:px-4 py-2 bg-brand-purple text-brand-ivory text-xs font-medium whitespace-nowrap shrink-0 hover:bg-brand-purple-hover transition-colors"
+                className="px-4 sm:px-5 py-2 rounded-full bg-brand-purple text-brand-ivory text-xs font-medium whitespace-nowrap shrink-0 hover:bg-brand-purple-hover transition-colors"
               >
                 Search
               </button>
@@ -469,7 +472,7 @@ export function Header() {
                 type="button"
                 onClick={() => setIsSearchOpen(false)}
                 aria-label="Close search"
-                className="w-9 h-9 flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple shrink-0"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-brand-charcoal/70 hover:text-brand-purple hover:bg-brand-ivory transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -493,9 +496,9 @@ export function Header() {
                         <Link
                           key={p.id}
                           to={`/product/${p.slug}`}
-                          className="flex items-center gap-3 p-2 hover:bg-brand-stone/70 border border-transparent hover:border-brand-gold/50 transition-colors"
+                          className="flex items-center gap-3 p-2.5 rounded-[14px] hover:bg-brand-stone/70 border border-transparent hover:border-brand-gold/50 transition-colors"
                         >
-                          <div className="w-12 h-16 shrink-0 overflow-hidden bg-brand-stone">
+                          <div className="w-12 h-16 shrink-0 rounded-[10px] overflow-hidden bg-brand-stone">
                             <ProductVisual
                               name={p.name}
                               primaryImage={p.primaryImage}
@@ -543,10 +546,10 @@ export function Header() {
             />
             <aside
               aria-label="Mobile navigation"
-              className="relative z-10 w-[88vw] max-w-[340px] h-[100dvh] max-h-screen bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 overflow-y-auto overscroll-contain flex flex-col justify-between shadow-2xl"
+              className="relative z-10 w-[88vw] max-w-[340px] h-[100dvh] max-h-screen bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 rounded-r-[24px] overflow-y-auto overscroll-contain flex flex-col justify-between shadow-2xl"
             >
               <div>
-                <div className="flex items-center justify-between px-5 py-4 bg-brand-purple text-brand-ivory border-b border-brand-gold/60">
+                <div className="flex items-center justify-between px-5 py-4 bg-brand-purple text-brand-ivory border-b border-brand-gold/60 rounded-tr-[24px]">
                   <div>
                     <Link
                       to="/"
@@ -563,7 +566,7 @@ export function Header() {
                     type="button"
                     onClick={() => setIsMobileDrawerOpen(false)}
                     aria-label="Close mobile menu"
-                    className="w-11 h-11 -mr-2 flex items-center justify-center text-brand-ivory hover:text-brand-gold transition-colors shrink-0"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-brand-ivory hover:text-brand-gold hover:bg-brand-ivory/10 transition-colors shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -650,7 +653,7 @@ export function Header() {
                 </div>
               </div>
 
-              <div className="px-5 sm:px-6 py-5 mt-4 bg-brand-stone/70 border-t border-brand-gold/30 text-xs text-brand-charcoal/80 space-y-1.5">
+              <div className="mx-4 mb-4 px-5 py-4 rounded-[18px] bg-brand-stone/80 border border-brand-gold/35 text-xs text-brand-charcoal/80 space-y-1.5">
                 <p className="font-semibold text-brand-purple">Customer Care</p>
                 <p>WhatsApp: {siteConfig.whatsapp.displayNumber}</p>
                 <p>

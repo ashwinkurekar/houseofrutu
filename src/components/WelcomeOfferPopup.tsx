@@ -247,11 +247,11 @@ export function WelcomeOfferPopup() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-[84vw] max-w-[336px] sm:w-full sm:max-w-[780px] max-h-[82dvh] sm:max-h-[92dvh] overflow-y-auto overscroll-contain bg-brand-ivory border border-brand-gold/75 shadow-[0_28px_70px_rgba(41,35,33,0.38)]">
+      <div className="relative z-10 w-[84vw] max-w-[336px] sm:w-full sm:max-w-[780px] max-h-[82dvh] sm:max-h-[92dvh] overflow-y-auto overscroll-contain bg-brand-ivory border border-brand-gold/75 rounded-[26px] sm:rounded-[28px] shadow-[0_28px_70px_rgba(41,35,33,0.38)]">
         {/* Subtle inset atelier gold hairline frame */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-1.5 sm:inset-2.5 border border-brand-gold/35 z-20"
+          className="pointer-events-none absolute inset-1.5 sm:inset-2.5 rounded-[20px] border border-brand-gold/35 z-20"
         />
 
         {/* Accessible Close Button */}
@@ -259,7 +259,7 @@ export function WelcomeOfferPopup() {
           type="button"
           onClick={() => dismissPopup('dismissed')}
           aria-label="Close welcome offer"
-          className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-30 w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center bg-brand-ivory/95 text-brand-purple hover:text-brand-charcoal sm:bg-brand-purple/90 sm:text-brand-ivory sm:hover:text-brand-gold border border-brand-gold/65 transition-colors"
+          className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center bg-brand-ivory/95 text-brand-purple hover:text-brand-charcoal sm:bg-brand-purple/90 sm:text-brand-ivory sm:hover:text-brand-gold border border-brand-gold/65 transition-colors"
         >
           <X className="w-4 h-4 sm:w-5 sm:h-5" />
         </button>
@@ -351,7 +351,7 @@ export function WelcomeOfferPopup() {
               <button
                 type="button"
                 onClick={handleClaimSignup}
-                className="w-full min-h-[42px] sm:min-h-[48px] px-4 sm:px-5 py-2.5 sm:py-3.5 bg-brand-gold text-brand-charcoal hover:bg-brand-ivory hover:text-brand-purple text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                className="w-full min-h-[42px] sm:min-h-[48px] px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-brand-gold text-brand-charcoal hover:bg-brand-ivory hover:text-brand-purple text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
               >
                 <span>
                   {user ? 'SHOP & CLAIM YOUR 10% OFF' : 'SIGN UP & CLAIM YOUR 10% OFF'}

@@ -30,7 +30,7 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="lg:col-span-6 aspect-[16/10] overflow-hidden bg-brand-stone border border-brand-gold/35">
+          <div className="lg:col-span-6 aspect-[16/10] overflow-hidden rounded-[24px] bg-brand-stone border border-brand-gold/35">
             <img
               src={HERO_CAMPAIGN_IMAGE}
               alt={`${siteConfig.brandName} studio campaign`}
@@ -74,7 +74,7 @@ export function AboutPage() {
       <section className="bg-brand-stone border-y border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="aspect-[3/4] overflow-hidden bg-brand-ivory border border-brand-gold/35">
+            <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-brand-ivory border border-brand-gold/35">
               <img
                 src={CATEGORY_IMAGES.kurtis}
                 alt="Printed cotton kurti tailoring"
@@ -82,7 +82,7 @@ export function AboutPage() {
                 className="w-full h-full object-cover object-top"
               />
             </div>
-            <div className="aspect-[3/4] overflow-hidden bg-brand-ivory border border-brand-gold/35 mt-4 sm:mt-8">
+            <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-brand-ivory border border-brand-gold/35 mt-4 sm:mt-8">
               <img
                 src={CATEGORY_IMAGES.accessories}
                 alt="Structured canvas and leather-trimmed tote bag"
@@ -124,7 +124,7 @@ export function AboutPage() {
                 },
               ].map((item) => (
                 <li key={item.title} className="flex items-start gap-3.5">
-                  <span className="w-6 h-6 bg-brand-purple text-brand-ivory border border-brand-gold/50 flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-brand-purple text-brand-ivory border border-brand-gold/50 flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5 text-brand-gold" />
                   </span>
                   <div className="min-w-0">
@@ -149,14 +149,14 @@ export function AboutPage() {
             <div className="pt-4 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Link
                 to="/shop"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full hover:bg-brand-purple-hover transition-colors"
               >
                 <span>Explore Collection</span>
                 <ArrowRight className="w-4 h-4 shrink-0 text-brand-gold" />
               </Link>
               <Link
                 to="/contact"
-                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] rounded-full bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
               >
                 <span>Visit &amp; Contact Studio</span>
               </Link>

@@ -198,14 +198,14 @@ export function CatalogExplorer({
           Search Collection
         </label>
         <div className="relative">
-          <Search className="w-4 h-4 text-brand-charcoal/55 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-brand-charcoal/55 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             id="catalog-search"
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Name, fabric, SKU..."
-            className="w-full pl-9 pr-3 py-2.5 bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-brand-ivory border border-brand-charcoal/20 focus:border-brand-purple text-sm text-brand-charcoal placeholder:text-brand-charcoal/50 focus:outline-none"
           />
         </div>
       </div>
@@ -220,7 +220,7 @@ export function CatalogExplorer({
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`w-full text-left px-3 py-2 text-sm border transition-colors ${
+              className={`w-full text-left px-3.5 py-2 rounded-[12px] text-sm border transition-colors ${
                 selectedCategory === 'all'
                   ? 'bg-brand-purple text-brand-ivory font-medium border-brand-gold'
                   : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
@@ -233,7 +233,7 @@ export function CatalogExplorer({
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`w-full text-left px-3 py-2 text-sm border transition-colors ${
+                className={`w-full text-left px-3.5 py-2 rounded-[12px] text-sm border transition-colors ${
                   selectedCategory === cat.slug
                     ? 'bg-brand-purple text-brand-ivory font-medium border-brand-gold'
                     : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
@@ -257,7 +257,7 @@ export function CatalogExplorer({
               key={range.id}
               type="button"
               onClick={() => setSelectedPriceRange(range.id)}
-              className={`w-full text-left px-3 py-2 text-sm border transition-colors ${
+              className={`w-full text-left px-3.5 py-2 rounded-[12px] text-sm border transition-colors ${
                 selectedPriceRange === range.id
                   ? 'bg-brand-purple text-brand-ivory font-medium border-brand-gold'
                   : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
@@ -278,7 +278,7 @@ export function CatalogExplorer({
           <button
             type="button"
             onClick={() => setSelectedSize('all')}
-            className={`px-3 py-1.5 text-xs border transition-colors ${
+            className={`px-3.5 py-1.5 rounded-full text-xs border transition-colors ${
               selectedSize === 'all'
                 ? 'border-brand-purple bg-brand-purple text-brand-ivory ring-1 ring-brand-gold/50'
                 : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-purple'
@@ -291,7 +291,7 @@ export function CatalogExplorer({
               key={sz}
               type="button"
               onClick={() => setSelectedSize(sz)}
-              className={`px-3 py-1.5 text-xs border transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full text-xs border transition-colors ${
                 selectedSize === sz
                   ? 'border-brand-purple bg-brand-purple text-brand-ivory ring-1 ring-brand-gold/50'
                   : 'border-brand-charcoal/20 text-brand-charcoal/80 hover:border-brand-purple'
@@ -312,7 +312,7 @@ export function CatalogExplorer({
           <button
             type="button"
             onClick={() => setSelectedColor('all')}
-            className={`w-full text-left px-3 py-1.5 text-xs border transition-colors ${
+            className={`w-full text-left px-3.5 py-1.5 rounded-[12px] text-xs border transition-colors ${
               selectedColor === 'all'
                 ? 'border-brand-purple bg-brand-purple text-brand-ivory'
                 : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
@@ -325,14 +325,14 @@ export function CatalogExplorer({
               key={col.name}
               type="button"
               onClick={() => setSelectedColor(col.name)}
-              className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-xs transition-colors ${
+              className={`w-full flex items-center gap-2.5 px-3.5 py-1.5 rounded-[12px] text-xs transition-colors ${
                 selectedColor === col.name
                   ? 'bg-brand-purple text-brand-ivory font-medium'
                   : 'text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
               <span
-                className="w-3.5 h-3.5 border border-brand-charcoal/25 shrink-0"
+                className="w-3.5 h-3.5 rounded-full border border-brand-charcoal/25 shrink-0"
                 style={{ backgroundColor: col.hex }}
               />
               <span className="truncate">{col.name}</span>
@@ -345,7 +345,7 @@ export function CatalogExplorer({
         <button
           type="button"
           onClick={handleClearFilters}
-          className="w-full py-2.5 border border-brand-purple text-xs font-medium uppercase tracking-[0.12em] text-brand-purple hover:bg-brand-purple hover:text-brand-ivory transition-colors"
+          className="w-full py-2.5 rounded-full border border-brand-purple text-xs font-medium uppercase tracking-[0.12em] text-brand-purple hover:bg-brand-purple hover:text-brand-ivory transition-colors"
         >
           Clear All Filters
         </button>
@@ -383,7 +383,7 @@ export function CatalogExplorer({
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 px-4 py-2 min-h-[40px] bg-brand-stone/60 border border-brand-gold/50 text-xs font-medium text-brand-charcoal"
+              className="lg:hidden inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full bg-brand-stone/60 border border-brand-gold/50 text-xs font-medium text-brand-charcoal"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-brand-purple" />
               <span>Filters</span>
@@ -413,7 +413,7 @@ export function CatalogExplorer({
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="flex-1 sm:flex-none px-3 py-2 min-h-[40px] bg-brand-ivory border border-brand-charcoal/25 focus:border-brand-purple text-xs sm:text-sm text-brand-charcoal focus:outline-none"
+              className="flex-1 sm:flex-none px-4 py-2 min-h-[40px] rounded-full bg-brand-ivory border border-brand-charcoal/25 focus:border-brand-purple text-xs sm:text-sm text-brand-charcoal focus:outline-none"
             >
               <option value="newest">Newest Arrivals</option>
               <option value="popular">Popularity</option>
@@ -425,13 +425,13 @@ export function CatalogExplorer({
 
         {/* Main Sidebar + Grid */}
         <div className="pt-7 sm:pt-8 grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-10">
-          <aside className="hidden lg:block">
+          <aside className="hidden lg:block p-5 rounded-[20px] bg-brand-stone/35 border border-brand-gold/30 self-start">
             <FilterControls />
           </aside>
 
           <div className="min-w-0">
             {filteredProducts.length === 0 ? (
-              <div className="py-14 sm:py-16 px-6 bg-brand-stone border border-brand-gold/40 text-center">
+              <div className="py-14 sm:py-16 px-6 rounded-[24px] bg-brand-stone border border-brand-gold/40 text-center">
                 <p className="font-editorial text-2xl text-brand-charcoal">
                   No silhouettes matched your selection
                 </p>
@@ -442,7 +442,7 @@ export function CatalogExplorer({
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="mt-6 px-6 py-3 bg-brand-purple text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
+                  className="mt-6 px-7 py-3 rounded-full bg-brand-purple text-brand-ivory text-xs font-medium uppercase tracking-[0.14em] hover:bg-brand-purple-hover transition-colors"
                 >
                   Clear All Filters
                 </button>
@@ -466,8 +466,8 @@ export function CatalogExplorer({
             onClick={() => setMobileFiltersOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative w-[88vw] max-w-[320px] bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 h-full overflow-y-auto z-10 shadow-2xl">
-            <div className="flex items-center justify-between px-5 py-4 mb-5 bg-brand-purple text-brand-ivory border-b border-brand-gold/60">
+          <aside className="relative w-[88vw] max-w-[320px] bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 rounded-r-[24px] h-full overflow-y-auto z-10 shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-4 mb-5 bg-brand-purple text-brand-ivory border-b border-brand-gold/60 rounded-tr-[24px]">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">
                 Filter Products
               </span>
@@ -475,7 +475,7 @@ export function CatalogExplorer({
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="w-10 h-10 flex items-center justify-center text-brand-ivory hover:text-brand-gold -mr-2"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-brand-ivory hover:text-brand-gold hover:bg-brand-ivory/10 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
