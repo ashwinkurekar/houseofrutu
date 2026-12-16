@@ -23,12 +23,12 @@ export const ORDER_STATUS_MESSAGES: Record<
   confirmed: {
     label: 'Confirmed',
     headline: 'Your Order Is Confirmed',
-    note: 'Thank you for choosing HOUSE OF RUTU. Our team has confirmed your payment and queued your pieces for quality checks and ivory-and-deep-purple studio packing.',
+    note: 'Thank you for choosing HOUSE OF RUTU. Our team has confirmed your payment and queued your pieces for quality checks and ivory-and-velvet-purple studio packing.',
   },
   packed: {
     label: 'Packed at Atelier',
     headline: 'Your Garments Are Thoughtfully Packed',
-    note: 'Your pieces have been wrapped in warm ivory tissue paper, sealed with our deep purple and antique-gold emblem, and prepared inside a protective shipper.',
+    note: 'Your pieces have been wrapped in warm ivory tissue paper, sealed with our velvet purple and antique-gold emblem, and prepared inside a protective shipper.',
   },
   shipped: {
     label: 'Shipped',
@@ -68,7 +68,7 @@ export function buildOrderConfirmationEmailText(input: BrandOrderTemplateInput):
     itemsLine ? itemsLine.trimEnd() : null,
     '',
     'Studio Packing Care:',
-    `Each garment is prepared in warm ivory tissue paper, sealed in our deep-purple-and-gold studio presentation, and dispatched in a protective shipper with a thank-you note.`,
+    `Each garment is prepared in warm ivory tissue paper, sealed in our velvet-purple-and-gold studio presentation, and dispatched in a protective shipper with a thank-you note.`,
     '',
     `Track your order anytime in My Account: ${siteConfig.productionUrl}/account`,
     `Customer Support (WhatsApp): ${siteConfig.whatsapp.displayNumber}`,
@@ -93,14 +93,14 @@ export function buildOrderConfirmationEmailHtml(input: BrandOrderTemplateInput):
 <body style="margin:0;padding:24px;background-color:#E9DFD1;font-family:Manrope,-apple-system,BlinkMacSystemFont,sans-serif;color:#292321;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background-color:#F4EBDD;border:1px solid #B08A4A;">
     <tr>
-      <td style="background-color:#36013F;padding:28px 32px;text-align:center;border-bottom:2px solid #B08A4A;">
+      <td style="background-color:#321A3D;padding:28px 32px;text-align:center;border-bottom:2px solid #B08A4A;">
         <p style="margin:0;color:#B08A4A;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;">${siteConfig.tagline}</p>
         <h1 style="margin:8px 0 0;color:#F4EBDD;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;letter-spacing:0.08em;">HOUSE OF RUTU</h1>
       </td>
     </tr>
     <tr>
       <td style="padding:32px;">
-        <p style="margin:0 0 8px;color:#36013F;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;">Order Confirmation</p>
+        <p style="margin:0 0 8px;color:#321A3D;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;">Order Confirmation</p>
         <h2 style="margin:0 0 16px;color:#292321;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500;">Thank You, ${input.customerName}</h2>
         <p style="margin:0 0 20px;color:#292321;font-size:14px;line-height:1.65;">
           Your order <strong>#${input.orderNumber}</strong> is confirmed and being prepared with care at HOUSE OF RUTU.
@@ -108,14 +108,14 @@ export function buildOrderConfirmationEmailHtml(input: BrandOrderTemplateInput):
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#E9DFD1;border:1px solid #B08A4A;padding:16px 20px;margin-bottom:24px;">
           <tr>
             <td style="padding:8px 0;color:#292321;opacity:0.75;font-size:13px;">Order Number</td>
-            <td style="padding:8px 0;text-align:right;font-weight:600;color:#36013F;font-size:13px;">${input.orderNumber}</td>
+            <td style="padding:8px 0;text-align:right;font-weight:600;color:#321A3D;font-size:13px;">${input.orderNumber}</td>
           </tr>
           ${amountRow}
         </table>
         <p style="margin:0 0 20px;color:#292321;font-size:13px;line-height:1.6;">
           For sizing questions or order assistance, message our client care desk on WhatsApp at <strong>${siteConfig.whatsapp.displayNumber}</strong>.
         </p>
-        <a href="${siteConfig.productionUrl}/account" style="display:inline-block;padding:12px 24px;background-color:#36013F;color:#F4EBDD;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;border:1px solid #B08A4A;">View Order in My Account</a>
+        <a href="${siteConfig.productionUrl}/account" style="display:inline-block;padding:12px 24px;background-color:#321A3D;color:#F4EBDD;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;border:1px solid #B08A4A;">View Order in My Account</a>
       </td>
     </tr>
     <tr>

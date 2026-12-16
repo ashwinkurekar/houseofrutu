@@ -18,7 +18,7 @@ interface ProductVisualProps {
 
 function darkenHex(hex: string, amount = 0.22): string {
   const clean = hex.replace('#', '');
-  if (clean.length !== 6) return '#36013F';
+  if (clean.length !== 6) return '#321A3D';
   const num = parseInt(clean, 16);
   const r = Math.max(0, Math.round(((num >> 16) & 255) * (1 - amount)));
   const g = Math.max(0, Math.round(((num >> 8) & 255) * (1 - amount)));
@@ -158,7 +158,7 @@ function GarmentPlateSVG({
             <line x1="10" y1="0" x2="10" y2="12" stroke={shadeColor} strokeOpacity="0.2" strokeWidth="0.6" />
           </pattern>
           <filter id={`shadow-${uid}`} x="-15%" y="-10%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#36013F" floodOpacity="0.12" />
+            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#321A3D" floodOpacity="0.12" />
           </filter>
         </defs>
 

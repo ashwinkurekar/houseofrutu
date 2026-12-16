@@ -46,10 +46,10 @@ export const siteConfig = {
     cancellationWindowPlaceholder: '[Cancellation cutoff before dispatch — Owner to Confirm]',
   },
   packaging: {
-    bagAndTissue: 'Ivory or deep purple shopping bags paired with warm ivory tissue paper.',
-    sealEmblem: 'Deep purple seal sticker finished with an antique-gold emblem.',
+    bagAndTissue: 'Ivory or velvet purple shopping bags paired with warm ivory tissue paper.',
+    sealEmblem: 'Velvet purple seal sticker finished with an antique-gold emblem.',
     shipperAndNote:
-      'Protective, correctly sized e-commerce shipper containing an ivory thank-you card with deep purple typography and antique-gold accent.',
+      'Protective, correctly sized e-commerce shipper containing an ivory thank-you card with velvet purple typography and antique-gold accent.',
   },
   social: {
     instagramLabel: '@houseofrutu',

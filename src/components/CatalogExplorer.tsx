@@ -220,10 +220,10 @@ export function CatalogExplorer({
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`w-full text-left px-3 py-2 text-sm transition-colors ${
+              className={`w-full text-left px-3 py-2 text-sm border transition-colors ${
                 selectedCategory === 'all'
-                  ? 'bg-brand-purple text-brand-ivory font-medium border-l-2 border-brand-gold'
-                  : 'text-brand-charcoal/80 hover:bg-brand-stone'
+                  ? 'bg-brand-purple text-brand-ivory font-medium border-brand-gold'
+                  : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
               All Categories
@@ -233,10 +233,10 @@ export function CatalogExplorer({
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
-                className={`w-full text-left px-3 py-2 text-sm transition-colors ${
+                className={`w-full text-left px-3 py-2 text-sm border transition-colors ${
                   selectedCategory === cat.slug
-                    ? 'bg-brand-purple text-brand-ivory font-medium border-l-2 border-brand-gold'
-                    : 'text-brand-charcoal/80 hover:bg-brand-stone'
+                    ? 'bg-brand-purple text-brand-ivory font-medium border-brand-gold'
+                    : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
                 }`}
               >
                 {cat.label}
@@ -257,10 +257,10 @@ export function CatalogExplorer({
               key={range.id}
               type="button"
               onClick={() => setSelectedPriceRange(range.id)}
-              className={`w-full text-left px-3 py-2 text-sm transition-colors ${
+              className={`w-full text-left px-3 py-2 text-sm border transition-colors ${
                 selectedPriceRange === range.id
-                  ? 'bg-brand-purple text-brand-ivory font-medium border-l-2 border-brand-gold'
-                  : 'text-brand-charcoal/80 hover:bg-brand-stone'
+                  ? 'bg-brand-purple text-brand-ivory font-medium border-brand-gold'
+                  : 'border-transparent text-brand-charcoal/80 hover:bg-brand-stone'
               }`}
             >
               {range.label}
@@ -466,21 +466,23 @@ export function CatalogExplorer({
             onClick={() => setMobileFiltersOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative w-[88vw] max-w-[320px] bg-brand-ivory text-brand-charcoal border-r border-brand-gold/40 h-full overflow-y-auto p-5 sm:p-6 z-10 shadow-2xl">
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-brand-stone">
-              <span className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-purple">
+          <aside className="relative w-[88vw] max-w-[320px] bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 h-full overflow-y-auto z-10 shadow-2xl">
+            <div className="flex items-center justify-between px-5 py-4 mb-5 bg-brand-purple text-brand-ivory border-b border-brand-gold/60">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">
                 Filter Products
               </span>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="w-10 h-10 flex items-center justify-center text-brand-purple -mr-1"
+                className="w-10 h-10 flex items-center justify-center text-brand-ivory hover:text-brand-gold -mr-2"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <FilterControls />
+            <div className="px-5 pb-6">
+              <FilterControls />
+            </div>
           </aside>
         </div>
       )}

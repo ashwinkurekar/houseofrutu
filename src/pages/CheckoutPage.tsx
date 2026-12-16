@@ -242,7 +242,7 @@ export function CheckoutPage() {
           contact: shippingPayload.phone,
         },
         theme: {
-          color: '#36013F',
+          color: '#321A3D',
         },
         handler: async (response: {
           razorpay_order_id: string;

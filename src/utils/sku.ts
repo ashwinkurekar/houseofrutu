@@ -13,7 +13,7 @@ export const SKU_COLLECTION_CODES = [
 ] as const;
 
 export const SKU_COLOR_PRESETS = [
-  { code: 'PRP', label: 'PRP — Deep Purple' },
+  { code: 'PRP', label: 'PRP — Velvet Purple' },
   { code: 'WIN', label: 'WIN — Wine Burgundy' },
   { code: 'IVR', label: 'IVR — Warm Ivory' },
   { code: 'GLD', label: 'GLD — Antique Gold' },

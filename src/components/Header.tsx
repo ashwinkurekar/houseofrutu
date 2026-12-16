@@ -255,37 +255,55 @@ export function Header() {
   };
 
   return (
-    <header
-      className="sticky top-0 z-40 bg-brand-ivory/95 backdrop-blur-sm border-b border-brand-stone"
-      onMouseLeave={handleMenuMouseLeave}
-    >
-      <div className="max-w-[1440px] mx-auto px-2.5 min-[375px]:px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Zone 1: Menu Trigger + Brand Wordmark */}
-        <div className="flex items-center gap-1.5 min-[375px]:gap-2.5 sm:gap-3.5 min-w-0 shrink-0">
-          <button
-            type="button"
-            onClick={handleMenuButtonClick}
-            onMouseEnter={handleMenuMouseEnter}
-            aria-expanded={isMegaMenuOpen || isMobileDrawerOpen}
-            aria-label={isMegaMenuOpen || isMobileDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center gap-2 w-9 h-9 min-[400px]:w-auto min-[400px]:h-auto min-[400px]:px-3.5 min-[400px]:py-2 bg-brand-purple text-brand-ivory border border-brand-gold/40 text-xs font-medium tracking-wide rounded-full hover:bg-brand-purple-hover transition-colors whitespace-nowrap shrink-0"
-          >
-            {isMegaMenuOpen || isMobileDrawerOpen ? (
-              <X className="w-4 h-4 min-[400px]:w-3.5 min-[400px]:h-3.5" />
-            ) : (
-              <Menu className="w-4 h-4 min-[400px]:w-3.5 min-[400px]:h-3.5" />
-            )}
-            <span className="hidden min-[400px]:inline">Menu</span>
-          </button>
-
-          <Link
-            to="/"
-            aria-label={`${siteConfig.brandName} — ${siteConfig.tagline}`}
-            className="font-editorial text-[14px] min-[360px]:text-[16px] min-[400px]:text-lg sm:text-2xl font-semibold tracking-[0.03em] sm:tracking-[0.06em] text-brand-purple whitespace-nowrap shrink-0 uppercase"
-          >
-            {siteConfig.brandName}
-          </Link>
+    <>
+      {/* Top Luxury Announcement Bar (non-sticky so mobile sticky header stays compact) */}
+      <div className="bg-brand-purple text-brand-ivory border-b border-brand-gold/45">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-center text-center">
+          <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase font-medium text-brand-ivory/95 leading-snug">
+            <span className="text-brand-gold">✦</span>{' '}
+            <span>
+              Complimentary Shipping on Orders {formatINR(siteConfig.shipping.freeShippingThreshold)}+
+            </span>
+            <span className="hidden sm:inline text-brand-gold mx-2.5">·</span>
+            <span className="hidden sm:inline">10% Welcome Gift on Your First Order</span>
+            <span className="hidden md:inline text-brand-gold mx-2.5">·</span>
+            <span className="hidden md:inline text-brand-ivory/80">{siteConfig.tagline}</span>{' '}
+            <span className="text-brand-gold sm:hidden">✦</span>
+          </p>
         </div>
+      </div>
+
+      <header
+        className="sticky top-0 z-40 bg-brand-ivory/95 backdrop-blur-sm border-b border-brand-gold/30 shadow-[0_6px_20px_-14px_rgba(50,26,61,0.18)]"
+        onMouseLeave={handleMenuMouseLeave}
+      >
+        <div className="max-w-[1440px] mx-auto px-2.5 min-[375px]:px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          {/* Zone 1: Menu Trigger + Brand Wordmark */}
+          <div className="flex items-center gap-1.5 min-[375px]:gap-2.5 sm:gap-3.5 min-w-0 shrink-0">
+            <button
+              type="button"
+              onClick={handleMenuButtonClick}
+              onMouseEnter={handleMenuMouseEnter}
+              aria-expanded={isMegaMenuOpen || isMobileDrawerOpen}
+              aria-label={isMegaMenuOpen || isMobileDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="inline-flex items-center justify-center gap-2 w-9 h-9 min-[400px]:w-auto min-[400px]:h-auto min-[400px]:px-3.5 min-[400px]:py-2 bg-brand-purple text-brand-ivory border border-brand-gold/55 text-xs font-medium tracking-wide rounded-full hover:bg-brand-purple-hover transition-colors whitespace-nowrap shrink-0"
+            >
+              {isMegaMenuOpen || isMobileDrawerOpen ? (
+                <X className="w-4 h-4 min-[400px]:w-3.5 min-[400px]:h-3.5 text-brand-gold" />
+              ) : (
+                <Menu className="w-4 h-4 min-[400px]:w-3.5 min-[400px]:h-3.5 text-brand-gold" />
+              )}
+              <span className="hidden min-[400px]:inline">Menu</span>
+            </button>
+
+            <Link
+              to="/"
+              aria-label={`${siteConfig.brandName} — ${siteConfig.tagline}`}
+              className="font-editorial text-[15px] min-[360px]:text-[17px] min-[400px]:text-lg sm:text-2xl font-semibold tracking-[0.04em] sm:tracking-[0.07em] text-brand-purple whitespace-nowrap shrink-0 uppercase"
+            >
+              {siteConfig.brandName}
+            </Link>
+          </div>
 
         {/* Zone 2: Clean Single-Line Navigation */}
         <nav
@@ -525,26 +543,33 @@ export function Header() {
             />
             <aside
               aria-label="Mobile navigation"
-              className="relative z-10 w-[88vw] max-w-[340px] h-[100dvh] max-h-screen bg-brand-ivory text-brand-charcoal border-r border-brand-gold/40 overflow-y-auto overscroll-contain flex flex-col justify-between p-5 sm:p-6 shadow-2xl"
+              className="relative z-10 w-[88vw] max-w-[340px] h-[100dvh] max-h-screen bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 overflow-y-auto overscroll-contain flex flex-col justify-between shadow-2xl"
             >
               <div>
-                <div className="flex items-center justify-between pb-4 border-b border-brand-stone">
-                  <Link
-                    to="/"
-                    onClick={() => setIsMobileDrawerOpen(false)}
-                    className="font-editorial text-lg min-[360px]:text-xl font-semibold tracking-[0.06em] text-brand-purple uppercase"
-                  >
-                    {siteConfig.brandName}
-                  </Link>
+                <div className="flex items-center justify-between px-5 py-4 bg-brand-purple text-brand-ivory border-b border-brand-gold/60">
+                  <div>
+                    <Link
+                      to="/"
+                      onClick={() => setIsMobileDrawerOpen(false)}
+                      className="font-editorial text-lg min-[360px]:text-xl font-semibold tracking-[0.07em] text-brand-ivory uppercase block"
+                    >
+                      {siteConfig.brandName}
+                    </Link>
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-brand-gold">
+                      {siteConfig.tagline}
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setIsMobileDrawerOpen(false)}
                     aria-label="Close mobile menu"
-                    className="w-11 h-11 -mr-2 flex items-center justify-center text-brand-purple hover:bg-brand-stone transition-colors shrink-0"
+                    className="w-11 h-11 -mr-2 flex items-center justify-center text-brand-ivory hover:text-brand-gold transition-colors shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
+
+                <div className="px-5 sm:px-6">
 
                 <nav
                   aria-label="Mobile category links"
@@ -622,16 +647,27 @@ export function Header() {
                     Contact Us
                   </Link>
                 </div>
+                </div>
               </div>
 
-              <div className="pt-6 mt-4 border-t border-brand-stone text-xs text-brand-charcoal/70">
-                <p className="font-medium text-brand-purple">WhatsApp Customer Support</p>
-                <p className="mt-1">{siteConfig.whatsapp.displayNumber}</p>
+              <div className="px-5 sm:px-6 py-5 mt-4 bg-brand-stone/70 border-t border-brand-gold/30 text-xs text-brand-charcoal/80 space-y-1.5">
+                <p className="font-semibold text-brand-purple">Customer Care</p>
+                <p>WhatsApp: {siteConfig.whatsapp.displayNumber}</p>
+                <p>
+                  Email:{' '}
+                  <a
+                    href={`mailto:${siteConfig.contact.supportEmail}`}
+                    className="text-brand-purple underline underline-offset-2 font-medium break-all"
+                  >
+                    {siteConfig.contact.supportEmail}
+                  </a>
+                </p>
               </div>
             </aside>
           </div>,
           document.body
         )}
-    </header>
+      </header>
+    </>
   );
 }

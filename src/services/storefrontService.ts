@@ -213,7 +213,7 @@ function mapProductRow(row: Record<string, unknown>): Product {
                 ? 'accessory-scarf'
                 : 'kurti-straight'),
     patternType: (row.pattern_type as Product['patternType']) || 'solid',
-    accentHex: row.accent_hex ? String(row.accent_hex) : rawColors[0]?.hex || '#36013F',
+    accentHex: row.accent_hex ? String(row.accent_hex) : rawColors[0]?.hex || '#321A3D',
   };
 }
 

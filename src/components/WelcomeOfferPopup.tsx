@@ -298,11 +298,11 @@ export function WelcomeOfferPopup() {
                   viewBox="0 0 180 280"
                   className="max-h-full max-w-full w-auto h-full drop-shadow-[0_14px_18px_rgba(41,35,33,0.2)]"
                   role="img"
-                  aria-label="Deep purple and antique gold Anarkali silhouette"
+                  aria-label="Velvet purple and antique gold Anarkali silhouette"
                 >
                   <path
                     d="M66 24 L90 46 L114 24 L132 34 L144 96 L124 98 L118 68 L114 106 L154 252 Q90 268 26 252 L66 106 L62 68 L56 98 L36 96 L48 34 Z"
-                    fill="#36013F"
+                    fill="#321A3D"
                     stroke="#B08A4A"
                     strokeWidth="2"
                   />
@@ -323,7 +323,7 @@ export function WelcomeOfferPopup() {
             />
           </div>
 
-          {/* PROMOTIONAL OFFER SECTION — Deep Purple */}
+          {/* PROMOTIONAL OFFER SECTION — Velvet Purple */}
           <div className="sm:col-span-7 bg-brand-purple text-brand-ivory px-4 py-4 sm:p-8 md:p-10 flex flex-col justify-center text-center sm:text-left border-t sm:border-t-0 sm:border-l border-brand-gold/45">
             <div className="flex items-center justify-center sm:justify-start gap-2">
               <span aria-hidden="true" className="w-5 sm:w-6 h-px bg-brand-gold" />

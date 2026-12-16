@@ -486,7 +486,7 @@ export function ProductDetailPage() {
 
               {/* Price & MRP */}
               <div className="mt-4 flex flex-wrap items-baseline gap-2.5 sm:gap-3 tabular-nums">
-                <span className="text-xl sm:text-2xl font-semibold text-brand-charcoal">
+                <span className="text-xl sm:text-2xl font-semibold text-brand-purple">
                   {formatINR(product.price)}
                 </span>
                 {product.originalPrice && product.originalPrice > product.price && (
@@ -495,7 +495,7 @@ export function ProductDetailPage() {
                       MRP {formatINR(product.originalPrice)}
                     </span>
                     {product.discountPercent && (
-                      <span className="text-xs sm:text-sm font-medium text-brand-purple">
+                      <span className="px-2 py-0.5 bg-brand-gold text-brand-charcoal text-[11px] font-semibold uppercase tracking-[0.08em]">
                         Save {product.discountPercent}%
                       </span>
                     )}
@@ -542,7 +542,7 @@ export function ProductDetailPage() {
                       }`}
                     >
                       <span
-                        className="w-4 h-4 border border-brand-charcoal/25 shrink-0"
+                        className="w-4 h-4 rounded-full border border-brand-charcoal/25 shrink-0"
                         style={{ backgroundColor: col.hex }}
                       />
                       <span>{col.name}</span>

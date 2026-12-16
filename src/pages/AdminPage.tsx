@@ -181,8 +181,8 @@ export function AdminPage() {
   >({});
   const [formSizes, setFormSizes] = useState('XS, S, M, L, XL');
   const [formDescription, setFormDescription] = useState('');
-  const [formColorName, setFormColorName] = useState('Deep Purple');
-  const [formColorHex, setFormColorHex] = useState('#36013F');
+  const [formColorName, setFormColorName] = useState('Velvet Purple');
+  const [formColorHex, setFormColorHex] = useState('#321A3D');
   const [formPrimaryImage, setFormPrimaryImage] = useState('');
   const [formAdditionalImages, setFormAdditionalImages] = useState('');
   const [formImageFocalPosition, setFormImageFocalPosition] =
@@ -351,8 +351,8 @@ export function AdminPage() {
     setFormSizeInventoryDraft({});
     setFormSizes('XS, S, M, L, XL');
     setFormDescription('');
-    setFormColorName('Deep Purple');
-    setFormColorHex('#36013F');
+    setFormColorName('Velvet Purple');
+    setFormColorHex('#321A3D');
     setFormPrimaryImage('');
     setFormAdditionalImages('');
     setFormImageFocalPosition('object-center');
@@ -1277,7 +1277,7 @@ export function AdminPage() {
                         type="text"
                         value={formName}
                         onChange={(e) => setFormName(e.target.value)}
-                        placeholder="e.g., Deep Purple Farshi Suit"
+                        placeholder="e.g., Velvet Purple Farshi Suit"
                         className="w-full px-3.5 py-2.5 min-h-[42px] bg-brand-stone/35 border border-brand-charcoal/20 focus:border-brand-purple focus:outline-none text-sm text-brand-charcoal"
                       />
                     </div>

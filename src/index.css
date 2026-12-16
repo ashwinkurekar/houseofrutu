@@ -3,8 +3,8 @@
 @theme {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-brand-purple: #36013F;
-  --color-brand-purple-hover: #280130;
+  --color-brand-purple: #321A3D;
+  --color-brand-purple-hover: #25132E;
   --color-brand-gold: #B08A4A;
   --color-brand-ivory: #F4EBDD;
   --color-brand-charcoal: #292321;
@@ -12,8 +12,8 @@
 }
 
 :root {
-  --brand-purple: #36013F;
-  --brand-purple-hover: #280130;
+  --brand-purple: #321A3D;
+  --brand-purple-hover: #25132E;
   --brand-gold: #B08A4A;
   --brand-ivory: #F4EBDD;
   --brand-charcoal: #292321;
