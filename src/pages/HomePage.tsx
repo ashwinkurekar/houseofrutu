@@ -89,35 +89,36 @@ export function HomePage() {
           className="hidden sm:block pointer-events-none absolute inset-4 lg:inset-6 border border-brand-gold/40"
         />
 
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-14 lg:py-16 text-brand-ivory">
-          <div className="max-w-xl bg-brand-charcoal/55 backdrop-blur-[2px] p-5 sm:p-7 border border-brand-gold/40">
-            <div className="inline-flex items-center gap-2.5">
-              <span aria-hidden="true" className="w-6 h-px bg-brand-gold" />
-              <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-brand-gold font-semibold [text-shadow:0_1px_4px_rgba(0,0,0,0.4)]">
-                {siteConfig.brandName} · Contemporary Indian Womenswear
-              </p>
-            </div>
-            <h1 className="font-editorial text-3xl min-[375px]:text-4xl sm:text-6xl lg:text-[64px] font-medium leading-[1.06] sm:leading-[1.03] mt-3 text-balance [text-shadow:0_2px_10px_rgba(0,0,0,0.45)]">
-              {siteConfig.tagline}
-            </h1>
-            <p className="text-sm sm:text-base text-brand-ivory/95 mt-3 sm:mt-4 leading-relaxed [text-shadow:0_1px_6px_rgba(0,0,0,0.45)]">
-              Signature Farshi suits, polished workwear sarees, breathable cotton drapes, and kurtis / fusion separates crafted with timeless grace.
+        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20 text-brand-ivory">
+          <div className="inline-flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="w-6 h-px bg-brand-gold shadow-[0_1px_4px_rgba(41,35,33,0.75)]"
+            />
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-brand-ivory font-semibold [text-shadow:0_2px_12px_rgba(41,35,33,0.9),0_1px_3px_rgba(0,0,0,0.85)]">
+              {siteConfig.brandName} · Contemporary Indian Womenswear
             </p>
-            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
-              <Link
-                to="/shop"
-                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
-              >
-                <span>Shop Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/shop?edit=farshi-suits"
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 border border-brand-gold/80 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.15em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
-              >
-                <span>Explore Farshi Suits</span>
-              </Link>
-            </div>
+          </div>
+          <h1 className="font-editorial text-3xl min-[375px]:text-4xl sm:text-6xl lg:text-[66px] font-medium leading-[1.06] sm:leading-[1.03] mt-3 max-w-2xl text-balance [text-shadow:0_2px_16px_rgba(41,35,33,0.75),0_1px_4px_rgba(41,35,33,0.85)]">
+            {siteConfig.tagline}
+          </h1>
+          <p className="text-sm sm:text-base text-brand-ivory mt-3 sm:mt-4 max-w-xl leading-relaxed [text-shadow:0_1px_12px_rgba(41,35,33,0.82),0_1px_3px_rgba(41,35,33,0.9)]">
+            Signature Farshi suits, polished workwear sarees, breathable cotton drapes, and kurtis / fusion separates crafted with timeless grace.
+          </p>
+          <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <Link
+              to="/shop"
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
+            >
+              <span>Shop Now</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/shop?edit=farshi-suits"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 border border-brand-gold/80 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.15em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.45)]"
+            >
+              <span>Explore Farshi Suits</span>
+            </Link>
           </div>
         </div>
       </section>
