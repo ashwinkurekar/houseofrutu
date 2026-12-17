@@ -546,19 +546,19 @@ export function Header() {
             />
             <aside
               aria-label="Mobile navigation"
-              className="relative z-10 w-[88vw] max-w-[340px] h-[100dvh] max-h-screen bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 rounded-r-[24px] overflow-y-auto overscroll-contain flex flex-col justify-between shadow-2xl"
+              className="relative z-10 w-[50vw] max-w-[240px] h-[100dvh] max-h-screen bg-brand-ivory text-brand-charcoal border-r border-brand-gold/50 rounded-r-[24px] overflow-y-auto overflow-x-hidden overscroll-contain flex flex-col justify-between shadow-2xl"
             >
-              <div>
-                <div className="flex items-center justify-between px-5 py-4 bg-brand-purple text-brand-ivory border-b border-brand-gold/60 rounded-tr-[24px]">
-                  <div>
+              <div className="min-w-0">
+                <div className="flex items-start justify-between gap-2 px-3 py-3.5 sm:px-4 sm:py-4 bg-brand-purple text-brand-ivory border-b border-brand-gold/60 rounded-tr-[24px]">
+                  <div className="min-w-0 flex-1">
                     <Link
                       to="/"
                       onClick={() => setIsMobileDrawerOpen(false)}
-                      className="font-editorial text-lg min-[360px]:text-xl font-semibold tracking-[0.07em] text-brand-ivory uppercase block"
+                      className="font-editorial text-[13px] min-[375px]:text-[15px] sm:text-base font-semibold tracking-[0.04em] sm:tracking-[0.06em] leading-tight text-brand-ivory uppercase block break-words"
                     >
                       {siteConfig.brandName}
                     </Link>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-brand-gold">
+                    <p className="text-[9px] min-[375px]:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.14em] leading-snug text-brand-gold mt-0.5 break-words">
                       {siteConfig.tagline}
                     </p>
                   </div>
@@ -566,97 +566,96 @@ export function Header() {
                     type="button"
                     onClick={() => setIsMobileDrawerOpen(false)}
                     aria-label="Close mobile menu"
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-brand-ivory hover:text-brand-gold hover:bg-brand-ivory/10 transition-colors shrink-0"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-brand-ivory hover:text-brand-gold hover:bg-brand-ivory/10 transition-colors shrink-0 -mr-1"
                   >
-                    <X className="w-5 h-5" />
+                    <X className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
                 </div>
 
-                <div className="px-5 sm:px-6">
+                <div className="px-3 sm:px-4">
+                  <nav
+                    aria-label="Mobile category links"
+                    className="py-2.5 divide-y divide-brand-stone"
+                  >
+                    {[
+                      { label: 'Home', to: '/' },
+                      { label: 'New Arrivals', to: '/new-arrivals' },
+                      { label: 'Best Sellers', to: '/best-sellers' },
+                      { label: 'Shop All', to: '/shop' },
+                      { label: 'Farshi Suits', to: '/shop?edit=farshi-suits' },
+                      { label: 'Workwear Sarees', to: '/shop?edit=workwear-sarees' },
+                      { label: 'Cotton Sarees', to: '/shop?edit=cotton-sarees' },
+                      { label: 'Kurtis / Fusion', to: '/shop?edit=kurtis-fusion' },
+                      { label: 'Kurtis', to: '/category/kurtis' },
+                      { label: 'Dresses', to: '/category/dresses' },
+                      { label: 'Co-ord Sets', to: '/category/co-ord-sets' },
+                      { label: 'Tops', to: '/category/tops' },
+                      { label: 'Bottoms', to: '/category/bottoms' },
+                      { label: 'Accessories', to: '/category/accessories' },
+                    ].map((link) => (
+                      <Link
+                        key={link.to}
+                        to={link.to}
+                        onClick={() => setIsMobileDrawerOpen(false)}
+                        className="flex items-center justify-between gap-2 py-2.5 sm:py-3 text-[13px] sm:text-sm font-medium text-brand-charcoal hover:text-brand-purple transition-colors min-w-0"
+                      >
+                        <span className="leading-snug break-words min-w-0">{link.label}</span>
+                        <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-gold shrink-0" />
+                      </Link>
+                    ))}
+                  </nav>
 
-                <nav
-                  aria-label="Mobile category links"
-                  className="py-3 divide-y divide-brand-stone"
-                >
-                  {[
-                    { label: 'Home', to: '/' },
-                    { label: 'New Arrivals', to: '/new-arrivals' },
-                    { label: 'Best Sellers', to: '/best-sellers' },
-                    { label: 'Shop All', to: '/shop' },
-                    { label: 'Farshi Suits', to: '/shop?edit=farshi-suits' },
-                    { label: 'Workwear Sarees', to: '/shop?edit=workwear-sarees' },
-                    { label: 'Cotton Sarees', to: '/shop?edit=cotton-sarees' },
-                    { label: 'Kurtis / Fusion', to: '/shop?edit=kurtis-fusion' },
-                    { label: 'Kurtis', to: '/category/kurtis' },
-                    { label: 'Dresses', to: '/category/dresses' },
-                    { label: 'Co-ord Sets', to: '/category/co-ord-sets' },
-                    { label: 'Tops', to: '/category/tops' },
-                    { label: 'Bottoms', to: '/category/bottoms' },
-                    { label: 'Accessories', to: '/category/accessories' },
-                  ].map((link) => (
+                  <div className="pt-3 pb-2 border-t border-brand-stone space-y-0.5 text-[13px] sm:text-sm text-brand-charcoal/80">
                     <Link
-                      key={link.to}
-                      to={link.to}
+                      to="/wishlist"
                       onClick={() => setIsMobileDrawerOpen(false)}
-                      className="flex items-center justify-between py-3.5 text-sm font-medium text-brand-charcoal hover:text-brand-purple transition-colors"
+                      className="block py-1.5 hover:text-brand-purple"
                     >
-                      <span>{link.label}</span>
-                      <ChevronRight className="w-4 h-4 text-brand-gold shrink-0" />
+                      Wishlist ({wishlistCount})
                     </Link>
-                  ))}
-                </nav>
-
-                <div className="pt-4 border-t border-brand-stone space-y-1 text-sm text-brand-charcoal/80">
-                  <Link
-                    to="/wishlist"
-                    onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-purple"
-                  >
-                    Wishlist ({wishlistCount})
-                  </Link>
-                  <Link
-                    to="/cart"
-                    onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-purple"
-                  >
-                    Shopping Cart ({itemCount})
-                  </Link>
-                  <Link
-                    to="/account"
-                    onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-purple"
-                  >
-                    My Account
-                  </Link>
-                  <Link
-                    to="/size-guide"
-                    onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-purple"
-                  >
-                    Size Guide
-                  </Link>
-                  <Link
-                    to="/about"
-                    onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-purple"
-                  >
-                    About Us
-                  </Link>
-                  <Link
-                    to="/contact"
-                    onClick={() => setIsMobileDrawerOpen(false)}
-                    className="block py-2 hover:text-brand-purple"
-                  >
-                    Contact Us
-                  </Link>
-                </div>
+                    <Link
+                      to="/cart"
+                      onClick={() => setIsMobileDrawerOpen(false)}
+                      className="block py-1.5 hover:text-brand-purple"
+                    >
+                      Shopping Cart ({itemCount})
+                    </Link>
+                    <Link
+                      to="/account"
+                      onClick={() => setIsMobileDrawerOpen(false)}
+                      className="block py-1.5 hover:text-brand-purple"
+                    >
+                      My Account
+                    </Link>
+                    <Link
+                      to="/size-guide"
+                      onClick={() => setIsMobileDrawerOpen(false)}
+                      className="block py-1.5 hover:text-brand-purple"
+                    >
+                      Size Guide
+                    </Link>
+                    <Link
+                      to="/about"
+                      onClick={() => setIsMobileDrawerOpen(false)}
+                      className="block py-1.5 hover:text-brand-purple"
+                    >
+                      About Us
+                    </Link>
+                    <Link
+                      to="/contact"
+                      onClick={() => setIsMobileDrawerOpen(false)}
+                      className="block py-1.5 hover:text-brand-purple"
+                    >
+                      Contact Us
+                    </Link>
+                  </div>
                 </div>
               </div>
 
-              <div className="mx-4 mb-4 px-5 py-4 rounded-[18px] bg-brand-stone/80 border border-brand-gold/35 text-xs text-brand-charcoal/80 space-y-1.5">
+              <div className="mx-2.5 sm:mx-3 mb-3 mt-2 px-3 py-3 rounded-[16px] bg-brand-stone/80 border border-brand-gold/35 text-[11px] sm:text-xs text-brand-charcoal/80 space-y-1 min-w-0">
                 <p className="font-semibold text-brand-purple">Customer Care</p>
-                <p>WhatsApp: {siteConfig.whatsapp.displayNumber}</p>
-                <p>
+                <p className="break-words">WhatsApp: {siteConfig.whatsapp.displayNumber}</p>
+                <p className="break-words">
                   Email:{' '}
                   <a
                     href={`mailto:${siteConfig.contact.supportEmail}`}
