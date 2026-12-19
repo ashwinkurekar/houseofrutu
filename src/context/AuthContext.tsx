@@ -29,7 +29,8 @@ interface AuthContextValue {
   signUp: (
     fullName: string,
     email: string,
-    password: string
+    password: string,
+    marketingConsent?: boolean
   ) => Promise<AuthActionResult>;
   signIn: (email: string, password: string) => Promise<AuthActionResult>;
   signOut: () => Promise<void>;
@@ -151,7 +152,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signUp = async (
     fullName: string,
     email: string,
-    password: string
+    password: string,
+    marketingConsent = false
   ): Promise<AuthActionResult> => {
     const client = await ensureSupabaseClient();
     if (!client) {
@@ -160,12 +162,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     setIsConfigured(true);
 
+    const consentFlag = Boolean(marketingConsent);
     try {
       const { data, error } = await client.auth.signUp({
         email: email.trim(),
         password,
         options: {
-          data: { full_name: fullName.trim() },
+          data: {
+            full_name: fullName.trim(),
+            marketing_consent: consentFlag,
+          },
           emailRedirectTo: `${getAuthRedirectOrigin()}/auth/callback`,
         },
       });
@@ -173,6 +179,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (data.session) {
         setSession(data.session);
         setUser(data.session.user);
+        if (consentFlag) {
+          try {
+            await client
+              .from('profiles')
+              .update({
+                marketing_consent: true,
+                marketing_consent_updated_at: new Date().toISOString(),
+              })
+              .eq('id', data.session.user.id);
+          } catch {
+            // Optional column may not exist before SQL migration runs
+          }
+        }
         void loadUserMeta(data.session.user);
       }
       return {

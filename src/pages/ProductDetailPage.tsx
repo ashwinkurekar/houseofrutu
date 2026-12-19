@@ -502,9 +502,9 @@ export function ProductDetailPage() {
                   </>
                 )}
               </div>
-              <p className="text-[11px] text-brand-charcoal/65 mt-1">
-                Inclusive of all taxes · Complimentary shipping over{' '}
-                {formatINR(siteConfig.shipping.freeShippingThreshold)}
+              <p className="text-[11px] text-brand-charcoal/70 mt-1">
+                Prices in INR · Free shipping on orders {formatINR(siteConfig.shipping.freeShippingThreshold)}+ (
+                {formatINR(siteConfig.shipping.standardShippingFee)} below {formatINR(siteConfig.shipping.freeShippingThreshold)})
               </p>
             </div>
 
@@ -707,6 +707,47 @@ export function ProductDetailPage() {
                   Product Enquiry on WhatsApp ({siteConfig.whatsapp.displayNumber})
                 </span>
               </a>
+            </div>
+
+            {/* Policy Disclosures (Returns, Sale Items, Shipping, Damage Report) */}
+            <div className="p-4 bg-brand-stone/55 border border-brand-gold/30 rounded-[18px] text-[11px] text-brand-charcoal/80 space-y-1.5 leading-relaxed">
+              {(product.originalPrice && product.originalPrice > product.price) ||
+              (product.discountPercent ?? 0) > 0 ? (
+                <p className="text-brand-purple font-semibold">
+                  Sale / Offer Item: Not eligible for normal returns. One (1) free size exchange per order is available, subject to stock. Statutory rights for damaged, defective, or incorrect items remain unaffected.
+                </p>
+              ) : (
+                <p>
+                  <span className="font-semibold text-brand-charcoal">Regular Returns:</span>{' '}
+                  Within {siteConfig.policies.regularReturnWindowDays} days of delivery (unused, tags intact, free return pickup) or 1 free size exchange per order.
+                </p>
+              )}
+              <p>
+                <span className="font-semibold text-brand-charcoal">Shipping &amp; COD:</span>{' '}
+                Estimated delivery {siteConfig.shipping.estimatedDeliveryDays}. COD fee{' '}
+                {formatINR(siteConfig.shipping.codFee)} shown separately where enabled.
+              </p>
+              <p>
+                <span className="font-semibold text-brand-charcoal">Damaged / Incorrect:</span>{' '}
+                Report within {siteConfig.policies.damageReportWindowHours} hours of delivery via My Orders with photo/video evidence.
+              </p>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1">
+                <Link to="/shipping-policy" className="text-brand-purple underline underline-offset-4">
+                  Shipping Policy
+                </Link>
+                <Link
+                  to="/returns-and-refund-policy"
+                  className="text-brand-purple underline underline-offset-4"
+                >
+                  Returns &amp; Refund Policy
+                </Link>
+                <Link
+                  to="/cancellation-policy"
+                  className="text-brand-purple underline underline-offset-4"
+                >
+                  Cancellation Policy
+                </Link>
+              </div>
             </div>
 
             {/* Structured Garment Specifications (Honest, Editable Fields Only) */}

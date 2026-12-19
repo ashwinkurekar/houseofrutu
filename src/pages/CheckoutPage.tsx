@@ -324,8 +324,8 @@ export function CheckoutPage() {
   return (
     <div className="bg-brand-ivory">
       <PageMeta
-        title={`Secure Checkout — ${siteConfig.brandName}`}
-        description={`Complete your ${siteConfig.brandName} order securely via Razorpay online checkout.`}
+        title={`Checkout — ${siteConfig.brandName}`}
+        description={`Complete your ${siteConfig.brandName} order with transparent shipping, cancellation, return, and exchange policies.`}
       />
 
       <section className="bg-brand-stone border-b border-brand-gold/30">
@@ -347,10 +347,10 @@ export function CheckoutPage() {
               <AlertCircle className="w-4 h-4 text-brand-purple shrink-0 mt-0.5" />
               <div className="space-y-1 min-w-0">
                 <p className="font-semibold text-brand-charcoal">
-                  Payment Gateway &amp; Server Verification Pending Setup
+                  Online Payment Gateway Pending Connection
                 </p>
-                <p className="text-brand-charcoal/80">
-                  Checkout UI and server-side Razorpay endpoints are prepared. Live payment requires running your Supabase SQL migration and configuring server environment keys (<code>RAZORPAY_KEY_ID</code>, <code>RAZORPAY_KEY_SECRET</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>).
+                <p className="text-brand-charcoal/80 leading-relaxed">
+                  Online payment checkout is not live yet. Prepaid payment gateway integration and database configuration will be enabled before store launch. No charge will be processed here right now.
                 </p>
               </div>
             </div>
@@ -646,18 +646,47 @@ export function CheckoutPage() {
             </div>
           )}
 
+          {/* Pre-Order Policy Disclosures */}
+          <div className="p-3.5 bg-brand-ivory border border-brand-gold/30 rounded-[16px] text-[11px] text-brand-charcoal/80 space-y-1.5 leading-relaxed">
+            <p>
+              <strong className="text-brand-charcoal">Shipping &amp; COD:</strong> Free shipping on orders {formatINR(siteConfig.shipping.freeShippingThreshold)}+ ({formatINR(siteConfig.shipping.standardShippingFee)} below). When Cash on Delivery is enabled, a separate {formatINR(siteConfig.shipping.codFee)} COD fee applies per order (below {formatINR(siteConfig.shipping.freeShippingThreshold)} + COD = {formatINR(siteConfig.shipping.standardShippingFee + siteConfig.shipping.codFee)} combined).
+            </p>
+            <p>
+              <strong className="text-brand-charcoal">Cancellations &amp; Returns:</strong> Cancel before dispatch via My Orders. Refused/undelivered prepaid orders carry a single total {formatINR(siteConfig.shipping.refusedPrepaidCancellationFee)} fee (no separate shipping deduction). Regular items: {siteConfig.policies.regularReturnWindowDays}-day return. Sale items: non-returnable, 1 free size exchange per order. Report damaged/incorrect items within {siteConfig.policies.damageReportWindowHours} hours with evidence.
+            </p>
+            <p className="flex flex-wrap gap-x-2.5 gap-y-1 pt-0.5">
+              <Link to="/terms-and-conditions" className="text-brand-purple underline underline-offset-4">
+                Terms &amp; Conditions
+              </Link>
+              <Link to="/privacy-policy" className="text-brand-purple underline underline-offset-4">
+                Privacy Policy
+              </Link>
+              <Link to="/shipping-policy" className="text-brand-purple underline underline-offset-4">
+                Shipping Policy
+              </Link>
+              <Link to="/cancellation-policy" className="text-brand-purple underline underline-offset-4">
+                Cancellation Policy
+              </Link>
+              <Link to="/returns-and-refund-policy" className="text-brand-purple underline underline-offset-4">
+                Returns &amp; Refund Policy
+              </Link>
+            </p>
+          </div>
+
           {user && (
             <button
               type="submit"
               form="checkout-form"
-              disabled={submitting}
+              disabled={submitting || !gatewayStatus?.ready}
               className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 sm:px-6 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] rounded-full hover:bg-brand-purple-hover disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 text-center"
             >
               <CreditCard className="w-4 h-4 shrink-0 text-brand-gold" />
               <span className="leading-snug">
                 {submitting
-                  ? 'Preparing Secure Payment...'
-                  : `Pay ${formatINR(estimatedTotal)} via Razorpay`}
+                  ? 'Preparing Payment...'
+                  : !gatewayStatus?.ready
+                    ? 'Online Payment Not Enabled Yet'
+                    : `Pay ${formatINR(estimatedTotal)} Online`}
               </span>
             </button>
           )}
@@ -665,11 +694,15 @@ export function CheckoutPage() {
           <div className="pt-2 space-y-2 text-xs text-brand-charcoal/70">
             <p className="flex items-center gap-2 text-brand-charcoal font-medium">
               <ShieldCheck className="w-4 h-4 text-[#3C6E47]" />
-              <span>Server-verified Razorpay checkout (UPI, Cards, NetBanking)</span>
+              <span>
+                {gatewayStatus?.ready
+                  ? 'Server-verified online checkout (UPI, Cards, NetBanking)'
+                  : 'Online payment gateway will be connected before live launch'}
+              </span>
             </p>
             <p className="flex items-center gap-2">
               <Lock className="w-3.5 h-3.5 text-brand-purple" />
-              <span>All payments are verified server-side before order confirmation.</span>
+              <span>Orders are confirmed only after payment verification completes.</span>
             </p>
             <a
               href={buildSupportWhatsAppUrl(

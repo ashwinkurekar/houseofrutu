@@ -673,11 +673,18 @@ export async function fetchCustomerOrders(userId: string): Promise<{
       notes: row.notes ?? '',
       subtotal: row.subtotal,
       shippingFee: row.shipping_fee,
+      codFee:
+        row.cod_fee !== undefined && row.cod_fee !== null ? Number(row.cod_fee) : 0,
+      paymentMethod: (row.payment_method as 'prepaid' | 'cod' | undefined) ?? 'prepaid',
+      refusedDeductionApplied: Boolean(row.refused_deduction_applied),
       totalAmount: row.total_amount,
       orderStatus: row.order_status,
       paymentStatus: row.payment_status,
       trackingNumber: row.tracking_number ?? '',
       courierName: row.courier_name ?? '',
+      dispatchedAt: row.dispatched_at ? String(row.dispatched_at) : null,
+      deliveredAt: row.delivered_at ? String(row.delivered_at) : null,
+      updatedAt: row.updated_at ? String(row.updated_at) : undefined,
       createdAt: row.created_at,
       items: Array.isArray(row.order_items)
         ? row.order_items.map((item: Record<string, unknown>) => ({
@@ -690,6 +697,7 @@ export async function fetchCustomerOrders(userId: string): Promise<{
             unitPrice: Number(item.unit_price),
             quantity: Number(item.quantity),
             lineTotal: Number(item.line_total),
+            isSaleItem: Boolean(item.is_sale_item),
           }))
         : [],
       payment:
@@ -774,15 +782,36 @@ export async function updateAdminOrderStatus(
 ): Promise<{ error?: string }> {
   const client = await ensureSupabaseClient();
   if (!client) return { error: 'Supabase is not configured.' };
+  const nowIso = new Date().toISOString();
+  const basePayload = {
+    order_status: updates.orderStatus,
+    courier_name: updates.courierName?.trim() || null,
+    tracking_number: updates.trackingNumber?.trim() || null,
+    updated_at: nowIso,
+  };
+
+  const extendedPayload: Record<string, unknown> = { ...basePayload };
+  if (updates.orderStatus === 'shipped') {
+    extendedPayload.dispatched_at = nowIso;
+  } else if (updates.orderStatus === 'delivered') {
+    extendedPayload.delivered_at = nowIso;
+  }
+
   const { error } = await client
     .from('orders')
-    .update({
-      order_status: updates.orderStatus,
-      courier_name: updates.courierName?.trim() || null,
-      tracking_number: updates.trackingNumber?.trim() || null,
-      updated_at: new Date().toISOString(),
-    })
+    .update(extendedPayload)
     .eq('id', orderId);
+
+  if (
+    error &&
+    (error.code === '42703' || error.message?.toLowerCase().includes('column'))
+  ) {
+    const { error: fallbackErr } = await client
+      .from('orders')
+      .update(basePayload)
+      .eq('id', orderId);
+    return fallbackErr ? { error: fallbackErr.message } : {};
+  }
 
   return error ? { error: error.message } : {};
 }

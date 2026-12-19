@@ -120,7 +120,7 @@ export function AboutPage() {
                 {
                   title: 'Transparent Pricing & Honest Care',
                   detail:
-                    'Clear INR pricing inclusive of taxes with straightforward care instructions so every piece lasts for years.',
+                    'Clear INR pricing with applicable shipping or Cash on Delivery charges displayed separately at checkout, plus straightforward garment care notes.',
                 },
               ].map((item) => (
                 <li key={item.title} className="flex items-start gap-3.5">
@@ -155,10 +155,10 @@ export function AboutPage() {
                 <ArrowRight className="w-4 h-4 shrink-0 text-brand-gold" />
               </Link>
               <Link
-                to="/contact"
+                to="/contact-us"
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-brand-purple text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] rounded-full bg-brand-ivory hover:bg-brand-purple hover:text-brand-ivory transition-colors"
               >
-                <span>Visit &amp; Contact Studio</span>
+                <span>Contact Us</span>
               </Link>
             </div>
           </div>

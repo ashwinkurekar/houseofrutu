@@ -178,12 +178,16 @@ export default function App() {
                   }
                 />
                 <Route
-                  path="/contact"
+                  path="/contact-us"
                   element={
                     <Layout>
                       <ContactPage />
                     </Layout>
                   }
+                />
+                <Route
+                  path="/contact"
+                  element={<Navigate to="/contact-us" replace />}
                 />
                 <Route
                   path="/faq"
@@ -210,12 +214,16 @@ export default function App() {
                   }
                 />
                 <Route
-                  path="/return-policy"
+                  path="/returns-and-refund-policy"
                   element={
                     <Layout>
                       <ReturnPolicyPage />
                     </Layout>
                   }
+                />
+                <Route
+                  path="/return-policy"
+                  element={<Navigate to="/returns-and-refund-policy" replace />}
                 />
                 <Route
                   path="/cancellation-policy"
@@ -234,12 +242,16 @@ export default function App() {
                   }
                 />
                 <Route
-                  path="/terms"
+                  path="/terms-and-conditions"
                   element={
                     <Layout>
                       <TermsPolicyPage />
                     </Layout>
                   }
+                />
+                <Route
+                  path="/terms"
+                  element={<Navigate to="/terms-and-conditions" replace />}
                 />
                 <Route
                   path="/login"

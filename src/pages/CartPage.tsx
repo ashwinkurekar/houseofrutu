@@ -283,8 +283,19 @@ export function CartPage() {
                 </Link>
               </div>
 
-              <div className="pt-4 border-t border-brand-charcoal/15 text-xs text-brand-charcoal/80 space-y-2">
-                <p>Need help with sizing or fit before paying online?</p>
+              <div className="pt-4 border-t border-brand-charcoal/15 text-xs text-brand-charcoal/80 space-y-2.5">
+                <p className="text-[11px] leading-relaxed text-brand-charcoal/75">
+                  Free shipping on orders {formatINR(siteConfig.shipping.freeShippingThreshold)}+ ({formatINR(siteConfig.shipping.standardShippingFee)} below). When COD is enabled, a separate {formatINR(siteConfig.shipping.codFee)} fee applies per order.
+                </p>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
+                  <Link to="/shipping-policy" className="text-brand-purple underline underline-offset-4">
+                    Shipping Policy
+                  </Link>
+                  <Link to="/returns-and-refund-policy" className="text-brand-purple underline underline-offset-4">
+                    Returns &amp; Refund Policy
+                  </Link>
+                </div>
+                <p className="pt-1">Need help with sizing or fit before checkout?</p>
                 <a
                   href={buildSupportWhatsAppUrl(
                     'Hello HOUSE OF RUTU support, I have a sizing or fabric question about items in my cart.'

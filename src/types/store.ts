@@ -149,6 +149,7 @@ export interface OrderItemRecord {
   unitPrice: number;
   quantity: number;
   lineTotal: number;
+  isSaleItem?: boolean;
 }
 
 export interface PaymentRecord {
@@ -176,11 +177,17 @@ export interface OrderRecord {
   notes?: string;
   subtotal: number;
   shippingFee: number;
+  codFee?: number;
+  paymentMethod?: 'prepaid' | 'cod';
+  refusedDeductionApplied?: boolean;
   totalAmount: number;
   orderStatus: OrderStatus;
   paymentStatus: PaymentStatus;
   trackingNumber?: string;
   courierName?: string;
+  dispatchedAt?: string | null;
+  deliveredAt?: string | null;
+  updatedAt?: string | null;
   createdAt: string;
   items?: OrderItemRecord[];
   payment?: PaymentRecord | null;
@@ -221,4 +228,92 @@ export interface AdminCustomerRecord {
   ordersCount: number;
   totalSpent: number;
   lastOrderDate: string;
+}
+
+export type OrderRequestType =
+  | 'cancellation'
+  | 'return'
+  | 'exchange'
+  | 'damaged_incorrect';
+
+export type OrderRequestStatus =
+  | 'submitted'
+  | 'under_review'
+  | 'approved'
+  | 'rejected'
+  | 'pickup_scheduled'
+  | 'product_received'
+  | 'inspection_completed'
+  | 'refund_processing'
+  | 'refund_completed'
+  | 'exchange_processing'
+  | 'exchange_completed'
+  | 'cancelled';
+
+export interface OrderRequestEventRecord {
+  id: string;
+  requestId: string;
+  actorRole: 'customer' | 'admin' | 'system';
+  oldStatus: string | null;
+  newStatus: string;
+  note: string;
+  customerVisible: boolean;
+  createdAt: string;
+}
+
+export interface OrderRequestEvidenceFile {
+  path: string;
+  signedUrl?: string | null;
+}
+
+export interface OrderRequestRecord {
+  id: string;
+  orderId: string;
+  orderNumber: string;
+  orderItemId: string | null;
+  userId: string;
+  customerName?: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  orderPaymentStatus?: string;
+  orderStatus?: string;
+  orderTotalAmount?: number;
+  orderRefusedDeductionApplied?: boolean;
+  requestType: OrderRequestType;
+  reason: string;
+  description: string;
+  productName: string | null;
+  originalSize: string | null;
+  requestedSize: string | null;
+  isSaleItem: boolean;
+  evidencePaths: string[];
+  evidenceFiles?: OrderRequestEvidenceFile[];
+  status: OrderRequestStatus;
+  rejectionReason: string | null;
+  adminNotes?: string | null;
+  pickupDetails: string | null;
+  inspectionNotes: string | null;
+  refundReference: string | null;
+  refundAmount: number | null;
+  refundDeduction: number;
+  replacementCourier: string | null;
+  replacementTracking: string | null;
+  isReadByAdmin?: boolean;
+  events?: OrderRequestEventRecord[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ContactInquiryRecord {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  orderNumber: string;
+  message: string;
+  status: 'new' | 'in_progress' | 'resolved';
+  adminNotes: string;
+  isReadByAdmin: boolean;
+  createdAt: string;
+  updatedAt: string;
 }

@@ -21,9 +21,6 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-xs text-brand-ivory/85">
-            <span className="px-3.5 py-1.5 rounded-full border border-brand-gold/45 bg-brand-ivory/5 text-brand-gold font-medium tracking-wide">
-              Instagram · {siteConfig.social.instagramLabel}
-            </span>
             <a
               href={buildSupportWhatsAppUrl()}
               target="_blank"
@@ -31,7 +28,7 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-gold text-brand-charcoal hover:bg-brand-ivory font-semibold transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-3.5 h-3.5" />
-              <span>WhatsApp Concierge</span>
+              <span>WhatsApp Support</span>
             </a>
           </div>
         </div>
@@ -84,17 +81,17 @@ export function Footer() {
                   Return &amp; Exchange
                 </h3>
                 <Link
-                  to="/return-policy"
+                  to="/returns-and-refund-policy"
                   className="text-xs text-brand-ivory/90 hover:text-brand-gold underline underline-offset-4 mt-1.5 inline-block"
                 >
                   Returns &amp; Refund Policy
                 </Link>
               </div>
               <Link
-                to="/contact"
+                to="/account"
                 className="px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-brand-charcoal text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
               >
-                Submit Request
+                My Orders
               </Link>
             </div>
 
@@ -173,12 +170,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-brand-gold transition-colors">
+                <Link to="/terms-and-conditions" className="hover:text-brand-gold transition-colors">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/return-policy" className="hover:text-brand-gold transition-colors">
+                <Link to="/returns-and-refund-policy" className="hover:text-brand-gold transition-colors">
                   Returns &amp; Refund Policy
                 </Link>
               </li>
@@ -193,7 +190,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-brand-gold transition-colors">
+                <Link to="/contact-us" className="hover:text-brand-gold transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -216,7 +213,7 @@ export function Footer() {
               </a>
             </p>
             <p className="text-[11px] text-brand-ivory/65">
-              Frontend Storefront Preview · Policy &amp; catalog copy are sample drafts for owner review before launch.
+              {siteConfig.contact.businessHours} · {siteConfig.contact.closedDays} · {siteConfig.contact.supportEmail}
             </p>
           </div>
 

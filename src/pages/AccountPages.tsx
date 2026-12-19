@@ -12,10 +12,12 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { PageMeta } from '@/src/components/PageMeta';
+import { CustomerOrderRequestsPanel } from '@/src/components/CustomerOrderRequestsPanel';
 import { formatINR, siteConfig } from '@/src/config/siteConfig';
 import { useAuth } from '@/src/context/AuthContext';
 import { useCart } from '@/src/context/CartContext';
 import { useWishlist } from '@/src/context/WishlistContext';
+import { fetchMyOrderRequests } from '@/src/services/orderRequestService';
 import {
   deleteCustomerAddress,
   fetchCustomerAddresses,
@@ -24,7 +26,7 @@ import {
 } from '@/src/services/storefrontService';
 import { ORDER_STATUS_MESSAGES } from '@/src/services/brandTemplates';
 import { buildSupportWhatsAppUrl } from '@/src/services/whatsappService';
-import { OrderRecord, SavedAddress } from '@/src/types/store';
+import { OrderRecord, OrderRequestRecord, SavedAddress } from '@/src/types/store';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -156,6 +158,7 @@ export function RegisterPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -179,7 +182,12 @@ export function RegisterPage() {
     }
 
     setSubmitting(true);
-    const { error, needsEmailConfirmation } = await signUp(name, email, password);
+    const { error, needsEmailConfirmation } = await signUp(
+      name,
+      email,
+      password,
+      marketingConsent
+    );
     setSubmitting(false);
 
     if (error) {
@@ -248,6 +256,30 @@ export function RegisterPage() {
               className="w-full min-h-[44px] px-4 py-2.5 bg-brand-ivory border border-brand-charcoal/20 rounded-[16px] focus:border-brand-purple text-sm focus:outline-none"
             />
           </div>
+
+          <label className="flex items-start gap-2.5 text-xs text-brand-charcoal/80 leading-relaxed cursor-pointer pt-1">
+            <input
+              type="checkbox"
+              checked={marketingConsent}
+              onChange={(e) => setMarketingConsent(e.target.checked)}
+              className="mt-0.5 accent-brand-purple"
+            />
+            <span>
+              Optional: Send me occasional news, seasonal edits, and promotional offers from {siteConfig.brandName}. You can opt out anytime. (Account creation does not require this.)
+            </span>
+          </label>
+
+          <p className="text-[11px] text-brand-charcoal/70 leading-relaxed">
+            By creating an account, you acknowledge our{' '}
+            <Link to="/terms-and-conditions" className="text-brand-purple underline underline-offset-4">
+              Terms &amp; Conditions
+            </Link>{' '}
+            and{' '}
+            <Link to="/privacy-policy" className="text-brand-purple underline underline-offset-4">
+              Privacy Policy
+            </Link>
+            .
+          </p>
 
           {errorMsg && (
             <p className="p-3 bg-brand-purple/8 border border-brand-purple/40 rounded-[14px] text-xs text-brand-purple">
@@ -447,13 +479,15 @@ export function ResetPasswordPage() {
 type AccountTab = 'orders' | 'addresses' | 'profile';
 
 export function MyAccountPage() {
-  const { user, profile, isAdmin, loading, signOut, updateProfile } = useAuth();
+  const { user, session, profile, isAdmin, loading, signOut, updateProfile } = useAuth();
   const { itemCount, estimatedTotal } = useCart();
   const { wishlistCount } = useWishlist();
 
   const [activeTab, setActiveTab] = useState<AccountTab>('orders');
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [ordersTablesReady, setOrdersTablesReady] = useState<boolean>(true);
+  const [orderRequests, setOrderRequests] = useState<OrderRequestRecord[]>([]);
+  const [requestsTablesReady, setRequestsTablesReady] = useState<boolean>(false);
   const [addresses, setAddresses] = useState<SavedAddress[]>([]);
   const [addressesTablesReady, setAddressesTablesReady] = useState<boolean>(true);
 
@@ -491,7 +525,16 @@ export function MyAccountPage() {
         setAddressesTablesReady(tablesReady);
       })
       .catch(() => setAddressesTablesReady(false));
-  }, [user, profile]);
+
+    if (session?.access_token) {
+      fetchMyOrderRequests(session.access_token)
+        .then(({ requests, tablesReady }) => {
+          setOrderRequests(requests);
+          setRequestsTablesReady(tablesReady);
+        })
+        .catch(() => setRequestsTablesReady(false));
+    }
+  }, [user, profile, session?.access_token]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -749,23 +792,26 @@ export function MyAccountPage() {
                     </div>
                   )}
 
-                  {ord.items && ord.items.length > 0 && (
-                    <ul className="divide-y divide-brand-stone text-xs">
-                      {ord.items.map((item) => (
-                        <li key={item.id} className="py-2 flex flex-wrap justify-between gap-x-4 gap-y-1">
-                          <span className="min-w-0">
-                            {item.productName} ({item.selectedSize}, {item.selectedColorName}) ×{' '}
-                            {item.quantity}
-                          </span>
-                          <span className="tabular-nums font-medium shrink-0">
-                            {formatINR(item.lineTotal)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <CustomerOrderRequestsPanel
+                    order={ord}
+                    requests={orderRequests.filter((r) => r.orderId === ord.id)}
+                    accessToken={session?.access_token}
+                    tablesReady={requestsTablesReady}
+                    onRequestCreated={(newReq) =>
+                      setOrderRequests((prev) => [newReq, ...prev])
+                    }
+                  />
                 </div>
               ))
+            )}
+            {ordersTablesReady && orders.length > 0 && !requestsTablesReady && (
+              <p className="p-3.5 bg-brand-stone border border-brand-gold/35 rounded-[14px] text-xs text-brand-charcoal/80">
+                Online order request storage (cancellations, returns, exchanges, and damage reports) is not connected yet. Until enabled, please reach our support team via{' '}
+                <Link to="/contact-us" className="text-brand-purple font-semibold underline underline-offset-4">
+                  Contact Us
+                </Link>{' '}
+                or WhatsApp ({siteConfig.whatsapp.displayNumber}).
+              </p>
             )}
           </div>
         )}

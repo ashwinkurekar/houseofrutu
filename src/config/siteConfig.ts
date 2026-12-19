@@ -7,7 +7,7 @@ export const siteConfig = {
   brandName: 'HOUSE OF RUTU',
   brandShortName: 'HR',
   tagline: 'The Art of Modern Indian Dressing',
-  productionUrl: 'https://house-of-rutu.vercel.app',
+  productionUrl: 'https://houseofrutu.in',
   description:
     'HOUSE OF RUTU — The Art of Modern Indian Dressing. Contemporary Indian womenswear spanning Farshi Suits, Workwear Sarees, Cotton Sarees, Kurtis / Fusion, tailored dresses, and everyday essentials.',
   currency: {
@@ -27,23 +27,37 @@ export const siteConfig = {
     supportEmail: 'hello@houseofrutu.in',
     pressEmail: 'hello@houseofrutu.in',
     phoneDisplay: '+91 7028532178',
-    businessHours: 'Monday to Saturday, 10:30 AM – 6:30 PM IST (Editable)',
-    responseWindow: 'Replies within 24–48 business hours',
-    studioAddressLine1: '[Editable Studio / Registered Business Address Line 1]',
-    studioAddressLine2: '[City, State, PIN Code, India — Owner to Update]',
+    businessHours: 'Monday to Saturday, 10 AM – 6 PM IST',
+    closedDays: 'Sunday: Closed',
+    responseWindow: 'Support replies within 2 working days',
+  },
+  grievanceOfficer: {
+    name: 'Rutuja Kurekar',
+    designation: 'Owner',
+    email: 'hello@houseofrutu.in',
+    whatsapp: '+91 7028532178',
+    acknowledgementTimeline: 'Within 48 hours',
   },
   shipping: {
-    freeShippingThreshold: 2499,
-    standardShippingFee: 149,
-    estimatedDispatchDays: '[Dispatch window — Owner to Confirm]',
-    estimatedDeliveryDays: '[Estimated courier timeline — Owner to Confirm]',
+    freeShippingThreshold: 999,
+    standardShippingFee: 49,
+    codFee: 49,
+    refusedPrepaidCancellationFee: 49,
+    estimatedDispatchDays: '1–3 working days',
+    estimatedDeliveryDays: '3–7 working days after dispatch',
+    maxDeliveryAttempts: 3,
   },
   policies: {
-    legalEntityPlaceholder: '[Registered Business / Legal Entity Name — Owner to Update]',
-    jurisdictionPlaceholder: '[City, State, India — Owner to Update]',
-    returnWindowPlaceholder: '[Return / Exchange window in days — Owner to Confirm]',
-    refundTimelinePlaceholder: '[Refund processing days — Owner to Confirm]',
-    cancellationWindowPlaceholder: '[Cancellation cutoff before dispatch — Owner to Confirm]',
+    lastUpdated: '19 December 2026',
+    regularReturnWindowDays: 7,
+    damageReportWindowHours: 48,
+    supportResponseWorkingDays: 2,
+    inspectionWorkingDays: 3,
+    refundProcessingWorkingDays: '5–7 working days',
+  },
+  paymentReadiness: {
+    razorpayIntegrated: false,
+    codCheckoutEnabled: false,
   },
   packaging: {
     bagAndTissue: 'Ivory or velvet purple shopping bags paired with warm ivory tissue paper.',
@@ -51,12 +65,7 @@ export const siteConfig = {
     shipperAndNote:
       'Protective, correctly sized e-commerce shipper containing an ivory thank-you card with velvet purple typography and antique-gold accent.',
   },
-  social: {
-    instagramLabel: '@houseofrutu',
-  },
   copyrightText: '© 2026 HOUSE OF RUTU. All Rights Reserved.',
-  legalNotice:
-    'Editable policy template — clearly marked bracketed placeholders must be reviewed and finalized by the HOUSE OF RUTU store owner prior to commercial launch.',
 } as const;
 
 export function formatINR(amount: number): string {

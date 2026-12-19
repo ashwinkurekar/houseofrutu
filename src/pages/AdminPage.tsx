@@ -4,8 +4,10 @@ import {
   Boxes,
   CheckCircle2,
   ChevronDown,
+  ClipboardList,
   Copy,
   FolderTree,
+  Inbox,
   LayoutDashboard,
   Lock,
   LogOut,
@@ -44,6 +46,12 @@ import {
   buildShippingNotificationText,
   ORDER_STATUS_MESSAGES,
 } from '@/src/services/brandTemplates';
+import { AdminContactInquiriesTab } from '@/src/components/AdminContactInquiriesTab';
+import { AdminOrderRequestsTab } from '@/src/components/AdminOrderRequestsTab';
+import {
+  fetchAdminContactInquiries,
+  fetchAdminOrderRequests,
+} from '@/src/services/orderRequestService';
 import {
   deleteAdminReview,
   fetchAdminCustomers,
@@ -57,6 +65,8 @@ import {
   AdminCustomerRecord,
   AdminOrderRecord,
   CategorySlug,
+  ContactInquiryRecord,
+  OrderRequestRecord,
   OrderStatus,
   Product,
   ProductReviewRecord,
@@ -81,6 +91,8 @@ type AdminTab =
   | 'categories'
   | 'inventory'
   | 'orders'
+  | 'requests'
+  | 'inquiries'
   | 'reviews'
   | 'customers'
   | 'settings';
@@ -104,7 +116,7 @@ const ORDER_STATUS_OPTIONS: OrderStatus[] = [
 ];
 
 export function AdminPage() {
-  const { user, profile, isAdmin, loading: authLoading, signOut } = useAuth();
+  const { user, session, profile, isAdmin, loading: authLoading, signOut } = useAuth();
   const {
     products,
     adminProducts,
@@ -150,6 +162,43 @@ export function AdminPage() {
   >([]);
   const [reviewsTablesReady, setReviewsTablesReady] = useState<boolean>(true);
   const [loadingReviews, setLoadingReviews] = useState<boolean>(false);
+
+  // Order requests & Contact enquiries state
+  const [orderRequests, setOrderRequests] = useState<OrderRequestRecord[]>([]);
+  const [requestsTablesReady, setRequestsTablesReady] = useState<boolean>(false);
+  const [requestsUnreadCount, setRequestsUnreadCount] = useState<number>(0);
+  const [requestsPendingCount, setRequestsPendingCount] = useState<number>(0);
+  const [loadingRequests, setLoadingRequests] = useState<boolean>(false);
+
+  const [contactInquiries, setContactInquiries] = useState<ContactInquiryRecord[]>([]);
+  const [inquiriesTablesReady, setInquiriesTablesReady] = useState<boolean>(false);
+  const [inquiriesUnreadCount, setInquiriesUnreadCount] = useState<number>(0);
+  const [loadingInquiries, setLoadingInquiries] = useState<boolean>(false);
+
+  const loadOrderRequests = () => {
+    if (!session?.access_token) return;
+    setLoadingRequests(true);
+    fetchAdminOrderRequests(session.access_token)
+      .then((res) => {
+        setRequestsTablesReady(res.tablesReady);
+        setOrderRequests(res.requests);
+        setRequestsUnreadCount(res.unreadCount);
+        setRequestsPendingCount(res.pendingCount);
+      })
+      .finally(() => setLoadingRequests(false));
+  };
+
+  const loadContactInquiries = () => {
+    if (!session?.access_token) return;
+    setLoadingInquiries(true);
+    fetchAdminContactInquiries(session.access_token)
+      .then((res) => {
+        setInquiriesTablesReady(res.tablesReady);
+        setContactInquiries(res.inquiries);
+        setInquiriesUnreadCount(res.unreadCount);
+      })
+      .finally(() => setLoadingInquiries(false));
+  };
 
   // Order editing modal/inline state
   const [editingOrderId, setEditingOrderId] = useState<string | null>(null);
@@ -225,7 +274,13 @@ export function AdminPage() {
         setReviewsTablesReady(revReady);
       })
       .finally(() => setLoadingReviews(false));
-  }, [isAdmin, refreshAdminCatalog]);
+
+    if (session?.access_token) {
+      loadOrderRequests();
+      loadContactInquiries();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAdmin, refreshAdminCatalog, session?.access_token]);
 
   if (authLoading) {
     return (
@@ -688,7 +743,12 @@ export function AdminPage() {
   );
   const lowStockItems = managedProducts.filter((p) => p.stockCount <= 8);
 
-  const navItems: Array<{ id: AdminTab; label: string; icon: React.ReactNode }> = [
+  const navItems: Array<{
+    id: AdminTab;
+    label: string;
+    icon: React.ReactNode;
+    badge?: number;
+  }> = [
     {
       id: 'overview',
       label: 'Dashboard Overview',
@@ -703,6 +763,18 @@ export function AdminPage() {
     },
     { id: 'inventory', label: 'Inventory', icon: <Boxes className="w-4 h-4" /> },
     { id: 'orders', label: 'Website Orders', icon: <ShoppingCart className="w-4 h-4" /> },
+    {
+      id: 'requests',
+      label: 'Order Requests',
+      icon: <ClipboardList className="w-4 h-4" />,
+      badge: requestsUnreadCount || requestsPendingCount,
+    },
+    {
+      id: 'inquiries',
+      label: 'Contact Enquiries',
+      icon: <Inbox className="w-4 h-4" />,
+      badge: inquiriesUnreadCount,
+    },
     { id: 'reviews', label: 'Customer Reviews', icon: <MessageSquare className="w-4 h-4" /> },
     { id: 'customers', label: 'Customers', icon: <Users className="w-4 h-4" /> },
     { id: 'settings', label: 'Store Settings', icon: <Settings className="w-4 h-4" /> },
@@ -821,7 +893,12 @@ export function AdminPage() {
                       }`}
                     >
                       {item.icon}
-                      <span>{item.label}</span>
+                      <span className="flex-1 truncate">{item.label}</span>
+                      {Boolean(item.badge && item.badge > 0) && (
+                        <span className="px-2 py-0.5 rounded-full bg-brand-gold text-brand-charcoal text-[10px] font-bold tabular-nums shrink-0">
+                          {item.badge}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -861,7 +938,12 @@ export function AdminPage() {
                   }`}
                 >
                   {item.icon}
-                  <span>{item.label}</span>
+                  <span className="flex-1 truncate">{item.label}</span>
+                  {Boolean(item.badge && item.badge > 0) && (
+                    <span className="px-2 py-0.5 rounded-full bg-brand-gold text-brand-charcoal text-[10px] font-bold tabular-nums shrink-0">
+                      {item.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -902,6 +984,45 @@ export function AdminPage() {
                     <span>Add Product</span>
                   </button>
                 </div>
+
+                {(requestsPendingCount > 0 || inquiriesUnreadCount > 0) && (
+                  <div className="p-4 bg-brand-purple text-brand-ivory border border-brand-gold/50 rounded-[18px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div className="space-y-0.5">
+                      <p className="font-semibold text-brand-gold uppercase tracking-[0.12em]">
+                        Action Needed
+                      </p>
+                      <p>
+                        {requestsPendingCount > 0
+                          ? `${requestsPendingCount} pending order request(s)`
+                          : ''}
+                        {requestsPendingCount > 0 && inquiriesUnreadCount > 0 ? ' · ' : ''}
+                        {inquiriesUnreadCount > 0
+                          ? `${inquiriesUnreadCount} unread contact enquiry(ies)`
+                          : ''}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {requestsPendingCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('requests')}
+                          className="px-4 py-2 rounded-full bg-brand-gold text-brand-charcoal font-semibold cursor-pointer"
+                        >
+                          Open Order Requests
+                        </button>
+                      )}
+                      {inquiriesUnreadCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('inquiries')}
+                          className="px-4 py-2 rounded-full border border-brand-gold text-brand-ivory font-semibold cursor-pointer"
+                        >
+                          Open Enquiries
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5 tabular-nums">
                   <div className="p-3.5 sm:p-5 bg-brand-stone border border-brand-gold/35 rounded-[18px] min-w-0">
@@ -2604,6 +2725,26 @@ create table if not exists public.product_reviews (
                   <p>• {siteConfig.packaging.shipperAndNote}</p>
                 </div>
               </div>
+            )}
+
+            {activeTab === 'requests' && (
+              <AdminOrderRequestsTab
+                accessToken={session?.access_token}
+                requests={orderRequests}
+                tablesReady={requestsTablesReady}
+                loading={loadingRequests}
+                onRefresh={loadOrderRequests}
+              />
+            )}
+
+            {activeTab === 'inquiries' && (
+              <AdminContactInquiriesTab
+                accessToken={session?.access_token}
+                inquiries={contactInquiries}
+                tablesReady={inquiriesTablesReady}
+                loading={loadingInquiries}
+                onRefresh={loadContactInquiries}
+              />
             )}
           </div>
         </div>

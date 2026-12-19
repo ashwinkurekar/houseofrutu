@@ -1,266 +1,358 @@
-import { useState } from 'react';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Mail,
+  MessageCircle,
+  Send,
+  ShieldCheck,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageMeta } from '@/src/components/PageMeta';
 import { siteConfig } from '@/src/config/siteConfig';
+import { submitContactInquiry } from '@/src/services/orderRequestService';
 import { buildSupportWhatsAppUrl } from '@/src/services/whatsappService';
 
 export function ContactPage() {
-  const [name, setName] = useState('');
+  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
+  const [phone, setPhone] = useState('');
+  const [orderNumber, setOrderNumber] = useState('');
   const [message, setMessage] = useState('');
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [mailtoHref, setMailtoHref] = useState('');
+  const [website, setWebsite] = useState(''); // Honeypot spam trap
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors: Record<string, string> = {};
-    if (!name.trim()) nextErrors.name = 'Please enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (!subject.trim()) nextErrors.subject = 'Please add a subject.';
-    if (message.trim().length < 10) {
-      nextErrors.message = 'Please enter a message of at least 10 characters.';
-    }
+    setErrorMsg(null);
+    setSuccessMsg(null);
 
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      setMailtoHref('');
+    if (fullName.trim().length < 2) {
+      setErrorMsg('Please enter your full name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (message.trim().length < 10) {
+      setErrorMsg('Please enter a message of at least 10 characters.');
       return;
     }
 
-    const body = [
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
-      '',
-      message.trim(),
-    ].join('\n');
+    setSubmitting(true);
+    const result = await submitContactInquiry({
+      fullName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim() || undefined,
+      orderNumber: orderNumber.trim() || undefined,
+      message: message.trim(),
+      website,
+    });
+    setSubmitting(false);
 
-    const href = `mailto:${siteConfig.contact.supportEmail}?subject=${encodeURIComponent(
-      `[${siteConfig.brandName}] ${subject.trim()}`
-    )}&body=${encodeURIComponent(body)}`;
+    if (!result.ok) {
+      setErrorMsg(
+        result.error ||
+          `Unable to save your enquiry right now. Please email ${siteConfig.contact.supportEmail} or message WhatsApp ${siteConfig.whatsapp.displayNumber}.`
+      );
+      return;
+    }
 
-    setMailtoHref(href);
+    setSuccessMsg(
+      'Thank you — your enquiry has been saved for our support team. We normally respond within 2 working days during support hours. (No automated confirmation email has been sent.)'
+    );
+    setFullName('');
+    setEmail('');
+    setPhone('');
+    setOrderNumber('');
+    setMessage('');
   };
 
   return (
     <div className="bg-brand-ivory">
       <PageMeta
         title={`Contact Us — ${siteConfig.brandName}`}
-        description={`Reach ${siteConfig.brandName} customer support via WhatsApp (${siteConfig.whatsapp.displayNumber}), email, or our client care form.`}
+        description={`Reach ${siteConfig.brandName} customer support via email, WhatsApp, or our enquiry form. Support hours: ${siteConfig.contact.businessHours}.`}
       />
 
       <section className="bg-brand-stone border-b border-brand-gold/30">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
-            Client Concierge · {siteConfig.brandName}
+            Client Support · {siteConfig.brandName}
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl font-medium text-brand-charcoal mt-2">
             Contact Us
           </h1>
-          <p className="text-sm sm:text-base text-brand-charcoal/80 mt-3 max-w-2xl">
-            Questions about sizing, custom sleeve notes, order availability, or exchanges? Our studio team responds personally via WhatsApp and email.
+          <p className="text-sm text-brand-charcoal/80 mt-3 max-w-2xl leading-relaxed">
+            Reach out for sizing advice, product enquiries, or help with an existing website order. For cancellations, returns, size exchanges, or damaged/incorrect item reports, please submit a request directly inside{' '}
+            <Link
+              to="/account"
+              className="text-brand-purple font-semibold underline underline-offset-4 hover:text-brand-charcoal"
+            >
+              My Orders
+            </Link>
+            .
           </p>
         </div>
       </section>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
-        {/* Left: Direct Channels */}
-        <div className="lg:col-span-5 space-y-6 min-w-0">
-          <div className="p-5 sm:p-6 bg-brand-stone border border-brand-gold/40 rounded-[24px] space-y-5">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Left: Verified Contact Channels & Grievance Officer */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="p-6 bg-brand-stone border border-brand-gold/40 rounded-[24px] space-y-5">
             <h2 className="font-editorial text-2xl font-medium text-brand-charcoal">
-              Direct Channels
+              Support Channels
             </h2>
 
-            <div className="space-y-4 text-sm text-brand-charcoal">
-              <div className="flex items-start gap-3">
-                <MessageCircle className="w-4 h-4 text-brand-purple shrink-0 mt-1" />
-                <div className="min-w-0">
-                  <p className="font-semibold text-brand-charcoal">WhatsApp Support &amp; Product Enquiries</p>
-                  <p className="text-brand-charcoal/80 tabular-nums">{siteConfig.whatsapp.displayNumber}</p>
-                  <a
-                    href={buildSupportWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 bg-brand-purple text-brand-ivory text-xs font-medium rounded-full hover:bg-brand-purple-hover transition-colors"
-                  >
-                    <span>Message on WhatsApp</span>
-                  </a>
-                </div>
+            <div className="flex items-start gap-3">
+              <Mail className="w-4 h-4 text-brand-purple mt-1 shrink-0" />
+              <div className="min-w-0">
+                <p className="text-xs uppercase tracking-wider text-brand-charcoal/65 font-semibold">
+                  Email Support
+                </p>
+                <a
+                  href={`mailto:${siteConfig.contact.supportEmail}`}
+                  className="text-sm font-medium text-brand-purple underline underline-offset-4 hover:text-brand-charcoal break-all"
+                >
+                  {siteConfig.contact.supportEmail}
+                </a>
+                <p className="text-xs text-brand-charcoal/70 mt-0.5">
+                  {siteConfig.contact.responseWindow}.
+                </p>
               </div>
+            </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
-                <Phone className="w-4 h-4 text-brand-purple shrink-0 mt-1" />
-                <div className="min-w-0">
-                  <p className="font-semibold text-brand-charcoal">Business Phone</p>
-                  <p className="text-brand-charcoal/80 tabular-nums">{siteConfig.contact.phoneDisplay}</p>
-                </div>
+            <div className="flex items-start gap-3">
+              <MessageCircle className="w-4 h-4 text-brand-purple mt-1 shrink-0" />
+              <div>
+                <p className="text-xs uppercase tracking-wider text-brand-charcoal/65 font-semibold">
+                  WhatsApp Support
+                </p>
+                <a
+                  href={buildSupportWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-brand-purple underline underline-offset-4 hover:text-brand-charcoal"
+                >
+                  {siteConfig.whatsapp.displayNumber}
+                </a>
+                <p className="text-xs text-brand-charcoal/70 mt-0.5">
+                  For sizing, fabric, and order assistance. Orders are placed strictly on houseofrutu.in.
+                </p>
               </div>
+            </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
-                <Mail className="w-4 h-4 text-brand-purple shrink-0 mt-1" />
-                <div className="min-w-0">
-                  <p className="font-semibold text-brand-charcoal">Customer Support Email</p>
-                  <a
-                    href={`mailto:${siteConfig.contact.supportEmail}`}
-                    className="text-brand-purple underline underline-offset-4 hover:text-brand-charcoal break-all sm:break-normal"
-                  >
-                    {siteConfig.contact.supportEmail}
-                  </a>
-                  <p className="text-xs text-brand-charcoal/65 mt-0.5">{siteConfig.contact.responseWindow}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
-                <Clock className="w-4 h-4 text-brand-purple shrink-0 mt-1" />
-                <div>
-                  <p className="font-semibold text-brand-charcoal">Business Hours</p>
-                  <p className="text-brand-charcoal/80">{siteConfig.contact.businessHours}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 pt-3 border-t border-brand-charcoal/15">
-                <MapPin className="w-4 h-4 text-brand-purple shrink-0 mt-1" />
-                <div>
-                  <p className="font-semibold text-brand-charcoal">Studio Address (Editable Sample)</p>
-                  <p className="text-brand-charcoal/80">{siteConfig.contact.studioAddressLine1}</p>
-                  <p className="text-brand-charcoal/80">{siteConfig.contact.studioAddressLine2}</p>
-                </div>
+            <div className="flex items-start gap-3">
+              <Clock className="w-4 h-4 text-brand-purple mt-1 shrink-0" />
+              <div>
+                <p className="text-xs uppercase tracking-wider text-brand-charcoal/65 font-semibold">
+                  Support Hours
+                </p>
+                <p className="text-sm font-medium text-brand-charcoal">
+                  {siteConfig.contact.businessHours}
+                </p>
+                <p className="text-xs text-brand-charcoal/70 mt-0.5">
+                  {siteConfig.contact.closedDays}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="p-6 bg-brand-stone/50 border border-brand-gold/30 rounded-[20px] space-y-3">
-            <h3 className="text-sm font-semibold text-brand-charcoal">Quick Answers</h3>
-            <p className="text-xs text-brand-charcoal/80">
-              Looking for dispatch timelines, size measurements, or exchange eligibility?
-            </p>
-            <div className="flex flex-wrap gap-3 text-xs font-medium">
-              <Link to="/faq" className="underline underline-offset-4 text-brand-purple">
-                Read FAQ
-              </Link>
-              <Link to="/size-guide" className="underline underline-offset-4 text-brand-purple">
-                Size Guide
-              </Link>
-              <Link to="/return-policy" className="underline underline-offset-4 text-brand-purple">
-                Return Policy
-              </Link>
+          <div className="p-6 bg-brand-purple text-brand-ivory border border-brand-gold/40 rounded-[24px] space-y-3">
+            <div className="flex items-center gap-2 text-brand-gold">
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <p className="text-xs font-semibold uppercase tracking-[0.14em]">
+                Grievance Officer
+              </p>
+            </div>
+            <div className="text-sm space-y-1">
+              <p className="font-semibold text-brand-ivory">
+                {siteConfig.grievanceOfficer.name}
+              </p>
+              <p className="text-brand-ivory/80 text-xs">
+                Designation: {siteConfig.grievanceOfficer.designation}
+              </p>
+              <p className="text-brand-ivory/80 text-xs">
+                Email:{' '}
+                <a
+                  href={`mailto:${siteConfig.grievanceOfficer.email}`}
+                  className="underline underline-offset-4 hover:text-brand-gold"
+                >
+                  {siteConfig.grievanceOfficer.email}
+                </a>
+              </p>
+              <p className="text-brand-ivory/80 text-xs">
+                Complaint acknowledgement: {siteConfig.grievanceOfficer.acknowledgementTimeline}
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Right: Validated Contact Form with Mailto Fallback */}
-        <div className="lg:col-span-7 min-w-0">
-          <div className="p-5 sm:p-10 border border-brand-gold/40 rounded-[24px] bg-brand-stone/35">
+        {/* Right: Real Contact Enquiry Form */}
+        <div className="lg:col-span-7">
+          <div className="p-6 sm:p-8 bg-brand-stone/50 border border-brand-gold/35 rounded-[24px]">
             <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-brand-charcoal">
-              Send an Inquiry
+              Send an Enquiry
             </h2>
-            <p className="text-xs text-brand-charcoal/70 mt-1.5">
-              Frontend validation prepares a direct email draft for your mail client—no messages are transmitted to a backend server yet.
+            <p className="text-xs text-brand-charcoal/75 mt-1.5 leading-relaxed">
+              Fields marked with * are required. Enquiries submitted here are saved privately for our support team to review.
             </p>
 
-            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+            {successMsg && (
+              <div
+                role="status"
+                className="mt-5 p-4 bg-emerald-50 border border-emerald-200 rounded-[18px] flex items-start gap-2.5 text-xs text-emerald-900 leading-relaxed"
+              >
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-700" />
+                <span>{successMsg}</span>
+              </div>
+            )}
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="mt-5 p-4 bg-red-50 border border-red-200 rounded-[18px] flex items-start gap-2.5 text-xs text-red-900 leading-relaxed"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-700" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+              {/* Hidden honeypot field to deter automated spam bots */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-brand-purple mb-1">
+                  <label
+                    htmlFor="contact-full-name"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-charcoal/80 mb-1.5"
+                  >
                     Full Name *
                   </label>
                   <input
+                    id="contact-full-name"
                     type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className="w-full min-h-[44px] px-4 py-2.5 bg-brand-ivory border border-brand-charcoal/20 rounded-[16px] focus:border-brand-purple text-sm focus:outline-none"
+                    required
+                    maxLength={120}
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Your full name"
+                    className="w-full h-11 px-4 bg-brand-ivory border border-brand-gold/40 rounded-full text-sm text-brand-charcoal placeholder:text-brand-charcoal/45 focus:outline-none focus:border-brand-purple"
                   />
-                  {errors.name && <p className="text-xs text-brand-purple mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-brand-purple mb-1">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-charcoal/80 mb-1.5"
+                  >
                     Email Address *
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
+                    required
+                    maxLength={160}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full min-h-[44px] px-4 py-2.5 bg-brand-ivory border border-brand-charcoal/20 rounded-[16px] focus:border-brand-purple text-sm focus:outline-none"
+                    className="w-full h-11 px-4 bg-brand-ivory border border-brand-gold/40 rounded-full text-sm text-brand-charcoal placeholder:text-brand-charcoal/45 focus:outline-none focus:border-brand-purple"
                   />
-                  {errors.email && <p className="text-xs text-brand-purple mt-1">{errors.email}</p>}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-charcoal/80 mb-1.5"
+                  >
+                    Phone (Optional)
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    maxLength={25}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 ..."
+                    className="w-full h-11 px-4 bg-brand-ivory border border-brand-gold/40 rounded-full text-sm text-brand-charcoal placeholder:text-brand-charcoal/45 focus:outline-none focus:border-brand-purple"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-order-number"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-charcoal/80 mb-1.5"
+                  >
+                    Order Number (Optional)
+                  </label>
+                  <input
+                    id="contact-order-number"
+                    type="text"
+                    maxLength={40}
+                    value={orderNumber}
+                    onChange={(e) => setOrderNumber(e.target.value)}
+                    placeholder="e.g. HR-2026-123456"
+                    className="w-full h-11 px-4 bg-brand-ivory border border-brand-gold/40 rounded-full text-sm text-brand-charcoal placeholder:text-brand-charcoal/45 focus:outline-none focus:border-brand-purple"
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-brand-purple mb-1">
-                  Subject *
-                </label>
-                <input
-                  type="text"
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Sizing question, bulk order, exchange request..."
-                  className="w-full min-h-[44px] px-4 py-2.5 bg-brand-ivory border border-brand-charcoal/20 rounded-[16px] focus:border-brand-purple text-sm focus:outline-none"
-                />
-                {errors.subject && <p className="text-xs text-brand-purple mt-1">{errors.subject}</p>}
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-brand-purple mb-1">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-charcoal/80 mb-1.5"
+                >
                   Message *
                 </label>
                 <textarea
+                  id="contact-message"
+                  required
                   rows={5}
+                  maxLength={3000}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share your message or product SKU..."
-                  className="w-full px-4 py-2.5 bg-brand-ivory border border-brand-charcoal/20 rounded-[16px] focus:border-brand-purple text-sm focus:outline-none"
+                  placeholder="How can we help you?"
+                  className="w-full px-4 py-3 bg-brand-ivory border border-brand-gold/40 rounded-[20px] text-sm text-brand-charcoal placeholder:text-brand-charcoal/45 focus:outline-none focus:border-brand-purple resize-y"
                 />
-                {errors.message && <p className="text-xs text-brand-purple mt-1">{errors.message}</p>}
               </div>
+
+              <p className="text-xs text-brand-charcoal/75 leading-relaxed">
+                We use the information you provide to respond to your enquiry. Please read our{' '}
+                <Link
+                  to="/privacy-policy"
+                  className="text-brand-purple font-semibold underline underline-offset-4 hover:text-brand-charcoal"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </p>
 
               <button
                 type="submit"
-                className="w-full sm:w-auto min-h-[46px] px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full hover:bg-brand-purple-hover transition-colors"
+                disabled={submitting}
+                className="min-h-[46px] px-7 py-3 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full inline-flex items-center justify-center gap-2 hover:bg-brand-purple-hover disabled:opacity-60 transition-colors cursor-pointer"
               >
-                Prepare Email Draft
+                <Send className="w-3.5 h-3.5" />
+                {submitting ? 'Submitting...' : 'Send Enquiry'}
               </button>
             </form>
-
-            {mailtoHref && (
-              <div className="mt-6 p-4 bg-brand-stone border border-brand-gold rounded-[18px] space-y-2.5 text-xs text-brand-charcoal">
-                <p className="font-semibold text-brand-purple">
-                  Inquiry Validated — Ready to Send via Your Email App
-                </p>
-                <p>
-                  Because this storefront is in its frontend-only phase, no server submission was made. Click below to open your email application pre-addressed to{' '}
-                  <a
-                    href={`mailto:${siteConfig.contact.supportEmail}`}
-                    className="font-semibold text-brand-purple underline underline-offset-4 hover:text-brand-charcoal break-all sm:break-normal"
-                  >
-                    {siteConfig.contact.supportEmail}
-                  </a>
-                  , or message us faster on WhatsApp.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-1">
-                  <a
-                    href={mailtoHref}
-                    className="px-5 py-2.5 bg-brand-purple text-brand-ivory font-medium rounded-full hover:bg-brand-purple-hover transition-colors"
-                  >
-                    Open Email App
-                  </a>
-                  <a
-                    href={buildSupportWhatsAppUrl(`Hello ${siteConfig.brandName}, regarding "${subject.trim()}": ${message.trim()}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-2.5 border border-brand-purple text-brand-purple bg-brand-ivory font-medium rounded-full hover:bg-brand-purple hover:text-brand-ivory transition-colors"
-                  >
-                    Send on WhatsApp Instead
-                  </a>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>
