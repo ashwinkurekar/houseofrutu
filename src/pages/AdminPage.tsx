@@ -895,7 +895,7 @@ export function AdminPage() {
                       {item.icon}
                       <span className="flex-1 truncate">{item.label}</span>
                       {Boolean(item.badge && item.badge > 0) && (
-                        <span className="px-2 py-0.5 rounded-full bg-brand-gold text-brand-charcoal text-[10px] font-bold tabular-nums shrink-0">
+                        <span className="px-2 py-0.5 rounded-full bg-brand-gold text-[#54151E] text-[10px] font-bold tabular-nums shrink-0">
                           {item.badge}
                         </span>
                       )}
@@ -940,7 +940,7 @@ export function AdminPage() {
                   {item.icon}
                   <span className="flex-1 truncate">{item.label}</span>
                   {Boolean(item.badge && item.badge > 0) && (
-                    <span className="px-2 py-0.5 rounded-full bg-brand-gold text-brand-charcoal text-[10px] font-bold tabular-nums shrink-0">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-gold text-[#54151E] text-[10px] font-bold tabular-nums shrink-0">
                       {item.badge}
                     </span>
                   )}
@@ -1006,7 +1006,7 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => setActiveTab('requests')}
-                          className="px-4 py-2 rounded-full bg-brand-gold text-brand-charcoal font-semibold cursor-pointer"
+                          className="px-4 py-2 rounded-full bg-brand-gold text-[#54151E] font-semibold cursor-pointer"
                         >
                           Open Order Requests
                         </button>

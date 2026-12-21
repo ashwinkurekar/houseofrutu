@@ -15,19 +15,7 @@ import { siteConfig, formatINR } from '@/src/config/siteConfig';
 import { useCart } from '@/src/context/CartContext';
 import { useWishlist } from '@/src/context/WishlistContext';
 import { useCatalog } from '@/src/context/AdminDemoContext';
-import { CATEGORY_IMAGES } from '@/src/data/products';
 import { ProductVisual } from '@/src/components/ProductVisual';
-
-const TOP_NAV_LINKS = [
-  { label: 'New In', to: '/new-arrivals' },
-  { label: 'Shop All', to: '/shop' },
-  { label: 'Kurtis', to: '/category/kurtis' },
-  { label: 'Dresses', to: '/category/dresses' },
-  { label: 'Sets', to: '/category/co-ord-sets' },
-  { label: 'Tops', to: '/category/tops' },
-  { label: 'Bottoms', to: '/category/bottoms' },
-  { label: 'Accessories', to: '/category/accessories' },
-];
 
 const MEGA_MENU_COLUMNS = [
   {
@@ -256,139 +244,115 @@ export function Header() {
 
   return (
     <>
-      {/* Top Luxury Announcement Bar (non-sticky so mobile sticky header stays compact) */}
-      <div className="bg-brand-purple text-brand-ivory border-b border-brand-gold/45">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-center text-center">
-          <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase font-medium text-brand-ivory/95 leading-snug">
-            <span className="text-brand-gold">✦</span>{' '}
+      {/* Top Announcement Bar */}
+      <div className="w-full bg-brand-gold text-[#54151E] border-b border-[#54151E]/15">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 min-h-[34px] py-1.5 flex items-center justify-center text-center">
+          <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase font-medium text-[#54151E] leading-snug">
+            <span className="text-[#54151E]" aria-hidden="true">✦</span>{' '}
             <span>
               Complimentary Shipping on Orders {formatINR(siteConfig.shipping.freeShippingThreshold)}+
             </span>
-            <span className="hidden sm:inline text-brand-gold mx-2.5">·</span>
+            <span className="hidden sm:inline text-[#54151E] mx-2.5" aria-hidden="true">·</span>
             <span className="hidden sm:inline">10% Welcome Gift on Your First Order</span>
-            <span className="hidden md:inline text-brand-gold mx-2.5">·</span>
-            <span className="hidden md:inline text-brand-ivory/80">{siteConfig.tagline}</span>{' '}
-            <span className="text-brand-gold sm:hidden">✦</span>
+            <span className="hidden md:inline text-[#54151E] mx-2.5" aria-hidden="true">·</span>
+            <span className="hidden md:inline text-[#54151E]">{siteConfig.tagline}</span>{' '}
+            <span className="text-[#54151E] sm:hidden" aria-hidden="true">✦</span>
           </p>
         </div>
       </div>
 
       <header
-        className="sticky top-0 z-40 bg-brand-ivory/95 backdrop-blur-sm border-b border-brand-gold/30 shadow-[0_6px_20px_-14px_rgba(50,26,61,0.18)]"
+        className="sticky top-0 z-40 w-full bg-brand-ivory/98 backdrop-blur-sm border-b border-brand-gold/25 shadow-[0_6px_20px_-14px_rgba(50,26,61,0.16)]"
         onMouseLeave={handleMenuMouseLeave}
       >
-        <div className="max-w-[1440px] mx-auto px-2.5 min-[375px]:px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Zone 1: Menu Trigger + Brand Wordmark */}
-          <div className="flex items-center gap-1.5 min-[375px]:gap-2.5 sm:gap-3.5 min-w-0 shrink-0">
+        <div className="max-w-[1440px] mx-auto px-1.5 min-[360px]:px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[70px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-3">
+          {/* Left: Hamburger Menu Icon */}
+          <div className="flex items-center justify-start min-w-0">
             <button
               type="button"
               onClick={handleMenuButtonClick}
               onMouseEnter={handleMenuMouseEnter}
               aria-expanded={isMegaMenuOpen || isMobileDrawerOpen}
               aria-label={isMegaMenuOpen || isMobileDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex items-center justify-center gap-2 w-9 h-9 min-[400px]:w-auto min-[400px]:h-auto min-[400px]:px-3.5 min-[400px]:py-2 bg-brand-purple text-brand-ivory border border-brand-gold/55 text-xs font-medium tracking-wide rounded-full hover:bg-brand-purple-hover transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
             >
               {isMegaMenuOpen || isMobileDrawerOpen ? (
-                <X className="w-4 h-4 min-[400px]:w-3.5 min-[400px]:h-3.5 text-brand-gold" />
+                <X className="w-[21px] h-[21px] sm:w-[22px] sm:h-[22px]" strokeWidth={1.6} />
               ) : (
-                <Menu className="w-4 h-4 min-[400px]:w-3.5 min-[400px]:h-3.5 text-brand-gold" />
+                <Menu className="w-[21px] h-[21px] sm:w-[22px] sm:h-[22px]" strokeWidth={1.6} />
               )}
-              <span className="hidden min-[400px]:inline">Menu</span>
+            </button>
+          </div>
+
+          {/* Centre: Mathematically Centred Official HOUSE OF RUTU Horizontal Logo */}
+          <Link
+            to="/"
+            aria-label={`${siteConfig.brandName} — ${siteConfig.tagline}`}
+            className="justify-self-center inline-flex items-center justify-center max-w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 rounded-lg"
+          >
+            <img
+              src="/assets/brand/house-of-rutu-horizontal-logo.svg"
+              alt={siteConfig.brandName}
+              width={233}
+              height={69}
+              decoding="async"
+              className="h-[30px] min-[360px]:h-[34px] min-[390px]:h-[38px] sm:h-[42px] lg:h-[46px] w-auto max-w-full object-contain block select-none"
+            />
+          </Link>
+
+          {/* Right: Search, Wishlist and Cart Icons */}
+          <div className="flex items-center justify-end gap-0 min-[400px]:gap-0.5 sm:gap-1.5 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                setIsSearchOpen((prev) => !prev);
+                setIsMegaMenuOpen(false);
+                setIsMobileDrawerOpen(false);
+              }}
+              aria-label="Search products"
+              className="w-8 h-9 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
+            >
+              <Search className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
             </button>
 
             <Link
-              to="/"
-              aria-label={`${siteConfig.brandName} — ${siteConfig.tagline}`}
-              className="font-editorial text-[15px] min-[360px]:text-[17px] min-[400px]:text-lg sm:text-2xl font-semibold tracking-[0.04em] sm:tracking-[0.07em] text-brand-purple whitespace-nowrap shrink-0 uppercase"
+              to="/wishlist"
+              aria-label={`Wishlist (${wishlistCount} saved items)`}
+              className="relative w-8 h-9 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
             >
-              {siteConfig.brandName}
+              <Heart className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
+              {wishlistCount > 0 && (
+                <span className="absolute top-0.5 right-0 min-w-[15px] h-[15px] sm:top-1 sm:right-0.5 sm:min-w-[16px] sm:h-4 px-1 rounded-full bg-brand-purple text-brand-ivory text-[9px] sm:text-[10px] font-semibold flex items-center justify-center tabular-nums leading-none">
+                  {wishlistCount}
+                </span>
+              )}
             </Link>
-          </div>
 
-        {/* Zone 2: Clean Single-Line Navigation */}
-        <nav
-          aria-label="Primary categories"
-          className="hidden xl:flex items-center gap-6 text-[13px] font-medium text-brand-charcoal/80"
-        >
-          {TOP_NAV_LINKS.map((item) => {
-            const isActive = location.pathname === item.to;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`whitespace-nowrap shrink-0 py-1 border-b transition-colors ${
-                  isActive
-                    ? 'text-brand-purple font-semibold border-brand-gold'
-                    : 'border-transparent hover:text-brand-purple hover:border-brand-gold/60'
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Zone 3: Search, Wishlist, Account, Cart */}
-        <div className="flex items-center gap-0.5 min-[375px]:gap-1 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setIsSearchOpen((prev) => !prev);
-              setIsMegaMenuOpen(false);
-              setIsMobileDrawerOpen(false);
-            }}
-            aria-label="Search products"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
-          >
-            <Search className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
-          </button>
-
-          <Link
-            to="/wishlist"
-            aria-label={`Wishlist (${wishlistCount} saved items)`}
-            className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
-          >
-            <Heart className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
-            {wishlistCount > 0 && (
-              <span className="absolute top-1 right-0.5 sm:right-1 min-w-[16px] h-4 px-1 rounded-full bg-brand-purple text-brand-ivory text-[10px] font-semibold flex items-center justify-center tabular-nums">
-                {wishlistCount}
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileDrawerOpen(false);
+                setIsMegaMenuOpen(false);
+                setIsSearchOpen(false);
+                openDrawer();
+              }}
+              aria-label={`Shopping cart with ${itemCount} items`}
+              className="relative w-8 h-9 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
+            >
+              <ShoppingBag className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
+              <span className="absolute top-0.5 right-0 min-w-[15px] h-[15px] sm:top-1 sm:right-0.5 sm:min-w-[16px] sm:h-4 px-1 rounded-full bg-brand-purple text-brand-ivory text-[9px] sm:text-[10px] font-semibold flex items-center justify-center tabular-nums leading-none">
+                {itemCount}
               </span>
-            )}
-          </Link>
-
-          <Link
-            to="/account"
-            aria-label="Customer account"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 transition-colors"
-          >
-            <User className="w-[17px] h-[17px] sm:w-[18px] sm:h-[18px]" />
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileDrawerOpen(false);
-              setIsMegaMenuOpen(false);
-              setIsSearchOpen(false);
-              openDrawer();
-            }}
-            aria-label={`Shopping cart with ${itemCount} items`}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-full border border-brand-gold/60 hover:border-brand-purple bg-brand-stone/40 hover:bg-brand-stone text-brand-charcoal text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[36px]"
-          >
-            <ShoppingBag className="w-4 h-4 shrink-0 text-brand-purple" />
-            <span className="hidden sm:inline">Cart</span>
-            <span className="text-brand-charcoal/25 hidden sm:inline">|</span>
-            <span className="tabular-nums font-semibold">{itemCount}</span>
-          </button>
+            </button>
+          </div>
         </div>
-      </div>
 
       {/* Desktop Full-Width Mega Menu */}
       {isMegaMenuOpen && (
         <div
           onMouseEnter={handleMenuMouseEnter}
           onMouseLeave={handleMenuMouseLeave}
-          className="hidden lg:block absolute left-0 right-0 top-16 bg-brand-ivory border-b border-brand-stone rounded-b-[24px] overflow-hidden shadow-[0_24px_48px_-12px_rgba(41,35,33,0.16)] z-50"
+          className="hidden lg:block absolute left-0 right-0 top-14 sm:top-16 lg:top-[70px] bg-brand-ivory border-b border-brand-stone rounded-b-[24px] overflow-hidden shadow-[0_24px_48px_-12px_rgba(41,35,33,0.16)] z-50"
         >
           <div className="max-w-[1440px] mx-auto px-8 py-8">
             <div className="grid grid-cols-5 xl:grid-cols-9 gap-6 pb-8 border-b border-brand-stone">
@@ -441,13 +405,34 @@ export function Header() {
                 </Link>
               ))}
             </div>
+
+            <div className="pt-5 mt-2 border-t border-brand-stone flex items-center justify-between gap-4 text-xs font-medium text-brand-charcoal/85">
+              <div className="flex items-center gap-6">
+                <Link to="/shop" className="hover:text-brand-purple transition-colors">
+                  Shop All
+                </Link>
+                <Link to="/account" className="inline-flex items-center gap-1.5 hover:text-brand-purple transition-colors">
+                  <User className="w-3.5 h-3.5 text-brand-purple" />
+                  <span>My Account</span>
+                </Link>
+                <Link to="/wishlist" className="hover:text-brand-purple transition-colors">
+                  Wishlist ({wishlistCount})
+                </Link>
+                <Link to="/size-guide" className="hover:text-brand-purple transition-colors">
+                  Size Guide
+                </Link>
+              </div>
+              <Link to="/contact-us" className="hover:text-brand-purple transition-colors">
+                Contact Us
+              </Link>
+            </div>
           </div>
         </div>
       )}
 
       {/* Search Overlay */}
       {isSearchOpen && (
-        <div className="absolute left-0 right-0 top-16 bg-brand-ivory border-b border-brand-stone rounded-b-[24px] shadow-[0_20px_40px_-15px_rgba(41,35,33,0.16)] z-50 max-h-[80vh] overflow-y-auto">
+        <div className="absolute left-0 right-0 top-14 sm:top-16 lg:top-[70px] bg-brand-ivory border-b border-brand-stone rounded-b-[24px] shadow-[0_20px_40px_-15px_rgba(41,35,33,0.16)] z-50 max-h-[80vh] overflow-y-auto">
           <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-5 sm:py-6">
             <form
               onSubmit={handleSearchSubmit}

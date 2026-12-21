@@ -495,7 +495,7 @@ export function ProductDetailPage() {
                       MRP {formatINR(product.originalPrice)}
                     </span>
                     {product.discountPercent && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-brand-gold text-brand-charcoal text-[11px] font-semibold uppercase tracking-[0.08em]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-brand-gold text-[#54151E] text-[11px] font-semibold uppercase tracking-[0.08em]">
                         Save {product.discountPercent}%
                       </span>
                     )}

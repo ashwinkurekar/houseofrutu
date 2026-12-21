@@ -108,7 +108,7 @@ export function HomePage() {
           <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               to="/shop"
-              className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
+              className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full bg-brand-gold text-[#54151E] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
             >
               <span>Shop Now</span>
               <ArrowRight className="w-4 h-4" />
@@ -340,7 +340,7 @@ export function HomePage() {
               <div className="mt-7 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
                 <Link
                   to="/shop?edit=kurtis-fusion"
-                  className="px-6 py-3.5 rounded-full bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
+                  className="px-6 py-3.5 rounded-full bg-brand-gold text-[#54151E] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
                 >
                   Shop Kurtis / Fusion
                 </Link>
@@ -540,7 +540,7 @@ export function HomePage() {
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-7 py-3 rounded-full bg-brand-gold text-brand-charcoal text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-7 py-3 rounded-full bg-brand-gold text-[#54151E] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors whitespace-nowrap shrink-0"
                 >
                   Subscribe
                 </button>

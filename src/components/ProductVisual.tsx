@@ -39,7 +39,7 @@ function lightenHex(hex: string, amount = 0.25): string {
 function GarmentPlateSVG({
   silhouette,
   patternType = 'solid',
-  accentHex = '#B08A4A',
+  accentHex = '#D4AF57',
   mode = 'primary',
   name,
   fabricLabel,
@@ -165,15 +165,15 @@ function GarmentPlateSVG({
         {/* Studio backdrop with subtle architectural sunlight beam */}
         <rect width="360" height="480" fill={`url(#bg-${uid})`} />
         <polygon points="0,0 210,0 110,480 0,480" fill="#F4EBDD" fillOpacity="0.35" />
-        <line x1="28" y1="444" x2="332" y2="444" stroke="#B08A4A" strokeOpacity="0.45" strokeWidth="1" />
+        <line x1="28" y1="444" x2="332" y2="444" stroke="#D4AF57" strokeOpacity="0.45" strokeWidth="1" />
 
         {/* Subtle editorial frame */}
         <g transform={mode === 'detail' ? 'translate(-45, -20) scale(1.25)' : 'translate(0, 0)'}>
           {/* Wooden Atelier Hanger */}
           {!silhouette.startsWith('accessory') && (
-            <g stroke="#B08A4A" strokeWidth="2.2" fill="none" strokeLinecap="round">
+            <g stroke="#D4AF57" strokeWidth="2.2" fill="none" strokeLinecap="round">
               <path d="M180 42 C180 34, 188 32, 188 39 C188 45, 180 47, 180 54" />
-              <path d="M180 54 L126 78 C122 80, 123 84, 128 84 L232 84 C237 84, 238 80, 234 78 Z" fill="#B08A4A" fillOpacity="0.18" />
+              <path d="M180 54 L126 78 C122 80, 123 84, 128 84 L232 84 C237 84, 238 80, 234 78 Z" fill="#D4AF57" fillOpacity="0.18" />
             </g>
           )}
 

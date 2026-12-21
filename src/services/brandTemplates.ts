@@ -91,10 +91,10 @@ export function buildOrderConfirmationEmailHtml(input: BrandOrderTemplateInput):
   return `<!doctype html>
 <html lang="en">
 <body style="margin:0;padding:24px;background-color:#E9DFD1;font-family:Manrope,-apple-system,BlinkMacSystemFont,sans-serif;color:#292321;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background-color:#F4EBDD;border:1px solid #B08A4A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background-color:#F4EBDD;border:1px solid #D4AF57;">
     <tr>
-      <td style="background-color:#321A3D;padding:28px 32px;text-align:center;border-bottom:2px solid #B08A4A;">
-        <p style="margin:0;color:#B08A4A;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;">${siteConfig.tagline}</p>
+      <td style="background-color:#321A3D;padding:28px 32px;text-align:center;border-bottom:2px solid #D4AF57;">
+        <p style="margin:0;color:#D4AF57;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;">${siteConfig.tagline}</p>
         <h1 style="margin:8px 0 0;color:#F4EBDD;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;letter-spacing:0.08em;">HOUSE OF RUTU</h1>
       </td>
     </tr>
@@ -105,7 +105,7 @@ export function buildOrderConfirmationEmailHtml(input: BrandOrderTemplateInput):
         <p style="margin:0 0 20px;color:#292321;font-size:14px;line-height:1.65;">
           Your order <strong>#${input.orderNumber}</strong> is confirmed and being prepared with care at HOUSE OF RUTU.
         </p>
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#E9DFD1;border:1px solid #B08A4A;padding:16px 20px;margin-bottom:24px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#E9DFD1;border:1px solid #D4AF57;padding:16px 20px;margin-bottom:24px;">
           <tr>
             <td style="padding:8px 0;color:#292321;opacity:0.75;font-size:13px;">Order Number</td>
             <td style="padding:8px 0;text-align:right;font-weight:600;color:#321A3D;font-size:13px;">${input.orderNumber}</td>
@@ -115,11 +115,11 @@ export function buildOrderConfirmationEmailHtml(input: BrandOrderTemplateInput):
         <p style="margin:0 0 20px;color:#292321;font-size:13px;line-height:1.6;">
           For sizing questions or order assistance, message our client care desk on WhatsApp at <strong>${siteConfig.whatsapp.displayNumber}</strong>.
         </p>
-        <a href="${siteConfig.productionUrl}/account" style="display:inline-block;padding:12px 24px;background-color:#321A3D;color:#F4EBDD;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;border:1px solid #B08A4A;">View Order in My Account</a>
+        <a href="${siteConfig.productionUrl}/account" style="display:inline-block;padding:12px 24px;background-color:#321A3D;color:#F4EBDD;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;border:1px solid #D4AF57;">View Order in My Account</a>
       </td>
     </tr>
     <tr>
-      <td style="padding:20px 32px;background-color:#E9DFD1;border-top:1px solid #B08A4A;font-size:11px;color:#292321;opacity:0.8;text-align:center;">
+      <td style="padding:20px 32px;background-color:#E9DFD1;border-top:1px solid #D4AF57;font-size:11px;color:#292321;opacity:0.8;text-align:center;">
         ${siteConfig.brandName} · ${siteConfig.tagline} · ${siteConfig.contact.supportEmail}
       </td>
     </tr>

@@ -38,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {product.originalPrice &&
           product.originalPrice > product.price &&
           Boolean(product.discountPercent) && (
-            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full bg-brand-gold text-brand-charcoal px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.1em] shadow-xs">
+            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full bg-brand-gold text-[#54151E] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.1em] shadow-xs">
               {product.discountPercent}% OFF
             </div>
           )}

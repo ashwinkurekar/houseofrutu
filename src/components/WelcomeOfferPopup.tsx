@@ -303,13 +303,13 @@ export function WelcomeOfferPopup() {
                   <path
                     d="M66 24 L90 46 L114 24 L132 34 L144 96 L124 98 L118 68 L114 106 L154 252 Q90 268 26 252 L66 106 L62 68 L56 98 L36 96 L48 34 Z"
                     fill="#321A3D"
-                    stroke="#B08A4A"
+                    stroke="#D4AF57"
                     strokeWidth="2"
                   />
                   <path
                     d="M66 106 L114 106 M34 232 Q90 246 146 232 M66 24 L90 54 L114 24"
                     fill="none"
-                    stroke="#B08A4A"
+                    stroke="#D4AF57"
                     strokeWidth="2.5"
                   />
                 </svg>
@@ -348,7 +348,7 @@ export function WelcomeOfferPopup() {
               <button
                 type="button"
                 onClick={handleClaimSignup}
-                className="w-full min-h-[40px] sm:min-h-[42px] px-4 py-2 rounded-full bg-brand-gold text-brand-charcoal hover:bg-brand-ivory hover:text-brand-purple text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors inline-flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                className="w-full min-h-[40px] sm:min-h-[42px] px-4 py-2 rounded-full bg-brand-gold text-[#54151E] hover:bg-brand-ivory hover:text-brand-purple text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors inline-flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
               >
                 <span>
                   {user ? 'SHOP & CLAIM 10% OFF' : 'SIGN UP & CLAIM 10% OFF'}
