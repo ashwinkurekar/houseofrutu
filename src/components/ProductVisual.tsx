@@ -378,7 +378,7 @@ function GarmentPlateSVG({
           fillOpacity="0.65"
           fontSize="9.5"
           letterSpacing="2.2"
-          fontFamily="Manrope, sans-serif"
+          fontFamily="Jost, sans-serif"
         >
           HOUSE OF RUTU ATELIER PLATE
         </text>

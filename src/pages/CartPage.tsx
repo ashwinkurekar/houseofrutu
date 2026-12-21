@@ -121,7 +121,7 @@ export function CartPage() {
                             </p>
                             <Link
                               to={`/product/${item.slug}`}
-                              className="text-sm sm:text-base font-medium text-brand-charcoal hover:text-brand-purple hover:underline mt-0.5 block leading-snug"
+                              className="font-editorial text-[17px] sm:text-[19px] font-medium text-brand-charcoal hover:text-brand-purple hover:underline mt-0.5 block leading-snug"
                             >
                               {item.name}
                             </Link>
@@ -131,7 +131,7 @@ export function CartPage() {
                           </div>
 
                           <div className="sm:text-right shrink-0">
-                            <p className="text-sm sm:text-base font-semibold tabular-nums text-brand-charcoal">
+                            <p className="font-editorial text-[17px] sm:text-[19px] font-semibold tabular-nums text-brand-charcoal">
                               {formatINR(item.price * item.quantity)}
                             </p>
                             <button

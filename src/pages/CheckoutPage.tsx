@@ -606,12 +606,12 @@ export function CheckoutPage() {
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-brand-charcoal truncate">{item.name}</p>
+                  <p className="font-editorial text-[16px] font-medium text-brand-charcoal truncate">{item.name}</p>
                   <p className="text-xs text-brand-charcoal/70">
                     {item.selectedSize} · {item.selectedColor.name} · Qty {item.quantity}
                   </p>
                 </div>
-                <p className="text-sm font-semibold tabular-nums text-brand-charcoal shrink-0">
+                <p className="font-editorial text-[16px] font-semibold tabular-nums text-brand-charcoal shrink-0">
                   {formatINR(item.price * item.quantity)}
                 </p>
               </div>

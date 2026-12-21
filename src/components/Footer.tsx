@@ -16,7 +16,7 @@ export function Footer() {
             >
               {siteConfig.brandName}
             </Link>
-            <p className="text-xs uppercase tracking-[0.18em] text-brand-gold mt-1">
+            <p className="font-editorial italic text-sm sm:text-base font-medium tracking-[0.04em] text-brand-gold mt-1">
               {siteConfig.tagline}
             </p>
           </div>

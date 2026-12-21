@@ -360,7 +360,7 @@ export function Header() {
                 <div key={col.title} className="space-y-3">
                   <Link
                     to={col.to}
-                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-purple hover:text-brand-charcoal"
+                    className="block font-editorial text-[15px] font-semibold tracking-[0.03em] text-brand-purple hover:text-brand-charcoal"
                   >
                     {col.title}
                   </Link>
@@ -494,8 +494,8 @@ export function Header() {
                           </div>
                           <div className="min-w-0">
                             <p className="text-xs text-brand-charcoal/65">{p.categoryLabel}</p>
-                            <p className="text-sm font-medium text-brand-charcoal truncate">{p.name}</p>
-                            <p className="text-xs font-semibold tabular-nums text-brand-purple mt-0.5">
+                            <p className="font-editorial text-[15px] font-medium text-brand-charcoal truncate">{p.name}</p>
+                            <p className="font-editorial text-[15px] font-semibold tabular-nums text-brand-purple mt-0.5">
                               {formatINR(p.price)}
                             </p>
                           </div>
@@ -582,7 +582,7 @@ export function Header() {
                         key={link.to}
                         to={link.to}
                         onClick={() => setIsMobileDrawerOpen(false)}
-                        className="flex items-center justify-between gap-2 py-2.5 sm:py-3 text-[13px] sm:text-sm font-medium text-brand-charcoal hover:text-brand-purple transition-colors min-w-0"
+                        className="flex items-center justify-between gap-2 py-2.5 sm:py-3 font-editorial text-[16px] sm:text-[17px] font-medium text-brand-charcoal hover:text-brand-purple transition-colors min-w-0"
                       >
                         <span className="leading-snug break-words min-w-0">{link.label}</span>
                         <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-gold shrink-0" />

@@ -486,12 +486,12 @@ export function ProductDetailPage() {
 
               {/* Price & MRP */}
               <div className="mt-4 flex flex-wrap items-baseline gap-2.5 sm:gap-3 tabular-nums">
-                <span className="text-xl sm:text-2xl font-semibold text-brand-purple">
+                <span className="font-editorial text-2xl sm:text-[28px] font-semibold text-brand-purple">
                   {formatINR(product.price)}
                 </span>
                 {product.originalPrice && product.originalPrice > product.price && (
                   <>
-                    <span className="text-sm sm:text-base text-brand-charcoal/50 line-through">
+                    <span className="font-editorial text-base sm:text-lg text-brand-charcoal/50 line-through">
                       MRP {formatINR(product.originalPrice)}
                     </span>
                     {product.discountPercent && (

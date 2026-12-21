@@ -90,7 +90,7 @@ export function buildOrderConfirmationEmailHtml(input: BrandOrderTemplateInput):
 
   return `<!doctype html>
 <html lang="en">
-<body style="margin:0;padding:24px;background-color:#E9DFD1;font-family:Manrope,-apple-system,BlinkMacSystemFont,sans-serif;color:#292321;">
+<body style="margin:0;padding:24px;background-color:#E9DFD1;font-family:Jost,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#292321;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background-color:#F4EBDD;border:1px solid #D4AF57;">
     <tr>
       <td style="background-color:#321A3D;padding:28px 32px;text-align:center;border-bottom:2px solid #D4AF57;">

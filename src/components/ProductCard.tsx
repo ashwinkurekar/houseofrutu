@@ -75,19 +75,19 @@ export function ProductCard({ product }: ProductCardProps) {
 
           <Link
             to={`/product/${product.slug}`}
-            className="text-[13px] sm:text-[15px] font-medium text-brand-charcoal hover:text-brand-purple transition-colors line-clamp-2 sm:line-clamp-1 leading-snug mt-1 block"
+            className="font-editorial text-[16px] sm:text-[18px] font-medium text-brand-charcoal hover:text-brand-purple transition-colors line-clamp-2 sm:line-clamp-1 leading-snug mt-1 block"
           >
             {product.name}
           </Link>
         </div>
 
         <div className="space-y-2 pt-0.5">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums text-[13px] sm:text-[14px]">
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums font-editorial text-[15px] sm:text-[17px]">
             <span className="font-semibold text-brand-purple">
               {formatINR(product.price)}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="text-brand-charcoal/50 line-through text-[11px] sm:text-[13px]">
+              <span className="text-brand-charcoal/50 line-through text-[13px] sm:text-[14px]">
                 {formatINR(product.originalPrice)}
               </span>
             )}

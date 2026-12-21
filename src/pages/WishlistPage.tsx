@@ -91,11 +91,11 @@ export function WishlistPage() {
                     </p>
                     <Link
                       to={`/product/${product.slug}`}
-                      className="text-[13px] sm:text-sm font-medium text-brand-charcoal hover:text-brand-purple hover:underline mt-0.5 block line-clamp-2 sm:line-clamp-1 leading-snug"
+                      className="font-editorial text-[16px] sm:text-[18px] font-medium text-brand-charcoal hover:text-brand-purple hover:underline mt-0.5 block line-clamp-2 sm:line-clamp-1 leading-snug"
                     >
                       {product.name}
                     </Link>
-                    <p className="text-[13px] sm:text-sm font-semibold tabular-nums text-brand-charcoal mt-1">
+                    <p className="font-editorial text-[16px] sm:text-[17px] font-semibold tabular-nums text-brand-charcoal mt-1">
                       {formatINR(product.price)}
                     </p>
                   </div>

@@ -118,7 +118,7 @@ export function CartDrawer() {
                       <Link
                         to={`/product/${item.slug}`}
                         onClick={closeDrawer}
-                        className="text-sm font-medium text-brand-charcoal hover:text-brand-purple hover:underline truncate"
+                        className="font-editorial text-[16px] font-medium text-brand-charcoal hover:text-brand-purple hover:underline truncate"
                       >
                         {item.name}
                       </Link>
@@ -159,7 +159,7 @@ export function CartDrawer() {
                       </button>
                     </div>
 
-                    <p className="text-sm font-semibold tabular-nums text-brand-charcoal">
+                    <p className="font-editorial text-[16px] font-semibold tabular-nums text-brand-charcoal">
                       {formatINR(item.price * item.quantity)}
                     </p>
                   </div>

@@ -217,19 +217,19 @@ export function SizeGuidePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-brand-stone border border-brand-gold/40 rounded-[20px]">
           <div>
-            <h3 className="text-sm font-semibold text-brand-purple">1. Bust</h3>
+            <h3 className="font-editorial text-lg font-semibold text-brand-purple">1. Bust</h3>
             <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Measure horizontally across the fullest part of your chest with arms relaxed at your sides.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-brand-purple">2. Waist</h3>
+            <h3 className="font-editorial text-lg font-semibold text-brand-purple">2. Waist</h3>
             <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Measure around the narrowest part of your natural waistline, keeping the tape comfortable.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-brand-purple">3. Hip</h3>
+            <h3 className="font-editorial text-lg font-semibold text-brand-purple">3. Hip</h3>
             <p className="text-xs text-brand-charcoal/80 mt-1 leading-relaxed">
               Stand with feet together and measure around the fullest part of your hips.
             </p>
