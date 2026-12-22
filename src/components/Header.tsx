@@ -265,7 +265,7 @@ export function Header() {
         className="sticky top-0 z-40 w-full bg-brand-ivory/98 backdrop-blur-sm border-b border-brand-gold/25 shadow-[0_6px_20px_-14px_rgba(50,26,61,0.16)]"
         onMouseLeave={handleMenuMouseLeave}
       >
-        <div className="max-w-[1440px] mx-auto px-1.5 min-[360px]:px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[70px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-3">
+        <div className="max-w-[1440px] mx-auto px-1 min-[360px]:px-2 min-[414px]:px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[70px] grid grid-cols-[1fr_auto_1fr] items-center gap-0.5 min-[360px]:gap-1 sm:gap-3">
           {/* Left: Hamburger Menu Icon */}
           <div className="flex items-center justify-start min-w-0">
             <button
@@ -274,12 +274,12 @@ export function Header() {
               onMouseEnter={handleMenuMouseEnter}
               aria-expanded={isMegaMenuOpen || isMobileDrawerOpen}
               aria-label={isMegaMenuOpen || isMobileDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
+              className="inline-flex items-center justify-center w-8 h-9 min-[360px]:w-9 sm:w-10 sm:h-10 rounded-full text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
             >
               {isMegaMenuOpen || isMobileDrawerOpen ? (
-                <X className="w-[21px] h-[21px] sm:w-[22px] sm:h-[22px]" strokeWidth={1.6} />
+                <X className="w-5 h-5 sm:w-[22px] sm:h-[22px]" strokeWidth={1.6} />
               ) : (
-                <Menu className="w-[21px] h-[21px] sm:w-[22px] sm:h-[22px]" strokeWidth={1.6} />
+                <Menu className="w-5 h-5 sm:w-[22px] sm:h-[22px]" strokeWidth={1.6} />
               )}
             </button>
           </div>
@@ -296,12 +296,12 @@ export function Header() {
               width={233}
               height={69}
               decoding="async"
-              className="h-[30px] min-[360px]:h-[34px] min-[390px]:h-[38px] sm:h-[42px] lg:h-[46px] w-auto max-w-full object-contain block select-none"
+              className="h-[26px] min-[360px]:h-[31px] min-[375px]:h-[34px] min-[414px]:h-[36px] min-[440px]:h-[38px] sm:h-[42px] lg:h-[46px] w-auto max-w-full object-contain block select-none"
             />
           </Link>
 
-          {/* Right: Search, Wishlist and Cart Icons */}
-          <div className="flex items-center justify-end gap-0 min-[400px]:gap-0.5 sm:gap-1.5 min-w-0">
+          {/* Right: Search, Account, Wishlist and Cart Icons */}
+          <div className="flex items-center justify-end gap-0 min-[480px]:gap-0.5 sm:gap-1.5 min-w-0">
             <button
               type="button"
               onClick={() => {
@@ -310,19 +310,27 @@ export function Header() {
                 setIsMobileDrawerOpen(false);
               }}
               aria-label="Search products"
-              className="w-8 h-9 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
+              className="w-[27px] h-9 min-[360px]:w-7 min-[414px]:w-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
             >
-              <Search className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
+              <Search className="w-[16px] h-[16px] min-[360px]:w-[17px] min-[360px]:h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
             </button>
+
+            <Link
+              to="/account"
+              aria-label="Customer account"
+              className="w-[27px] h-9 min-[360px]:w-7 min-[414px]:w-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
+            >
+              <User className="w-[16px] h-[16px] min-[360px]:w-[17px] min-[360px]:h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
+            </Link>
 
             <Link
               to="/wishlist"
               aria-label={`Wishlist (${wishlistCount} saved items)`}
-              className="relative w-8 h-9 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
+              className="relative w-[27px] h-9 min-[360px]:w-7 min-[414px]:w-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
             >
-              <Heart className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
+              <Heart className="w-[16px] h-[16px] min-[360px]:w-[17px] min-[360px]:h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
               {wishlistCount > 0 && (
-                <span className="absolute top-0.5 right-0 min-w-[15px] h-[15px] sm:top-1 sm:right-0.5 sm:min-w-[16px] sm:h-4 px-1 rounded-full bg-brand-purple text-brand-ivory text-[9px] sm:text-[10px] font-semibold flex items-center justify-center tabular-nums leading-none">
+                <span className="absolute top-0.5 -right-0.5 min-w-[14px] h-[14px] sm:top-1 sm:right-0.5 sm:min-w-[16px] sm:h-4 px-0.5 sm:px-1 rounded-full bg-brand-purple text-brand-ivory text-[9px] sm:text-[10px] font-semibold flex items-center justify-center tabular-nums leading-none">
                   {wishlistCount}
                 </span>
               )}
@@ -337,10 +345,10 @@ export function Header() {
                 openDrawer();
               }}
               aria-label={`Shopping cart with ${itemCount} items`}
-              className="relative w-8 h-9 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
+              className="relative w-[27px] h-9 min-[360px]:w-7 min-[414px]:w-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-brand-charcoal hover:text-brand-purple hover:bg-brand-stone/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/40 transition-colors shrink-0"
             >
-              <ShoppingBag className="w-[17px] h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
-              <span className="absolute top-0.5 right-0 min-w-[15px] h-[15px] sm:top-1 sm:right-0.5 sm:min-w-[16px] sm:h-4 px-1 rounded-full bg-brand-purple text-brand-ivory text-[9px] sm:text-[10px] font-semibold flex items-center justify-center tabular-nums leading-none">
+              <ShoppingBag className="w-[16px] h-[16px] min-[360px]:w-[17px] min-[360px]:h-[17px] sm:w-[19px] sm:h-[19px]" strokeWidth={1.6} />
+              <span className="absolute top-0.5 -right-0.5 min-w-[14px] h-[14px] sm:top-1 sm:right-0.5 sm:min-w-[16px] sm:h-4 px-0.5 sm:px-1 rounded-full bg-brand-purple text-brand-ivory text-[9px] sm:text-[10px] font-semibold flex items-center justify-center tabular-nums leading-none">
                 {itemCount}
               </span>
             </button>
