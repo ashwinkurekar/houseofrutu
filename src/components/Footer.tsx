@@ -25,7 +25,7 @@ export function Footer() {
               href={buildSupportWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-gold text-[#54151E] hover:bg-brand-ivory font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-gold text-brand-purple hover:bg-brand-ivory font-semibold transition-colors whitespace-nowrap"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>WhatsApp Support</span>
@@ -51,7 +51,7 @@ export function Footer() {
                   href={buildSupportWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-[#54151E] text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-brand-purple text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-brand-gold" />
                   <span>Chat</span>
@@ -89,7 +89,7 @@ export function Footer() {
               </div>
               <Link
                 to="/account"
-                className="px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-[#54151E] text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 rounded-full bg-brand-ivory/10 border border-brand-gold/55 hover:bg-brand-gold hover:text-brand-purple text-xs font-medium text-brand-ivory transition-colors whitespace-nowrap shrink-0"
               >
                 My Orders
               </Link>

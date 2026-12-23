@@ -96,19 +96,19 @@ export function HomePage() {
               className="w-6 h-px bg-brand-gold shadow-[0_1px_4px_rgba(41,35,33,0.75)]"
             />
             <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.24em] text-brand-ivory font-semibold [text-shadow:0_2px_12px_rgba(41,35,33,0.9),0_1px_3px_rgba(0,0,0,0.85)]">
-              {siteConfig.brandName} · Contemporary Indian Womenswear
+              {siteConfig.brandName} · Modern Workwear with a Traditional Soul
             </p>
           </div>
           <h1 className="font-editorial text-3xl min-[375px]:text-4xl sm:text-6xl lg:text-[66px] font-medium leading-[1.06] sm:leading-[1.03] mt-3 max-w-2xl text-balance [text-shadow:0_2px_16px_rgba(41,35,33,0.75),0_1px_4px_rgba(41,35,33,0.85)]">
             {siteConfig.tagline}
           </h1>
           <p className="text-sm sm:text-base text-brand-ivory mt-3 sm:mt-4 max-w-xl leading-relaxed [text-shadow:0_1px_12px_rgba(41,35,33,0.82),0_1px_3px_rgba(41,35,33,0.9)]">
-            Signature Farshi suits, polished workwear sarees, breathable cotton drapes, and kurtis / fusion separates crafted with timeless grace.
+            Block-printed cotton clothes for the workplace and beyond. Launching {siteConfig.launchDate} with Farshi salwar suits.
           </p>
           <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <Link
               to="/shop"
-              className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full bg-brand-gold text-[#54151E] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
+              className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full bg-brand-gold text-brand-purple text-xs font-semibold uppercase tracking-[0.16em] hover:bg-brand-ivory hover:text-brand-purple transition-colors shadow-[0_10px_25px_-10px_rgba(41,35,33,0.5)]"
             >
               <span>Shop Now</span>
               <ArrowRight className="w-4 h-4" />
@@ -130,8 +130,8 @@ export function HomePage() {
             {[
               {
                 icon: Sparkles,
-                title: 'Natural Breathable Fabrics',
-                detail: '60s cotton, washed linen & Chanderi',
+                title: 'Block-Printed Cotton',
+                detail: 'Modern workwear with a traditional soul',
               },
               {
                 icon: Truck,
@@ -335,12 +335,12 @@ export function HomePage() {
                 Traditional Meets Contemporary
               </h2>
               <p className="text-sm sm:text-base text-brand-ivory/85 mt-4 leading-relaxed max-w-lg">
-                Cut for polished workdays and intimate evenings. Explore matched co-ord sets, breathable cotton kurtis, and tailored separates crafted at {siteConfig.brandName}.
+                Easy silhouettes made for the workplace and after work. Browse kurtis, co-ord sets, and everyday separates from {siteConfig.brandName}.
               </p>
               <div className="mt-7 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
                 <Link
                   to="/shop?edit=kurtis-fusion"
-                  className="px-6 py-3.5 rounded-full bg-brand-gold text-[#54151E] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
+                  className="px-6 py-3.5 rounded-full bg-brand-gold text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors"
                 >
                   Shop Kurtis / Fusion
                 </Link>
@@ -404,8 +404,7 @@ export function HomePage() {
             About {siteConfig.brandName}
           </h2>
           <p className="text-sm sm:text-base text-brand-charcoal/80 mt-4 sm:mt-5 leading-relaxed">
-            Rooted in contemporary Indian womenswear and poised proportions,{' '}
-            <strong className="text-brand-charcoal">{siteConfig.brandName}</strong> brings together Farshi suits, polished workwear sarees, breathable cotton sarees, and kurtis / fusion pieces designed to carry effortlessly from workday schedules to celebration evenings—backed by seamless checkout and personal WhatsApp sizing assistance.
+            <strong className="text-brand-charcoal">{siteConfig.brandName}</strong> makes modern workwear with a traditional soul: block-printed cotton clothes for the workplace and beyond. Rutu (ऋतु) means season. Our clothes are designed for women aged 16 to 50, especially working women, moving easily through seasons and from work to after work. Launching {siteConfig.launchDate} with Farshi salwar suits, with cotton sarees and workwear sarees planned as a future collection.
           </p>
           <Link
             to="/about"
@@ -540,7 +539,7 @@ export function HomePage() {
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-7 py-3 rounded-full bg-brand-gold text-[#54151E] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[44px] px-7 py-3 rounded-full bg-brand-gold text-brand-purple text-xs font-semibold uppercase tracking-[0.14em] hover:bg-brand-ivory hover:text-brand-purple transition-colors whitespace-nowrap shrink-0"
                 >
                   Subscribe
                 </button>

@@ -113,20 +113,20 @@ const MEGA_MENU_COLUMNS = [
 
 const MEGA_MENU_FEATURES = [
   {
-    title: 'Farshi Suits — Signature Collection',
-    subtitle: 'Poised celebration silhouettes & modern dressing',
+    title: 'Farshi Suits — Launching 1 March 2027',
+    subtitle: 'Our initial launch collection for work and after work',
     image: '/src/assets/images/collection_farshi_suits_1797271233205.jpg',
     to: '/shop?edit=farshi-suits',
   },
   {
     title: 'Workwear & Cotton Sarees',
-    subtitle: 'Polished everyday & casual festive drapes',
+    subtitle: 'Future collection — not yet available',
     image: '/src/assets/images/collection_workwear_sarees_1797271234191.jpg',
     to: '/shop?edit=workwear-sarees',
   },
   {
     title: 'Kurtis / Fusion',
-    subtitle: 'Traditional sensibility meets contemporary tailoring',
+    subtitle: 'Modern workwear with a traditional soul',
     image: '/src/assets/images/collection_kurtis_fusion_1797271234275.jpg',
     to: '/shop?edit=kurtis-fusion',
   },
@@ -245,24 +245,24 @@ export function Header() {
   return (
     <>
       {/* Top Announcement Bar */}
-      <div className="w-full bg-brand-gold text-[#54151E] border-b border-[#54151E]/15">
+      <div className="w-full bg-brand-gold text-brand-purple border-b border-brand-gold-dark/40">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 min-h-[34px] py-1.5 flex items-center justify-center text-center">
-          <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase font-medium text-[#54151E] leading-snug">
-            <span className="text-[#54151E]" aria-hidden="true">✦</span>{' '}
+          <p className="text-[10px] min-[375px]:text-[11px] sm:text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase font-medium text-brand-purple leading-snug">
+            <span className="text-brand-purple" aria-hidden="true">✦</span>{' '}
             <span>
               Complimentary Shipping on Orders {formatINR(siteConfig.shipping.freeShippingThreshold)}+
             </span>
-            <span className="hidden sm:inline text-[#54151E] mx-2.5" aria-hidden="true">·</span>
+            <span className="hidden sm:inline text-brand-purple mx-2.5" aria-hidden="true">·</span>
             <span className="hidden sm:inline">10% Welcome Gift on Your First Order</span>
-            <span className="hidden md:inline text-[#54151E] mx-2.5" aria-hidden="true">·</span>
-            <span className="hidden md:inline text-[#54151E]">{siteConfig.tagline}</span>{' '}
-            <span className="text-[#54151E] sm:hidden" aria-hidden="true">✦</span>
+            <span className="hidden md:inline text-brand-purple mx-2.5" aria-hidden="true">·</span>
+            <span className="hidden md:inline text-brand-purple">{siteConfig.tagline}</span>{' '}
+            <span className="text-brand-purple sm:hidden" aria-hidden="true">✦</span>
           </p>
         </div>
       </div>
 
       <header
-        className="sticky top-0 z-40 w-full bg-brand-ivory/98 backdrop-blur-sm border-b border-brand-gold/25 shadow-[0_6px_20px_-14px_rgba(50,26,61,0.16)]"
+        className="sticky top-0 z-40 w-full bg-brand-ivory/98 backdrop-blur-sm border-b border-brand-gold-dark/30 shadow-[0_6px_20px_-14px_rgba(50,26,61,0.16)]"
         onMouseLeave={handleMenuMouseLeave}
       >
         <div className="max-w-[1440px] mx-auto px-1 min-[360px]:px-2 min-[414px]:px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 lg:h-[70px] grid grid-cols-[1fr_auto_1fr] items-center gap-0.5 min-[360px]:gap-1 sm:gap-3">

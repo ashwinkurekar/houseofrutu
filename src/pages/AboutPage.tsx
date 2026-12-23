@@ -20,20 +20,20 @@ export function AboutPage() {
               Our Brand Story · {siteConfig.tagline}
             </p>
             <h1 className="font-editorial text-3xl sm:text-5xl lg:text-6xl font-medium text-brand-charcoal mt-3 leading-[1.08] text-balance">
-              Introducing {siteConfig.brandName}
+              About {siteConfig.brandName}
             </h1>
-            <p className="text-base text-brand-charcoal/80 mt-5 leading-relaxed">
-              {siteConfig.brandName} is a contemporary Indian womenswear label defined by poised proportions and quiet luxury. Across Farshi suits, workwear sarees, cotton sarees, and kurtis / fusion separates, every silhouette is tailored to move gracefully through modern days and celebration evenings.
+            <p className="text-base text-brand-charcoal/85 mt-5 leading-relaxed">
+              House of Rutu makes modern workwear with a traditional soul: block-printed cotton clothes for the workplace and beyond.
             </p>
-            <p className="text-xs text-brand-charcoal/65 mt-4">
-              Editable brand copy — tailor these studio notes to match your founder story before launch.
+            <p className="text-sm sm:text-base text-brand-charcoal/80 mt-4 leading-relaxed">
+              Made for women who move between work, home, and quiet celebrations. Our focus is on working women aged 16 to 50, while welcoming anyone who loves calm, easy Indian wear.
             </p>
           </div>
 
           <div className="lg:col-span-6 aspect-[16/10] overflow-hidden rounded-[24px] bg-brand-stone border border-brand-gold/35">
             <img
               src={HERO_CAMPAIGN_IMAGE}
-              alt={`${siteConfig.brandName} studio campaign`}
+              alt={`${siteConfig.brandName} — ${siteConfig.tagline}`}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
@@ -41,43 +41,46 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Philosophy & Mission */}
+      {/* Meaning & Brand Direction */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
           <div className="space-y-4">
             <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
-              01 · Brand Philosophy
+              01 · The Name
             </p>
             <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
-              Your Style, Your Story.
+              Rutu (ऋतु) Means Season
             </h2>
             <p className="text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
-              We believe clothing should support the rhythm of your life rather than overpower it. At {siteConfig.brandName}, every silhouette begins with climate-appropriate textiles—60s cambric cotton, washed flax linen, Chanderi cotton-silk, and modal knits—balanced with quiet, enduring proportions.
+              Our tagline is simple: &ldquo;{siteConfig.tagline}&rdquo; Like the seasons, our clothes are meant to feel natural through changing days and occasions. They are designed to take you comfortably from the workplace to after work.
             </p>
           </div>
 
           <div className="space-y-4">
             <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-medium">
-              02 · Our Mission
+              02 · Launch &amp; Future Direction
             </p>
             <h2 className="font-editorial text-3xl font-medium text-brand-charcoal">
-              Thoughtful Small-Batch Craft
+              Launching {siteConfig.launchDate}
             </h2>
             <p className="text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
-              Instead of overproducing seasonal excess, {siteConfig.brandName} releases focused, wearable capsules in considered colourways. Each garment goes through fit trials across Indian body proportions—with functional side pockets, reinforced seams, and soft breathable linings.
+              Our first launch collection focuses on Farshi salwar suits, opening on {siteConfig.launchDate}. Looking ahead, we plan to introduce cotton sarees with a focus on workwear sarees as a future collection.
+            </p>
+            <p className="text-xs text-brand-charcoal/65 leading-relaxed">
+              Future saree collections are part of our upcoming direction and are not yet listed for purchase.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Editorial Visual Split + Quality Commitment */}
+      {/* Visual Split + Print & Design Direction */}
       <section className="bg-brand-stone border-y border-brand-gold/30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
             <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-brand-ivory border border-brand-gold/35">
               <img
                 src={CATEGORY_IMAGES.kurtis}
-                alt="Printed cotton kurti tailoring"
+                alt="Printed cotton kurti"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top"
               />
@@ -85,7 +88,7 @@ export function AboutPage() {
             <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-brand-ivory border border-brand-gold/35 mt-4 sm:mt-8">
               <img
                 src={CATEGORY_IMAGES.accessories}
-                alt="Structured canvas and leather-trimmed tote bag"
+                alt="Everyday tote bag"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
@@ -94,33 +97,32 @@ export function AboutPage() {
 
           <div className="lg:col-span-7 lg:pl-8 space-y-6">
             <p className="text-[11px] uppercase tracking-[0.18em] text-brand-purple font-semibold">
-              03 · Commitment to Quality
+              03 · Print &amp; Design Direction
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl font-medium text-brand-charcoal">
-              Why Customers Choose {siteConfig.brandName}
+              Quiet Prints, Easy Cotton Wear
             </h2>
+            <p className="text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
+              Our design identity draws from block prints and cotton. Each season guides our pattern language toward calm, wearable pieces rather than loud trends.
+            </p>
 
             <ul className="space-y-4 pt-2">
               {[
                 {
-                  title: 'Breathable Natural Fabrics',
-                  detail:
-                    'Pre-washed cottons, stonewashed linens, and mulmul linings chosen for Indian summers and humid evenings.',
+                  title: 'Small Florals and Buti',
+                  detail: 'Delicate floral motifs and small scattered prints made for everyday ease.',
                 },
                 {
-                  title: 'Tailored Fit & Practical Details',
-                  detail:
-                    'Generous side-seam pockets, clean inner seam binding, and thoughtful hem lengths across sizes XS to XXL.',
+                  title: 'Geometric and Jaal Patterns',
+                  detail: 'Balanced repeating lines and classic open-lattice designs.',
                 },
                 {
-                  title: 'Personal WhatsApp Styling & Customer Support',
-                  detail:
-                    `Direct, human assistance on ${siteConfig.whatsapp.displayNumber} for measurements, fabric queries, and post-order support.`,
+                  title: 'Stripes, Checks and Plain Designs with Borders',
+                  detail: 'Clean structure paired with simple, thoughtful borders.',
                 },
                 {
-                  title: 'Transparent Pricing & Honest Care',
-                  detail:
-                    'Clear INR pricing with applicable shipping or Cash on Delivery charges displayed separately at checkout, plus straightforward garment care notes.',
+                  title: 'Paisley and Ambi Patterns',
+                  detail: 'Traditional mango motifs used sparingly for subtle character.',
                 },
               ].map((item) => (
                 <li key={item.title} className="flex items-start gap-3.5">
@@ -130,23 +132,23 @@ export function AboutPage() {
                   <div className="min-w-0">
                     <h3 className="text-sm font-semibold text-brand-charcoal">{item.title}</h3>
                     <p className="text-sm text-brand-charcoal/80 mt-0.5">{item.detail}</p>
-                    {item.title.includes('WhatsApp') && (
-                      <p className="text-xs text-brand-charcoal/75 mt-1">
-                        Email Support:{' '}
-                        <a
-                          href={`mailto:${siteConfig.contact.supportEmail}`}
-                          className="text-brand-purple underline underline-offset-4 hover:text-brand-charcoal font-medium break-all sm:break-normal"
-                        >
-                          {siteConfig.contact.supportEmail}
-                        </a>
-                      </p>
-                    )}
                   </div>
                 </li>
               ))}
             </ul>
 
-            <div className="pt-4 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+            <p className="text-xs text-brand-charcoal/70 leading-relaxed">
+              Pattern availability varies by release. Need sizing or order help? Message us on WhatsApp at {siteConfig.whatsapp.displayNumber} or email{' '}
+              <a
+                href={`mailto:${siteConfig.contact.supportEmail}`}
+                className="text-brand-purple underline underline-offset-4 hover:text-brand-charcoal font-medium break-all sm:break-normal"
+              >
+                {siteConfig.contact.supportEmail}
+              </a>
+              .
+            </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Link
                 to="/shop"
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-purple text-brand-ivory text-xs font-semibold uppercase tracking-[0.14em] rounded-full hover:bg-brand-purple-hover transition-colors"

@@ -14,7 +14,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const wishlisted = isWishlisted(product.id);
 
   return (
-    <article className="group flex flex-col min-w-0 p-2 sm:p-2.5 rounded-[20px] bg-brand-stone/45 border border-brand-gold/30 hover:border-brand-gold/75 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(50,26,61,0.22)]">
+    <article className="group flex flex-col min-w-0 p-2 sm:p-2.5 rounded-[20px] bg-brand-stone/45 border border-brand-gold-dark/30 hover:border-brand-gold-dark/75 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(50,26,61,0.22)]">
       <div className="relative aspect-[3/4] w-full rounded-[14px] overflow-hidden bg-brand-stone">
         <Link
           to={`/product/${product.slug}`}
@@ -38,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {product.originalPrice &&
           product.originalPrice > product.price &&
           Boolean(product.discountPercent) && (
-            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full bg-brand-gold text-[#54151E] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.1em] shadow-xs">
+            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full bg-brand-mustard text-brand-purple px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.1em] shadow-xs">
               {product.discountPercent}% OFF
             </div>
           )}

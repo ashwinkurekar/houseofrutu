@@ -13,7 +13,7 @@ export function ShopAllPage() {
       />
       <CatalogExplorer
         title="Shop All Silhouettes"
-        subtitle={`Explore the complete ${siteConfig.brandName} wardrobe—crafted in breathable cottons, stonewashed linens, and natural weaves.`}
+        subtitle={`Modern workwear with a traditional soul. Browse the ${siteConfig.brandName} wardrobe for the workplace and beyond.`}
       />
     </>
   );
@@ -28,7 +28,7 @@ export function NewArrivalsPage() {
       />
       <CatalogExplorer
         title="New Arrivals"
-        subtitle="Fresh seasonal releases across tailored kurtis, fluid dresses, and stonewashed linen co-ord sets."
+        subtitle="Seasonal releases in kurtis, dresses, and everyday separates."
         onlyNewArrivals
         defaultSort="newest"
       />
@@ -41,11 +41,11 @@ export function BestSellersPage() {
     <>
       <PageMeta
         title={`Best Sellers — ${siteConfig.brandName}`}
-        description={`Most wanted everyday fashion essentials at ${siteConfig.brandName}.`}
+        description={`Popular everyday pieces at ${siteConfig.brandName}.`}
       />
       <CatalogExplorer
         title="Best Sellers & Most Wanted"
-        subtitle="Signature silhouettes loved for breathable comfort, thoughtful pockets, and repeat-wear tailoring."
+        subtitle="Everyday favourites chosen for comfort and simple styling from work to after work."
         onlyBestSellers
         defaultSort="popular"
       />

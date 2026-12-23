@@ -6,10 +6,13 @@
 export const siteConfig = {
   brandName: 'HOUSE OF RUTU',
   brandShortName: 'HR',
-  tagline: 'The Art of Modern Indian Dressing',
+  tagline: 'Timeless through every season.',
+  positioning: 'Modern workwear with a traditional soul.',
+  meaning: 'Rutu (ऋतु) means season.',
+  launchDate: '1 March 2027',
   productionUrl: 'https://houseofrutu.in',
   description:
-    'HOUSE OF RUTU — The Art of Modern Indian Dressing. Contemporary Indian womenswear spanning Farshi Suits, Workwear Sarees, Cotton Sarees, Kurtis / Fusion, tailored dresses, and everyday essentials.',
+    'HOUSE OF RUTU — Timeless through every season. Modern workwear with a traditional soul: block-printed cotton clothes for the workplace and beyond.',
   currency: {
     code: 'INR',
     symbol: '₹',

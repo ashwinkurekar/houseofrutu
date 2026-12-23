@@ -302,7 +302,7 @@ export function CustomerOrderRequestsPanel({
                       <button
                         type="button"
                         onClick={() => openModal('exchange', item)}
-                        className="px-3 py-1.5 rounded-full border border-brand-gold text-brand-purple bg-brand-stone hover:bg-brand-gold hover:text-[#54151E] text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-full border border-brand-gold text-brand-purple bg-brand-stone hover:bg-brand-gold hover:text-brand-purple text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <ArrowLeftRight className="w-3 h-3" />
                         Size Exchange (1 Free)

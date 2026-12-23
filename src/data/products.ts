@@ -27,50 +27,50 @@ export const SIGNATURE_COLLECTIONS: SignatureCollectionMeta[] = [
   {
     id: 'farshi-suits',
     title: 'Farshi Suits',
-    subtitleBadge: 'Signature Collection',
+    subtitleBadge: 'Launching 1 March 2027',
     description:
-      'Regal, floor-skimming silhouettes tailored in deep jewel and warm neutral tones for modern celebration dressing.',
+      'Our initial launch collection. Block-printed cotton Farshi salwar suits made for the workplace and after work.',
     image: '/src/assets/images/collection_farshi_suits_1797271233205.jpg',
     to: '/shop?edit=farshi-suits',
     mappedCategories: ['kurtis'],
     curatorNote:
-      'Currently showing tailored kurti & occasion silhouettes from our live catalogue alongside signature Farshi editions.',
+      'Launching 1 March 2027 with Farshi salwar suits. Currently showing related kurtis and occasion pieces from the catalogue.',
   },
   {
     id: 'workwear-sarees',
     title: 'Workwear Sarees',
-    subtitleBadge: 'Polished Everyday',
+    subtitleBadge: 'Future Collection',
     description:
-      'Structured, breathable drapes crafted to keep you poised through long studio hours and formal evenings.',
+      'Planned future direction focused on workwear sarees. Not currently listed for purchase.',
     image: '/src/assets/images/collection_workwear_sarees_1797271234191.jpg',
     to: '/shop?edit=workwear-sarees',
     mappedCategories: ['dresses', 'co-ord-sets'],
     curatorNote:
-      'Curating our polished everyday edits across structured dresses and tailored co-ord sets as dedicated saree SKUs are added.',
+      'Workwear sarees are a future collection and are not yet available. Showing current dresses and co-ord sets for now.',
   },
   {
     id: 'cotton-sarees',
     title: 'Cotton Sarees',
-    subtitleBadge: 'Casual & Selected Party Wear',
+    subtitleBadge: 'Future Collection',
     description:
-      'Effortless cotton drapes and subtle festive finishes designed for warm days and intimate gatherings.',
+      'Planned future collection of cotton sarees, with a focus on workwear. Not currently listed for purchase.',
     image: '/src/assets/images/collection_cotton_sarees_1797271235267.jpg',
     to: '/shop?edit=cotton-sarees',
     mappedCategories: ['dresses', 'kurtis'],
     curatorNote:
-      'Exploring breathable cotton silhouettes across kurtis and dresses while seasonal cotton saree pieces are published in Admin.',
+      'Cotton sarees are planned for a future release and are not yet available. Showing current cotton kurtis and dresses for now.',
   },
   {
     id: 'kurtis-fusion',
     title: 'Kurtis / Fusion',
-    subtitleBadge: 'Traditional Meets Contemporary',
+    subtitleBadge: 'Modern & Traditional',
     description:
-      'Clean-lined kurtis and Indo-modern separates balancing classic Indian proportions with contemporary tailoring.',
+      'Simple kurtis and everyday separates inspired by block prints and cotton for work and after work.',
     image: '/src/assets/images/collection_kurtis_fusion_1797271234275.jpg',
     to: '/shop?edit=kurtis-fusion',
     mappedCategories: ['kurtis', 'co-ord-sets', 'tops'],
     curatorNote:
-      'Featuring contemporary kurtis, matched co-ord sets, and modern fusion tops from the live catalogue.',
+      'Showing current kurtis, co-ord sets, and everyday tops from the catalogue.',
   },
 ];
 

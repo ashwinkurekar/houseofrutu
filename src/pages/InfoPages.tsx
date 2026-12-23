@@ -408,7 +408,7 @@ function PolicyLayout({
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
               to="/contact-us"
-              className="px-5 py-2.5 bg-brand-gold text-[#54151E] text-xs font-semibold uppercase tracking-[0.12em] rounded-full hover:bg-brand-ivory transition-colors"
+              className="px-5 py-2.5 bg-brand-gold text-brand-purple text-xs font-semibold uppercase tracking-[0.12em] rounded-full hover:bg-brand-ivory transition-colors"
             >
               Contact Us
             </Link>

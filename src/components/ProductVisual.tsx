@@ -28,7 +28,7 @@ function darkenHex(hex: string, amount = 0.22): string {
 
 function lightenHex(hex: string, amount = 0.25): string {
   const clean = hex.replace('#', '');
-  if (clean.length !== 6) return '#E9DFD1';
+  if (clean.length !== 6) return '#EADBC2';
   const num = parseInt(clean, 16);
   const r = Math.min(255, Math.round(((num >> 16) & 255) + (255 - ((num >> 16) & 255)) * amount));
   const g = Math.min(255, Math.round(((num >> 8) & 255) + (255 - ((num >> 8) & 255)) * amount));
@@ -39,7 +39,7 @@ function lightenHex(hex: string, amount = 0.25): string {
 function GarmentPlateSVG({
   silhouette,
   patternType = 'solid',
-  accentHex = '#D4AF57',
+  accentHex = '#C9A24A',
   mode = 'primary',
   name,
   fabricLabel,
@@ -78,7 +78,7 @@ function GarmentPlateSVG({
           <circle cx="150" cy="175" r="78" fill={baseColor} fillOpacity="0.92" />
           <circle cx="150" cy="175" r="72" fill="none" stroke={highlightColor} strokeWidth="0.8" strokeDasharray="3 4" />
           {patternType === 'floral' && (
-            <g stroke="#F4EBDD" strokeWidth="1.2" fill="none" opacity="0.85">
+            <g stroke="#F3E6D0" strokeWidth="1.2" fill="none" opacity="0.85">
               <circle cx="150" cy="175" r="14" />
               <circle cx="150" cy="153" r="8" />
               <circle cx="150" cy="197" r="8" />
@@ -87,7 +87,7 @@ function GarmentPlateSVG({
             </g>
           )}
           {patternType === 'striped' && (
-            <g stroke="#F4EBDD" strokeWidth="1.5" opacity="0.55">
+            <g stroke="#F3E6D0" strokeWidth="1.5" opacity="0.55">
               <line x1="95" y1="145" x2="205" y2="145" />
               <line x1="85" y1="165" x2="215" y2="165" />
               <line x1="85" y1="185" x2="215" y2="185" />
@@ -101,7 +101,7 @@ function GarmentPlateSVG({
             </g>
           )}
           {patternType === 'geometric' && (
-            <g stroke="#F4EBDD" strokeWidth="1.1" fill="none" opacity="0.7">
+            <g stroke="#F3E6D0" strokeWidth="1.1" fill="none" opacity="0.7">
               <rect x="126" y="151" width="48" height="48" />
               <line x1="126" y1="151" x2="174" y2="199" />
               <line x1="174" y1="151" x2="126" y2="199" />
@@ -136,9 +136,9 @@ function GarmentPlateSVG({
       >
         <defs>
           <linearGradient id={`bg-${uid}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F4EBDD" />
-            <stop offset="60%" stopColor="#EFE5D7" />
-            <stop offset="100%" stopColor="#E9DFD1" />
+            <stop offset="0%" stopColor="#F3E6D0" />
+            <stop offset="60%" stopColor="#EFE1C9" />
+            <stop offset="100%" stopColor="#EADBC2" />
           </linearGradient>
           <linearGradient id={`garment-${uid}`} x1="0.15" y1="0" x2="0.85" y2="1">
             <stop offset="0%" stopColor={highlightColor} />
@@ -146,15 +146,15 @@ function GarmentPlateSVG({
             <stop offset="100%" stopColor={shadeColor} />
           </linearGradient>
           <pattern id={`pat-floral-${uid}`} width="36" height="36" patternUnits="userSpaceOnUse">
-            <circle cx="10" cy="12" r="3" fill="#F4EBDD" fillOpacity="0.48" />
-            <circle cx="26" cy="26" r="2.6" fill="#F4EBDD" fillOpacity="0.45" />
-            <path d="M10 15 Q14 20 10 24 M26 20 Q22 16 26 12" stroke="#F4EBDD" strokeOpacity="0.45" strokeWidth="1" fill="none" />
+            <circle cx="10" cy="12" r="3" fill="#F3E6D0" fillOpacity="0.48" />
+            <circle cx="26" cy="26" r="2.6" fill="#F3E6D0" fillOpacity="0.45" />
+            <path d="M10 15 Q14 20 10 24 M26 20 Q22 16 26 12" stroke="#F3E6D0" strokeOpacity="0.45" strokeWidth="1" fill="none" />
           </pattern>
           <pattern id={`pat-geo-${uid}`} width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#F4EBDD" strokeOpacity="0.34" strokeWidth="1" />
+            <path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#F3E6D0" strokeOpacity="0.34" strokeWidth="1" />
           </pattern>
           <pattern id={`pat-stripe-${uid}`} width="12" height="12" patternUnits="userSpaceOnUse">
-            <line x1="4" y1="0" x2="4" y2="12" stroke="#F4EBDD" strokeOpacity="0.42" strokeWidth="1.2" />
+            <line x1="4" y1="0" x2="4" y2="12" stroke="#F3E6D0" strokeOpacity="0.42" strokeWidth="1.2" />
             <line x1="10" y1="0" x2="10" y2="12" stroke={shadeColor} strokeOpacity="0.2" strokeWidth="0.6" />
           </pattern>
           <filter id={`shadow-${uid}`} x="-15%" y="-10%" width="130%" height="130%">
@@ -164,16 +164,16 @@ function GarmentPlateSVG({
 
         {/* Studio backdrop with subtle architectural sunlight beam */}
         <rect width="360" height="480" fill={`url(#bg-${uid})`} />
-        <polygon points="0,0 210,0 110,480 0,480" fill="#F4EBDD" fillOpacity="0.35" />
-        <line x1="28" y1="444" x2="332" y2="444" stroke="#D4AF57" strokeOpacity="0.45" strokeWidth="1" />
+        <polygon points="0,0 210,0 110,480 0,480" fill="#F3E6D0" fillOpacity="0.35" />
+        <line x1="28" y1="444" x2="332" y2="444" stroke="#B8903A" strokeOpacity="0.45" strokeWidth="1" />
 
         {/* Subtle editorial frame */}
         <g transform={mode === 'detail' ? 'translate(-45, -20) scale(1.25)' : 'translate(0, 0)'}>
           {/* Wooden Atelier Hanger */}
           {!silhouette.startsWith('accessory') && (
-            <g stroke="#D4AF57" strokeWidth="2.2" fill="none" strokeLinecap="round">
+            <g stroke="#B8903A" strokeWidth="2.2" fill="none" strokeLinecap="round">
               <path d="M180 42 C180 34, 188 32, 188 39 C188 45, 180 47, 180 54" />
-              <path d="M180 54 L126 78 C122 80, 123 84, 128 84 L232 84 C237 84, 238 80, 234 78 Z" fill="#D4AF57" fillOpacity="0.18" />
+              <path d="M180 54 L126 78 C122 80, 123 84, 128 84 L232 84 C237 84, 238 80, 234 78 Z" fill="#C9A24A" fillOpacity="0.18" />
             </g>
           )}
 
@@ -204,9 +204,9 @@ function GarmentPlateSVG({
                 )}
                 {/* Placket & Buttons */}
                 <line x1="180" y1="96" x2="180" y2="176" stroke={shadeColor} strokeWidth="1.5" />
-                <circle cx="180" cy="112" r="2.2" fill="#F4EBDD" />
-                <circle cx="180" cy="130" r="2.2" fill="#F4EBDD" />
-                <circle cx="180" cy="148" r="2.2" fill="#F4EBDD" />
+                <circle cx="180" cy="112" r="2.2" fill="#F3E6D0" />
+                <circle cx="180" cy="130" r="2.2" fill="#F3E6D0" />
+                <circle cx="180" cy="148" r="2.2" fill="#F3E6D0" />
               </g>
             )}
 
@@ -358,7 +358,7 @@ function GarmentPlateSVG({
                     fill={`url(#pat-floral-${uid})`}
                   />
                 )}
-                <rect x="122" y="108" width="116" height="248" fill="none" stroke="#F4EBDD" strokeOpacity="0.45" strokeWidth="1.5" />
+                <rect x="122" y="108" width="116" height="248" fill="none" stroke="#F3E6D0" strokeOpacity="0.45" strokeWidth="1.5" />
                 {/* Hand-knotted fringe */}
                 <g stroke={shadeColor} strokeWidth="1.4">
                   {Array.from({ length: 18 }).map((_, i) => (
